@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-01 00:04",
+ "generated": "2026-12-01 00:32",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
- "last_scanned": "2026-11-23 23:00",
+ "last_scanned": "2026-12-01 00:32",
  "scan_window": [
-  "2026-11-09",
-  "2026-11-23"
+  "2026-11-16",
+  "2026-12-01"
  ],
  "all_scope": "All announced US whole-bank / thrift deals of any size found on SEC EDGAR, announced since 2026-01-01 (basic terms as stated in the announcement; blank = not stated)",
  "all_deals": [
