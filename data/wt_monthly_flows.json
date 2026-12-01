@@ -1,12 +1,14 @@
 {
- "generated": "2026-11-11 16:09",
+ "generated": "2026-12-01 00:04",
  "units": "$ millions",
  "coverage": {
   "from": "2024-01",
   "to": "2026-10",
   "n": 34,
   "missing": [],
-  "pending": []
+  "pending": [
+   "2026-11"
+  ]
  },
  "notes": [
   "Source: WisdomTree 'Reports Monthly Metrics' press releases (ir.wisdomtree.com), AUM rollforward table, $ millions as reported. One link per month. WisdomTree does not file these monthly releases on Form 8-K (EDGAR shows only quarterly-results 8-Ks), so the IR release is the primary source.",

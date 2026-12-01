@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-30T12:46:25Z",
+ "generated": "2026-12-01T00:04:20Z",
  "asof": "2026-11-27",
  "stale": false,
- "stale_days": 3,
+ "stale_days": 4,
  "source_aum": "https://www.wisdomtree.com/-/media/us-media-files/xls/irwebsite_aum.xlsx",
  "source_inflows": "https://www.wisdomtree.com/-/media/us-media-files/xls/irwebsite_inflows.xlsx",
  "aum": {
