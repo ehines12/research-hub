@@ -1,8 +1,8 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-01T12:38:39+00:00",
-   "data_changed_at": "2026-11-30T23:54:20+00:00",
+   "checked_at": "2026-12-02T08:28:22+00:00",
+   "data_changed_at": "2026-12-02T08:28:20+00:00",
    "series": {
     "gdp": {
      "fred": "A191RL1Q225SBEA",
@@ -16,10 +16,10 @@
      "fred": "GDPNOW",
      "status": "ok",
      "latest": {
-      "date": "2026-11-25",
-      "value": 2.9019,
+      "date": "2026-12-01",
+      "value": 3.1036,
       "target": "Q4 2026",
-      "release": "GDP Q3, Pers. inc. and outlays, Adv. Census manuf. (M3-1), New-home sales, IP revision (11/24)"
+      "release": "ISM Manufact., Construction spending"
      }
     },
     "gdpnow_q": {
@@ -27,7 +27,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-10-01",
-      "value": 2.9019
+      "value": 3.1036
      }
     },
     "unrate": {
@@ -74,24 +74,24 @@
      "fred": "DFF",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 3.88
+      "date": "2026-11-30",
+      "value": 3.89
      }
     },
     "dgs2": {
      "fred": "DGS2",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 4.69
+      "date": "2026-11-30",
+      "value": 4.74
      }
     },
     "dgs10": {
      "fred": "DGS10",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 4.94
+      "date": "2026-11-30",
+      "value": 4.93
      }
     },
     "spread": {
@@ -146,56 +146,48 @@
      "fred": "Cleveland Fed CPI y/y",
      "status": "ok",
      "latest": {
-      "date": "2026-11-01",
-      "value": 3.7938,
-      "target": "Nov 2026",
-      "asof": "2026-11-30",
+      "date": "2026-12-01",
+      "value": 3.9293,
+      "target": "Dec 2026",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
-      "prior_value": 3.8628,
-      "mm": -0.001
+      "mm": 0.4145
      }
     },
     "clev_ccpi_yy": {
      "fred": "Cleveland Fed Core CPI y/y",
      "status": "ok",
      "latest": {
-      "date": "2026-11-01",
-      "value": 2.8733,
-      "target": "Nov 2026",
-      "asof": "2026-11-30",
+      "date": "2026-12-01",
+      "value": 2.9087,
+      "target": "Dec 2026",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
-      "prior_value": 2.8733,
-      "mm": 0.2111
+      "mm": 0.2379
      }
     },
     "clev_pce_yy": {
      "fred": "Cleveland Fed PCE y/y",
      "status": "ok",
      "latest": {
-      "date": "2026-11-01",
-      "value": 3.7817,
-      "target": "Nov 2026",
-      "asof": "2026-11-30",
+      "date": "2026-12-01",
+      "value": 3.8318,
+      "target": "Dec 2026",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
-      "prior_value": 3.7842,
-      "mm": 0.1388
+      "mm": 0.3687
      }
     },
     "clev_cpce_yy": {
      "fred": "Cleveland Fed Core PCE y/y",
      "status": "ok",
      "latest": {
-      "date": "2026-11-01",
-      "value": 3.3767,
-      "target": "Nov 2026",
-      "asof": "2026-11-30",
+      "date": "2026-12-01",
+      "value": 3.3371,
+      "target": "Dec 2026",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
-      "prior_value": 3.325,
-      "mm": 0.2678
+      "mm": 0.2772
      }
     },
     "clev_cpi_q": {
@@ -203,12 +195,12 @@
      "status": "ok",
      "latest": {
       "date": "2026-10-01",
-      "value": 4.2775,
+      "value": 4.2848,
       "target": "Q4 2026",
-      "asof": "2026-11-30",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
-      "prior_value": 4.3157
+      "prior_date": "2026-11-24",
+      "prior_value": 4.2064
      }
     },
     "clev_ccpi_q": {
@@ -218,9 +210,9 @@
       "date": "2026-10-01",
       "value": 3.3956,
       "target": "Q4 2026",
-      "asof": "2026-11-30",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
+      "prior_date": "2026-11-24",
       "prior_value": 3.3956
      }
     },
@@ -229,12 +221,12 @@
      "status": "ok",
      "latest": {
       "date": "2026-10-01",
-      "value": 3.9765,
+      "value": 3.9806,
       "target": "Q4 2026",
-      "asof": "2026-11-30",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
-      "prior_value": 3.8916
+      "prior_date": "2026-11-24",
+      "prior_value": 3.8298
      }
     },
     "clev_cpce_q": {
@@ -244,9 +236,9 @@
       "date": "2026-10-01",
       "value": 3.5419,
       "target": "Q4 2026",
-      "asof": "2026-11-30",
+      "asof": "2026-12-01",
       "pending": true,
-      "prior_date": "2026-11-23",
+      "prior_date": "2026-11-24",
       "prior_value": 3.3798
      }
     },
@@ -278,32 +270,32 @@
      "fred": "DTS",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 294.326
+      "date": "2026-11-30",
+      "value": 316.336
      }
     },
     "dts_yoy": {
      "fred": "DTS",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 7.9656
+      "date": "2026-11-30",
+      "value": 13.8899
      }
     },
     "dts_yoy60": {
      "fred": "DTS",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 4.3981
+      "date": "2026-11-30",
+      "value": 8.9876
      }
     },
     "gas": {
      "fred": "GASREGW",
      "status": "ok",
      "latest": {
-      "date": "2026-11-23",
-      "value": 3.642
+      "date": "2026-11-30",
+      "value": 3.505
      }
     },
     "wti": {
@@ -421,8 +413,8 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-01T12:38:48+00:00",
-   "data_changed_at": "2026-12-01T12:38:39+00:00",
+   "checked_at": "2026-12-02T08:28:45+00:00",
+   "data_changed_at": "2026-12-02T08:28:23+00:00",
    "series": {
     "LLBDCBW027SBOG": {
      "fred": "LLBDCBW027SBOG",
@@ -1220,7 +1212,7 @@
      "fred": "FEDFUNDS",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
+      "date": "2026-11-01",
       "value": 3.88
      }
     },
@@ -2052,23 +2044,23 @@
      "fred": "derived",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
-      "value": -2.12
+      "date": "2026-11-01",
+      "value": -2.07
      }
     },
     "dep_sprd_mmda": {
      "fred": "derived",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
-      "value": -3.25
+      "date": "2026-11-01",
+      "value": -3.24
      }
     }
    }
   },
   "predictions": {
-   "checked_at": "2026-12-01T12:44:29+00:00",
-   "data_changed_at": "2026-12-01T12:39:09+00:00",
+   "checked_at": "2026-12-02T08:34:46+00:00",
+   "data_changed_at": "2026-12-02T08:29:04+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,63 +2075,63 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-01T12:48:24+00:00",
-   "data_changed_at": "2026-12-01T12:44:29+00:00",
+   "checked_at": "2026-12-02T08:34:49+00:00",
+   "data_changed_at": "2026-12-02T08:34:46+00:00",
    "series": {
     "gprd": {
      "fred": "GPRD",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 93.0497
+      "date": "2026-12-01",
+      "value": 119.5256
      }
     },
     "gprd_ma30": {
      "fred": "GPRD",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 136.1773
+      "date": "2026-12-01",
+      "value": 137.788
      }
     },
     "gprd_act_ma30": {
      "fred": "GPRD_ACT",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 129.1304
+      "date": "2026-12-01",
+      "value": 131.0208
      }
     },
     "gprd_thr_ma30": {
      "fred": "GPRD_THREAT",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 153.2546
+      "date": "2026-12-01",
+      "value": 153.7657
      }
     },
     "gpr_m": {
      "fred": "GPR",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
-      "value": 150.52
+      "date": "2026-11-01",
+      "value": 119.0359
      }
     },
     "gpr_t": {
      "fred": "GPRT",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
-      "value": 156.8436
+      "date": "2026-11-01",
+      "value": 133.3692
      }
     },
     "gpr_a": {
      "fred": "GPRA",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
-      "value": 167.5723
+      "date": "2026-11-01",
+      "value": 113.2745
      }
     },
     "epu_d": {
@@ -2186,24 +2178,24 @@
      "fred": "TPUD",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 166.113
+      "date": "2026-12-01",
+      "value": 288.1844
      }
     },
     "tpu_d_ma30": {
      "fred": "TPUD",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 253.5042
+      "date": "2026-12-01",
+      "value": 251.4641
      }
     },
     "tpu_m": {
      "fred": "TPU",
      "status": "ok",
      "latest": {
-      "date": "2026-10-01",
-      "value": 217.9408
+      "date": "2026-11-01",
+      "value": 248.9083
      }
     },
     "epu_trade": {
@@ -2216,39 +2208,35 @@
     },
     "pw_hormuz": {
      "fred": "PortWatch chokepoint6",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 2.7143
-     },
-     "error": "PortWatch chokepoint6: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']})"
+      "date": "2026-11-29",
+      "value": 1.7143
+     }
     },
     "pw_hormuz_tank": {
      "fred": "PortWatch chokepoint6",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 0.2857
-     },
-     "error": "PortWatch chokepoint6: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']})"
+      "date": "2026-11-29",
+      "value": 0.4286
+     }
     },
     "pw_hormuz_cont": {
      "fred": "PortWatch chokepoint6",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 0.2857
-     },
-     "error": "PortWatch chokepoint6: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']})"
+      "date": "2026-11-29",
+      "value": 0.1429
+     }
     },
     "pw_hormuz_ly": {
      "fred": "PortWatch chokepoint6",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 60.5714
-     },
-     "error": "PortWatch chokepoint6: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']})"
+      "date": "2026-11-29",
+      "value": 53.8571
+     }
     },
     "pw_babelmandeb": {
      "fred": "PortWatch chokepoint4",
@@ -2284,75 +2272,67 @@
     },
     "pw_suez": {
      "fred": "PortWatch chokepoint1",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 45.5714
-     },
-     "error": "PortWatch chokepoint1: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 42.1429
+     }
     },
     "pw_suez_tank": {
      "fred": "PortWatch chokepoint1",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 15.0
-     },
-     "error": "PortWatch chokepoint1: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 14.0
+     }
     },
     "pw_suez_cont": {
      "fred": "PortWatch chokepoint1",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 14.8571
-     },
-     "error": "PortWatch chokepoint1: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 13.7143
+     }
     },
     "pw_suez_ly": {
      "fred": "PortWatch chokepoint1",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 40.0
-     },
-     "error": "PortWatch chokepoint1: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 43.2857
+     }
     },
     "pw_panama": {
      "fred": "PortWatch chokepoint2",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 27.7143
-     },
-     "error": "PortWatch chokepoint2: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 27.0
+     }
     },
     "pw_panama_tank": {
      "fred": "PortWatch chokepoint2",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 12.7143
-     },
-     "error": "PortWatch chokepoint2: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 11.2857
+     }
     },
     "pw_panama_cont": {
      "fred": "PortWatch chokepoint2",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 7.5714
-     },
-     "error": "PortWatch chokepoint2: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 7.8571
+     }
     },
     "pw_panama_ly": {
      "fred": "PortWatch chokepoint2",
-     "status": "stale",
+     "status": "ok",
      "latest": {
-      "date": "2026-11-22",
-      "value": 29.7143
-     },
-     "error": "PortWatch chokepoint2: only 0 rows (csv: curl exit 22: curl: (22) The requested URL returned error: 500\ncurl: (22) The requested URL returned error: 400; query: PortWatch: {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []})"
+      "date": "2026-11-29",
+      "value": 34.0
+     }
     },
     "pw_malacca": {
      "fred": "PortWatch chokepoint5",
@@ -2421,15 +2401,15 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-01T12:39:09+00:00",
-   "data_changed_at": "2026-12-01T12:38:48+00:00",
+   "checked_at": "2026-12-02T08:29:04+00:00",
+   "data_changed_at": "2026-12-02T08:28:45+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 0.76
+      "date": "2026-11-30",
+      "value": 0.73
      }
     },
     "2s10s": {
@@ -2452,16 +2432,16 @@
      "fred": "DGS10",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 94.0
+      "date": "2026-11-30",
+      "value": 91.0
      }
     },
     "ust2_12m": {
      "fred": "DGS2",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 124.0
+      "date": "2026-11-30",
+      "value": 127.0
      }
     },
     "ul_all": {
@@ -2484,24 +2464,24 @@
      "fred": "DGS10",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": -5.0
+      "date": "2026-11-30",
+      "value": -12.0
      }
     },
     "ust10_3m": {
      "fred": "DGS10",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 28.0
+      "date": "2026-11-30",
+      "value": 26.0
      }
     },
     "policy_path": {
      "fred": "DGS1+DFF",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 2.92
+      "date": "2026-11-30",
+      "value": 3.0
      }
     },
     "h8_small_loans": {
@@ -2556,48 +2536,48 @@
      "fred": "VIXCLS",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 23.81
+      "date": "2026-11-30",
+      "value": 21.96
      }
     },
     "move": {
      "fred": "^MOVE",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 94.37
+      "date": "2026-12-01",
+      "value": 90.55
      }
     },
     "hy_lvl": {
      "fred": "BAMLH0A0HYM2",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 3.68
+      "date": "2026-11-30",
+      "value": 3.6
      }
     },
     "hy_4w": {
      "fred": "BAMLH0A0HYM2",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 0.24
+      "date": "2026-11-30",
+      "value": 0.17
      }
     },
     "bbb_lvl": {
      "fred": "BAMLC0A4CBBB",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 1.22
+      "date": "2026-11-30",
+      "value": 1.21
      }
     },
     "bbb_4w": {
      "fred": "BAMLC0A4CBBB",
      "status": "ok",
      "latest": {
-      "date": "2026-11-27",
-      "value": 0.06
+      "date": "2026-11-30",
+      "value": 0.04
      }
     },
     "sloos_ci_std": {
@@ -2644,15 +2624,15 @@
      "fred": "CORALACBS",
      "status": "ok",
      "latest": {
-      "date": "2026-04-01",
-      "value": -0.06
+      "date": "2026-07-01",
+      "value": -0.08
      }
     },
     "dq": {
      "fred": "DRALACBS",
      "status": "ok",
      "latest": {
-      "date": "2026-04-01",
+      "date": "2026-07-01",
       "value": -0.07
      }
     },
@@ -2660,32 +2640,32 @@
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": -4.6041
+      "date": "2026-12-01",
+      "value": -4.8882
      }
     },
     "kre_xlf_3m": {
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": -4.0283
+      "date": "2026-12-01",
+      "value": -4.3303
      }
     },
     "iwm_spy_1m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": 1.1243
+      "date": "2026-12-01",
+      "value": 0.8609
      }
     },
     "iwm_spy_3m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-11-30",
-      "value": -2.5695
+      "date": "2026-12-01",
+      "value": -2.2507
      }
     },
     "dep_pricing": {
@@ -2732,16 +2712,16 @@
      "fred": "DRCRELEXFACBS",
      "status": "ok",
      "latest": {
-      "date": "2026-04-01",
-      "value": -0.04
+      "date": "2026-07-01",
+      "value": -0.09
      }
     },
     "cre_nco": {
      "fred": "CORCREXFACBS",
      "status": "ok",
      "latest": {
-      "date": "2026-04-01",
-      "value": -0.04
+      "date": "2026-07-01",
+      "value": -0.06
      }
     },
     "cre_px": {
@@ -2755,6 +2735,6 @@
    }
   }
  },
- "checked_at": "2026-12-01T12:48:24+00:00",
- "ok": false
+ "checked_at": "2026-12-02T08:34:49+00:00",
+ "ok": true
 }
