@@ -1,6 +1,6 @@
 {
  "asof_prices": "2026-12-01",
- "generated": "2026-12-02T12:04+00:00",
+ "generated": "2026-12-02T12:49+00:00",
  "current": {
   "q": "Q4 2026",
   "avg_aum": 99.26,
@@ -928,7 +928,7 @@
     "stale": 16
    }
   ],
-  "cov_mf_bn": 39.58,
+  "cov_mf_bn": 41.81,
   "cov_etf_bn": 1.48,
   "rep_mf_bn": 40.012,
   "rep_etf_bn": 1.31,
@@ -979,7 +979,7 @@
    {
     "sym": "LPXIX",
     "name": "Low Duration Preferred & Income",
-    "na_bn": null,
+    "na_bn": 2.226,
     "etf": false
    },
    {
