@@ -1,8 +1,8 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-03T16:04:55+00:00",
-   "data_changed_at": "2026-12-03T16:04:51+00:00",
+   "checked_at": "2026-12-03T18:00:29+00:00",
+   "data_changed_at": "2026-12-03T18:00:25+00:00",
    "series": {
     "gdp": {
      "fred": "A191RL1Q225SBEA",
@@ -310,8 +310,8 @@
      "fred": "WEI",
      "status": "ok",
      "latest": {
-      "date": "2026-11-21",
-      "value": 3.36
+      "date": "2026-11-28",
+      "value": 3.75
      }
     },
     "ccsa": {
@@ -413,8 +413,8 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-03T16:07:46+00:00",
-   "data_changed_at": "2026-12-03T16:04:55+00:00",
+   "checked_at": "2026-12-03T18:00:44+00:00",
+   "data_changed_at": "2026-12-03T18:00:29+00:00",
    "series": {
     "LLBDCBW027SBOG": {
      "fred": "LLBDCBW027SBOG",
@@ -1178,291 +1178,259 @@
     },
     "fdic_cd48_old": {
      "fred": "CD48NRNJ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2021-03-01",
       "value": 0.252
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "fdic_cd48_new": {
      "fred": "NDR48MCD",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": 1.33
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "fdic_cd60_old": {
      "fred": "CD60NRNJ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2021-03-01",
       "value": 0.304
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "fdic_cd60_new": {
      "fred": "NDR60MCD",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": 1.4422
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "ff_m": {
      "fred": "FEDFUNDS",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": 3.88
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_ci_lm": {
      "fred": "DRTSCILM",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 1.7
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_ci_lm": {
      "fred": "DRSDCILM",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -11.7
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_ci_sm": {
      "fred": "DRTSCIS",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 5.1
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_ci_sm": {
      "fred": "DRSDCIS",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -11.9
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_cre_cld": {
      "fred": "SUBLPDRCSC",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 15.5
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_cre_cld": {
      "fred": "SUBLPDRCDC",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -25.9
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_cre_nfnr": {
      "fred": "SUBLPDRCSN",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 8.8
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_cre_nfnr": {
      "fred": "SUBLPDRCDN",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -10.5
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_cre_mf": {
      "fred": "SUBLPDRCSM",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 8.8
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_cre_mf": {
      "fred": "SUBLPDRCDM",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -22.8
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_rre_gse": {
      "fred": "SUBLPDHMSENQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 0.0
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_rre_gse": {
      "fred": "SUBLPDHMDENQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -32.1
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_rre_gov": {
      "fred": "SUBLPDHMSGNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 0.0
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_rre_gov": {
      "fred": "SUBLPDHMDGNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -30.0
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_rre_qm": {
      "fred": "SUBLPDHMSQNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -3.8
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_rre_qm": {
      "fred": "SUBLPDHMDQNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -35.8
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_rre_qmj": {
      "fred": "SUBLPDHMSJNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -7.5
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_rre_qmj": {
      "fred": "SUBLPDHMDJNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -30.2
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_rre_nqmj": {
      "fred": "SUBLPDHMSKNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -8.7
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_rre_nqmj": {
      "fred": "SUBLPDHMDKNQ",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -25.5
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_cc": {
      "fred": "DRTSCLCC",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 4.0
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_cc": {
      "fred": "DEMCC",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 10.2
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_auto": {
      "fred": "STDSAUTO",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -2.1
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_auto": {
      "fred": "DEMAUTO",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": -12.5
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_std_oth": {
      "fred": "STDSOTHCONS",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 1.9
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_dem_oth": {
      "fred": "DEMOTHCONS",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 1.9
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "sloos_wil_cons": {
      "fred": "DRIWCIL",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-10-01",
       "value": 0.0
-     },
-     "error": "FRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46; ALFRED: curl exit 0 HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;alfred&#46;stlouisfed&#"
+     }
     },
     "CIL_LARGE": {
      "fred": "derived",
@@ -2058,7 +2026,7 @@
     },
     "dep_cd48": {
      "fred": "derived",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": 1.33
@@ -2066,7 +2034,7 @@
     },
     "dep_cd60": {
      "fred": "derived",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": 1.4422
@@ -2074,7 +2042,7 @@
     },
     "dep_sprd_cd12": {
      "fred": "derived",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": -2.07
@@ -2082,7 +2050,7 @@
     },
     "dep_sprd_mmda": {
      "fred": "derived",
-     "status": "stale",
+     "status": "ok",
      "latest": {
       "date": "2026-11-01",
       "value": -3.24
@@ -2091,8 +2059,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2026-12-03T17:01:37+00:00",
-   "data_changed_at": "2026-12-03T16:56:12+00:00",
+   "checked_at": "2026-12-03T18:06:17+00:00",
+   "data_changed_at": "2026-12-03T18:00:56+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2107,15 +2075,15 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-03T16:17:09+00:00",
-   "data_changed_at": "2026-12-02T08:34:46+00:00",
+   "checked_at": "2026-12-03T18:06:22+00:00",
+   "data_changed_at": "2026-12-03T18:06:17+00:00",
    "series": {
     "gprd": {
      "fred": "GPRD",
      "status": "ok",
      "latest": {
       "date": "2026-12-01",
-      "value": 119.5256
+      "value": 136.6007
      }
     },
     "gprd_ma30": {
@@ -2123,7 +2091,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-01",
-      "value": 137.788
+      "value": 158.3292
      }
     },
     "gprd_act_ma30": {
@@ -2131,7 +2099,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-01",
-      "value": 131.0208
+      "value": 149.2797
      }
     },
     "gprd_thr_ma30": {
@@ -2139,7 +2107,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-01",
-      "value": 153.7657
+      "value": 175.6774
      }
     },
     "gpr_m": {
@@ -2433,8 +2401,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-03T16:11:49+00:00",
-   "data_changed_at": "2026-12-03T13:05:53+00:00",
+   "checked_at": "2026-12-03T18:00:56+00:00",
+   "data_changed_at": "2026-12-03T18:00:44+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2568,48 +2536,48 @@
      "fred": "VIXCLS",
      "status": "ok",
      "latest": {
-      "date": "2026-12-01",
-      "value": 19.26
+      "date": "2026-12-02",
+      "value": 18.38
      }
     },
     "move": {
      "fred": "^MOVE",
      "status": "ok",
      "latest": {
-      "date": "2026-12-02",
-      "value": 89.43
+      "date": "2026-12-03",
+      "value": 92.032
      }
     },
     "hy_lvl": {
      "fred": "BAMLH0A0HYM2",
      "status": "ok",
      "latest": {
-      "date": "2026-12-01",
-      "value": 3.51
+      "date": "2026-12-02",
+      "value": 3.48
      }
     },
     "hy_4w": {
      "fred": "BAMLH0A0HYM2",
      "status": "ok",
      "latest": {
-      "date": "2026-12-01",
-      "value": 0.11
+      "date": "2026-12-02",
+      "value": 0.16
      }
     },
     "bbb_lvl": {
      "fred": "BAMLC0A4CBBB",
      "status": "ok",
      "latest": {
-      "date": "2026-12-01",
-      "value": 1.2
+      "date": "2026-12-02",
+      "value": 1.18
      }
     },
     "bbb_4w": {
      "fred": "BAMLC0A4CBBB",
      "status": "ok",
      "latest": {
-      "date": "2026-12-01",
-      "value": 0.04
+      "date": "2026-12-02",
+      "value": 0.05
      }
     },
     "sloos_ci_std": {
@@ -2648,8 +2616,8 @@
      "fred": "ICSA",
      "status": "ok",
      "latest": {
-      "date": "2026-11-21",
-      "value": -6.0039
+      "date": "2026-11-28",
+      "value": -6.679
      }
     },
     "nco": {
@@ -2672,32 +2640,32 @@
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-12-02",
-      "value": -6.5933
+      "date": "2026-12-03",
+      "value": -7.0032
      }
     },
     "kre_xlf_3m": {
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-12-02",
-      "value": -6.8743
+      "date": "2026-12-03",
+      "value": -7.1073
      }
     },
     "iwm_spy_1m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-12-02",
-      "value": 1.0006
+      "date": "2026-12-03",
+      "value": 0.8247
      }
     },
     "iwm_spy_3m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-12-02",
-      "value": -2.43
+      "date": "2026-12-03",
+      "value": -2.0386
      }
     },
     "dep_pricing": {
@@ -2767,6 +2735,6 @@
    }
   }
  },
- "checked_at": "2026-12-03T17:01:37+00:00",
+ "checked_at": "2026-12-03T18:06:22+00:00",
  "ok": true
 }
