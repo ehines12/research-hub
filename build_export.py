@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build research-hub.html: one self-contained file (CSS, JS, Chart.js and all data inlined)."""
 import json
+import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
@@ -19,7 +20,7 @@ def main():
     html = html.replace('<link rel="stylesheet" href="assets/hub.css">', f"<style>\n{css}\n</style>")
     for src in ["vendor/chart.umd.min.js", "vendor/chartjs-adapter-date-fns.bundle.min.js", "assets/hub.js"]:
         js = (ROOT / src).read_text().replace("</script", "<\\/script")
-        html = html.replace(f'<script src="{src}"></script>', f"<script>\n{js}\n</script>")
+        html = re.sub(r'<script src="' + re.escape(src) + r'(\?v=[^"]*)?"></script>', lambda m: f"<script>\n{js}\n</script>", html)
     data = json.dumps(inline, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("<!--INLINE_DATA-->", f"<script>window.HUB_INLINE={data};</script>")
     out = ROOT / "research-hub.html"

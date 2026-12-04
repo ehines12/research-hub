@@ -13,6 +13,7 @@
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><circle cx="12" cy="11" r="3"/><path d="M12 8v-2M12 16v-2M9 11H7M17 11h-2"/></svg>',
     odds: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16L16 8"/><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></svg>',
     building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/><path d="M15.5 8.5L21 3"/></svg>',
     chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><circle cx="18" cy="7" r="1.2"/></svg>'
   };
   const EXT = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-1px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
@@ -79,6 +80,7 @@
       crumbs.innerHTML = '<a href="#/">Hub</a> / ' + esc(area.title);
       if (area.id === "companies") return sub ? companiesPage(sub) : companiesHome();
       if (area.id === "bank-ma") return bankMA(area);
+      if (area.id === "guidance-tracker") return guidanceTracker(area);
       if (area.status === "live") return dashboard(area);
       return soon(area);
     } catch (e) { app.innerHTML = '<p class="err">Failed to load: ' + esc(e.message) + "</p>"; }
@@ -973,6 +975,96 @@
       const sm = rows.length ? [["Median (filtered)"], ["Average (filtered)"]].map((r, i) => r.concat(Array(9).fill(""), C.map(c => { if (!c.stat) return ""; const v = (i ? avg : med)(nums(c.key)); return v == null ? "" : +v.toFixed(3); }))) : [];
       const blob = new Blob([[hdr].concat(L, sm).map(r => r.map(q).join(",")).concat(["", ...D.notes.map(q), ...D.exclusions.map(q)]).join("\r\n")], { type: "text/csv" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "bank-ma-" + (yr === "all" ? "all" : yr) + "-" + st + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+    };
+  }
+
+  // ---- Guidance Tracker (data/guidance-tracker.json, built by companies/nowcast/guidance_tracker.py from companies/guidance/items.json) ----
+  async function guidanceTracker(area) {
+    const D = await load("guidance-tracker");
+    document.title = area.title + " · Research Hub";
+    stamp.textContent = D.generated ? "Data last updated " + fmtTime(D.generated.replace(" ", "T") + ":00Z") + " · through " + D.through : "";
+    const LS = k => localStorage.getItem("gt-" + k), SS = (k, v) => localStorage.setItem("gt-" + k, v);
+    const tk = LS("tk") || "all", cat = LS("cat") || "all", vd = LS("vd") || "all", q = (LS("q") || "").toLowerCase(), oh = LS("oh") || "near";
+    let sk = LS("sk") || "ticker", sd = +(LS("sd") || 1);
+    const ALL = D.items, S = D.summary, SC = D.scorecards;
+    const cats = [...new Set(ALL.map(x => x.category))].sort();
+    const rows = ALL.filter(x => (tk === "all" || x.ticker === tk) && (cat === "all" || x.category === cat) &&
+      (vd === "all" || (vd === "risk" ? x.at_risk : x.verdict === vd)) &&
+      (!q || (x.metric + " " + x.guidance + " " + x.quote + " " + x.actual + " " + x.note).toLowerCase().includes(q)));
+    const VO = { beat: 0, met: 1, missed: 2, pending: 3 };
+    const val = (x, k) => k === "given" ? x.given_q : k === "period" ? x.period_key : k === "verdict" ? VO[x.verdict] + (x.at_risk ? 0.5 : 0) : x[k];
+    rows.sort((a, b) => { const x = val(a, sk), y = val(b, sk); const c = (typeof x === "number" && typeof y === "number" ? x - y : String(x || "").localeCompare(String(y || ""))) * sd;
+      return c || a.ticker.localeCompare(b.ticker) || a.given_q.localeCompare(b.given_q) || a.period_key.localeCompare(b.period_key); });
+    const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+    const vb = x => '<span class="gvd ' + x.verdict + '">' + x.verdict.toUpperCase() + "</span>" + (x.at_risk ? '<span class="gvd risk" title="Pending and flagged at risk">AT RISK</span>' : "");
+    const qb = x => '<span class="gqt ' + (x.quote_type.startsWith("paraphrase") ? "para" : x.third_party ? "tp" : "prim") + '">' + esc(x.quote_type) + "</span>";
+    const lnk = (u, l) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + l + " " + EXT + "</a>" : "";
+    const srcl = x => lnk(x.source, /transcript/i.test(x.source_type) ? "Call" : /presentation|deck/i.test(x.source_type) ? "Deck" : /release/i.test(x.source_type) ? "PR" : "8-K") +
+      (x.actual_source && x.actual_source !== x.source ? " " + lnk(x.actual_source, "Actual") : "");
+    const card = (t, v, d) => '<div class="kpi"><div class="t">' + t + '</div><div class="v">' + v + '</div><div class="d">' + d + "</div></div>";
+    const biasC = b => /^Conservative|Leans/.test(b) ? "pos" : /Aggressive/.test(b) ? "neg" : "flat";
+    // scorecard
+    const scBody = SC.map(c => '<tr class="gsr' + (tk === c.ticker ? " on" : "") + '" data-tk="' + esc(c.ticker) + '"><td class="sl b">' + esc(c.ticker) + ' <span class="sid">' + esc(c.name) + "</span></td>" +
+      '<td class="r">' + c.items + '</td><td class="r">' + c.scored + '</td><td class="r pos">' + c.beat + '</td><td class="r">' + c.met + '</td><td class="r' + (c.missed ? " neg" : "") + '">' + c.missed + '</td><td class="r">' + c.pending + "</td>" +
+      '<td class="r b">' + pct(c.hit_rate) + '</td><td class="' + biasC(c.bias) + '">' + esc(c.bias) + '</td><td class="r' + (c.at_risk ? " neg" : "") + '">' + (c.at_risk || "") + '</td><td class="gev">' + esc(c.evolution) + "</td></tr>").join("");
+    const scFoot = '<tr class="bms"><td class="sl b">All names</td><td class="r b">' + S.items + '</td><td class="r b">' + S.scored + '</td><td class="r b">' + S.beat + '</td><td class="r b">' + S.met + '</td><td class="r b">' + S.missed + '</td><td class="r b">' + S.pending + '</td><td class="r b">' + pct(S.hit_rate) + "</td><td>" + esc(S.bias) + '</td><td class="r b">' + S.at_risk + "</td><td></td></tr>";
+    const catT = '<table class="sumtbl qtbl gtcat"><thead><tr><th class="sl">Category</th><th class="r">Scored</th><th class="r">Beat</th><th class="r">Met</th><th class="r">Missed</th><th class="r">Pending</th><th class="r">Hit rate</th><th class="r">Beat rate</th></tr></thead><tbody>' +
+      D.by_category.map(c => '<tr><td class="sl b">' + esc(c.category) + '</td><td class="r">' + c.scored + '</td><td class="r">' + c.beat + '</td><td class="r">' + c.met + '</td><td class="r">' + c.missed + '</td><td class="r">' + c.pending + '</td><td class="r b">' + pct(c.hit_rate) + '</td><td class="r">' + pct(c.beat_rate) + "</td></tr>").join("") + "</tbody></table>";
+    // filters
+    const seg = (key, cur, opts) => '<div class="seg">' + opts.map(([k, l]) => '<button data-g' + key + '="' + esc(k) + '" class="' + (cur === k ? "on" : "") + '">' + esc(l) + "</button>").join("") + "</div>";
+    const nf = n => ALL.filter(x => tk === "all" || x.ticker === tk).filter(n).length;
+    const segV = seg("vd", vd, [["all", "All"], ["beat", "Beat " + nf(x => x.verdict === "beat")], ["met", "Met " + nf(x => x.verdict === "met")], ["missed", "Missed " + nf(x => x.verdict === "missed")], ["pending", "Pending " + nf(x => x.verdict === "pending")], ["risk", "At risk " + nf(x => x.at_risk)]]);
+    const selN = '<select id="gtk" class="gsel"><option value="all">All names</option>' + SC.map(c => '<option value="' + esc(c.ticker) + '"' + (tk === c.ticker ? " selected" : "") + ">" + esc(c.ticker + " · " + c.name) + "</option>").join("") + "</select>";
+    const selC = '<select id="gcat" class="gsel"><option value="all">All metrics</option>' + cats.map(c => '<option' + (cat === c ? " selected" : "") + ">" + esc(c) + "</option>").join("") + "</select>";
+    const th = (k, l, cl) => '<th class="' + (cl || "") + ' srt" data-gsk="' + k + '" title="Sort">' + esc(l) + (sk === k ? (sd > 0 ? " ▲" : " ▼") : "") + "</th>";
+    const head = "<tr>" + th("ticker", "Name", "sl") + th("given", "Given") + th("category", "Category") + th("metric", "Metric") + th("guidance", "Guidance") + th("period", "Applies to") + th("actual", "Actual") + th("verdict", "Verdict") + "<th>Source</th></tr>";
+    const body = rows.map(x => '<tr class="bmr" data-id="' + esc(x.id) + '"><td class="sl b"><span class="tw">▸</span> ' + esc(x.ticker) + "</td><td>" + esc(x.given) + "</td><td>" + esc(x.category) + '</td><td class="b">' + esc(x.metric) + '</td><td class="gtw">' + esc(x.guidance) + "</td><td>" + esc(x.period) + '</td><td class="gtw">' + esc(x.actual) + "</td><td>" + vb(x) + '</td><td class="srcs">' + srcl(x) + "</td></tr>" +
+      '<tr class="bmd" data-for="' + esc(x.id) + '" hidden><td colspan="9"><div class="bmdet gdet"><div><span class="hint">Quote</span> ' + qb(x) + '<blockquote>' + esc(x.quote || "–") + "</blockquote></div>" +
+      (x.note ? '<div><span class="hint">Note</span> ' + esc(x.note) + "</div>" : "") +
+      '<div><span class="hint">Guidance source</span> ' + esc(x.source_type) + " · " + lnk(x.source, esc(x.source.replace(/^https?:\/\//, "").slice(0, 90))) + "</div>" +
+      (x.actual_source ? '<div><span class="hint">Actual source</span> ' + lnk(x.actual_source, esc(String(x.actual_source).replace(/^https?:\/\//, "").slice(0, 90))) + "</div>" : "") + "</div></td></tr>").join("");
+    // outstanding
+    const near = x => ["2026-12", "2026-09"].includes(x.period_key);
+    const OUT = D.outstanding_ids.map(id => ALL.find(x => x.id === id)).filter(x => x && (tk === "all" || x.ticker === tk) && (oh === "near" ? near(x) : !near(x)));
+    const segO = seg("oh", oh, [["near", "Q4'26 / FY26 " + D.outstanding_ids.map(id => ALL.find(x => x.id === id)).filter(x => x && near(x) && (tk === "all" || x.ticker === tk)).length], ["far", "FY27 and later " + D.outstanding_ids.map(id => ALL.find(x => x.id === id)).filter(x => x && !near(x) && (tk === "all" || x.ticker === tk)).length]]);
+    const outT = '<table class="sumtbl qtbl bmtbl goutt"><thead><tr><th class="sl">Name</th><th>Applies to</th><th>Metric</th><th>Guidance</th><th>Tracking so far</th><th>Status</th><th>Note</th><th>Source</th></tr></thead><tbody>' +
+      (OUT.map(x => '<tr><td class="sl b">' + esc(x.ticker) + "</td><td>" + esc(x.period) + '</td><td class="b">' + esc(x.metric) + '</td><td class="gtw">' + esc(x.guidance) + '</td><td class="gtw">' + esc(x.actual) + "</td><td>" + vb(x) + '</td><td class="gtw hint">' + esc(x.note || "") + '</td><td class="srcs">' + srcl(x) + "</td></tr>").join("") || '<tr><td class="sl na" colspan="8">Nothing outstanding for this filter.</td></tr>') + "</tbody></table>";
+    const sel = SC.find(c => c.ticker === tk);
+    app.innerHTML = "<h1>" + esc(area.title) + '</h1><p class="sub">' + esc(D.about) + "</p>" +
+      '<div class="kpis sec">' + card("Guidance items", S.items, S.names + " names · " + S.scored + " scored · " + S.pending + " pending") +
+      card("Hit rate (beat + met)", pct(S.hit_rate), S.beat + " beat · " + S.met + " met · " + S.missed + " missed") +
+      card("Beat rate", pct(S.beat_rate), "share of scored items beaten") +
+      card("At-risk pending", S.at_risk, "pending items flagged at risk") +
+      card("Most conservative", S.most_conservative.join(", "), "highest (beats − misses) / scored") +
+      card("Least reliable", S.least_reliable.join(", "), "lowest hit rate (4+ scored)") + "</div>" +
+      "<h2>Scorecard by name</h2>" +
+      '<div class="qwrap"><table class="sumtbl qtbl bmtbl gsc"><thead><tr><th class="sl">Name</th><th class="r">Items</th><th class="r">Scored</th><th class="r">Beat</th><th class="r">Met</th><th class="r">Missed</th><th class="r">Pending</th><th class="r">Hit rate</th><th>Bias</th><th class="r">At risk</th><th>How guidance changed</th></tr></thead><tbody>' + scBody + "</tbody><tfoot>" + scFoot + "</tfoot></table></div>" +
+      '<div class="pnote">Hit rate = (beat + met) / scored; pending items are excluded. Bias uses (beats − misses) / scored: ≥ 40% conservative (sandbags), 10–40% leans conservative, ±10% balanced, below −10% aggressive; fewer than 4 scored = insufficient data. Click a name to filter the page.</div>' +
+      "<h2>By metric category</h2>" + '<div class="qwrap gcatw">' + catT + "</div>" +
+      '<h2 id="gt-out">Outstanding guidance' + (sel ? " · " + esc(sel.ticker) : "") + "</h2>" + '<div class="qbar"><div class="gtg"><span class="glab">Period</span>' + segO + "</div></div>" + '<div class="qwrap">' + outT + "</div>" +
+      '<h2 id="gt-items">All guidance items</h2>' +
+      '<div class="qbar"><div class="gtg"><span class="glab">Name</span>' + selN + '<span class="glab">Metric</span>' + selC + '<input id="gq" class="gsel" type="search" placeholder="Search text…" value="' + esc(LS("q") || "") + '">' +
+      '<span class="glab">Verdict</span>' + segV + (tk !== "all" || cat !== "all" || vd !== "all" || q ? '<button class="btn sm" id="gclr">Clear</button>' : "") + '</div><div class="qdl"><button class="btn sm" id="gtcsv">Download CSV</button>' + (INLINE ? "" : '<a class="btn sm" href="data/guidance-tracker.xlsx" download>Download Excel</a>') + "</div></div>" +
+      '<div class="qwrap"><table class="sumtbl qtbl bmtbl gitems"><thead>' + head + "</thead><tbody>" + (body || '<tr><td class="sl na" colspan="9">No items match these filters.</td></tr>') + "</tbody></table></div>" +
+      '<div class="pnote">' + rows.length + " of " + ALL.length + " items. Click a row for the quote, its type (primary filing, third-party transcript, or paraphrase of a third-party AI summary), notes and source links. Verdicts are scored against the guide as first given; later raises or cuts are shown in the guidance text.</div>" +
+      "<h2>Verdict rules</h2>" + Object.entries(D.verdict_rules).map(([k, v]) => '<div class="pnote"><b>' + esc(k) + "</b>: " + esc(v) + "</div>").join("") +
+      "<h2>Gaps &amp; caveats</h2>" + D.gaps.map(x => '<div class="pnote">' + esc(x) + "</div>").join("");
+    const re = (h) => guidanceTracker(area).then(() => { if (h) { const e = document.getElementById(h); if (e) e.scrollIntoView(); } });
+    app.querySelectorAll("tr.gsr").forEach(r => r.onclick = () => { SS("tk", tk === r.dataset.tk ? "all" : r.dataset.tk); re(); });
+    app.querySelectorAll("[data-gvd]").forEach(b => b.onclick = () => { SS("vd", b.dataset.gvd); re("gt-items"); });
+    app.querySelectorAll("[data-goh]").forEach(b => b.onclick = () => { SS("oh", b.dataset.goh); re("gt-out"); });
+    document.getElementById("gtk").onchange = e => { SS("tk", e.target.value); re("gt-items"); };
+    document.getElementById("gcat").onchange = e => { SS("cat", e.target.value); re("gt-items"); };
+    const gq = document.getElementById("gq"); let tmr; gq.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { SS("q", gq.value); re("gt-items").then(() => { const g = document.getElementById("gq"); g.focus(); g.setSelectionRange(g.value.length, g.value.length); }); }, 350); };
+    const cl = document.getElementById("gclr"); if (cl) cl.onclick = () => { ["tk", "cat", "vd", "q"].forEach(k => localStorage.removeItem("gt-" + k)); re("gt-items"); };
+    app.querySelectorAll("th[data-gsk]").forEach(h => h.onclick = () => { const k = h.dataset.gsk; SS("sd", k === sk ? -sd : 1); SS("sk", k); re("gt-items"); });
+    app.querySelectorAll("table.gitems tr.bmr").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; const dr = app.querySelector('tr.bmd[data-for="' + r.dataset.id + '"]'); dr.hidden = !dr.hidden; r.classList.toggle("open", !dr.hidden); });
+    document.getElementById("gtcsv").onclick = () => {
+      const cq = v => { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      const K = [["ticker", "Ticker"], ["given", "Given"], ["category", "Category"], ["metric", "Metric"], ["guidance", "Guidance (range / value)"], ["quote", "Quote"], ["quote_type", "Quote type"], ["period", "Applies to"], ["actual", "Actual"], ["verdict", "Verdict"], ["at_risk", "At risk"], ["note", "Note"], ["source", "Source"], ["source_type", "Source type"], ["actual_source", "Actual source"]];
+      const L = rows.map(x => K.map(([k]) => k === "at_risk" ? (x.at_risk ? "Y" : "") : x[k]));
+      const blob = new Blob([[K.map(k => k[1])].concat(L).map(r => r.map(cq).join(",")).concat(["", ...D.gaps.map(cq)]).join("\r\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "guidance-tracker-" + (tk === "all" ? "all" : tk) + (vd !== "all" ? "-" + vd : "") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
     };
   }
 

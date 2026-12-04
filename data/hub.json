@@ -62,6 +62,14 @@
    "status": "live",
    "tagline": "US bank deals > $500M: pricing, marks, accretion and dilution as announced",
    "description": "US bank and thrift whole-company acquisitions with deal value above $500M announced 2024 through Nov 2026. Deal terms, target profile and pro forma metrics as announced, each sourced to the merger press release or investor deck on SEC EDGAR; status and close date checked automatically."
+  },
+  {
+   "id": "guidance-tracker",
+   "title": "Guidance Tracker",
+   "icon": "target",
+   "status": "live",
+   "tagline": "Management guidance vs actuals for owned bank names",
+   "description": "Every piece of management guidance (NII/NIM, loans and deposits, fees, expenses, credit, capital, M&A) for 16 owned SMID banks since Q4 2024, with the verbatim quote and source, the reported actual and a beat / met / missed / pending verdict. Per-name hit rates and bias, a cross-name summary, and outstanding Q4'26 and FY27 guidance."
   }
  ],
  "links": [
