@@ -1,6 +1,6 @@
 {
  "asof_prices": "2026-12-03",
- "generated": "2026-12-03T21:06+00:00",
+ "generated": "2026-12-04T10:53+00:00",
  "current": {
   "q": "Q4 2026",
   "avg_aum": 99.45,
@@ -26,8 +26,8 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 6.78,
-   "Global/intl real estate (REET)": 4.29,
+   "U.S. real estate (VNQ)": 6.79,
+   "Global/intl real estate (REET)": 4.27,
    "Global listed infrastructure (IGF)": 8.77,
    "Preferred securities (PFF)": -6.0,
    "Multi-strategy real assets / other (GNR)": -4.1
@@ -255,107 +255,107 @@
    },
    {
     "d": "2026-12-03",
-    "aum": 100.592,
+    "aum": 100.595,
     "proj": false
    },
    {
     "d": "2026-12-04",
-    "aum": 100.602,
+    "aum": 100.605,
     "proj": true
    },
    {
     "d": "2026-12-07",
-    "aum": 100.613,
+    "aum": 100.615,
     "proj": true
    },
    {
     "d": "2026-12-08",
-    "aum": 100.623,
+    "aum": 100.626,
     "proj": true
    },
    {
     "d": "2026-12-09",
-    "aum": 100.633,
+    "aum": 100.636,
     "proj": true
    },
    {
     "d": "2026-12-10",
-    "aum": 100.644,
+    "aum": 100.647,
     "proj": true
    },
    {
     "d": "2026-12-11",
-    "aum": 100.654,
+    "aum": 100.657,
     "proj": true
    },
    {
     "d": "2026-12-14",
-    "aum": 100.665,
+    "aum": 100.667,
     "proj": true
    },
    {
     "d": "2026-12-15",
-    "aum": 100.675,
+    "aum": 100.678,
     "proj": true
    },
    {
     "d": "2026-12-16",
-    "aum": 100.685,
+    "aum": 100.688,
     "proj": true
    },
    {
     "d": "2026-12-17",
-    "aum": 100.696,
+    "aum": 100.699,
     "proj": true
    },
    {
     "d": "2026-12-18",
-    "aum": 100.706,
+    "aum": 100.709,
     "proj": true
    },
    {
     "d": "2026-12-21",
-    "aum": 100.717,
+    "aum": 100.719,
     "proj": true
    },
    {
     "d": "2026-12-22",
-    "aum": 100.727,
+    "aum": 100.73,
     "proj": true
    },
    {
     "d": "2026-12-23",
-    "aum": 100.737,
+    "aum": 100.74,
     "proj": true
    },
    {
     "d": "2026-12-24",
-    "aum": 100.748,
+    "aum": 100.75,
     "proj": true
    },
    {
     "d": "2026-12-25",
-    "aum": 100.758,
+    "aum": 100.761,
     "proj": true
    },
    {
     "d": "2026-12-28",
-    "aum": 100.768,
+    "aum": 100.771,
     "proj": true
    },
    {
     "d": "2026-12-29",
-    "aum": 100.779,
+    "aum": 100.782,
     "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 100.789,
+    "aum": 100.792,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 100.8,
+    "aum": 100.802,
     "proj": true
    }
   ]
@@ -888,9 +888,9 @@
   }
  },
  "wealth": {
-  "snapshots": 31,
+  "snapshots": 32,
   "first": "2026-10-29",
-  "last": "2026-12-03",
+  "last": "2026-12-04",
   "weeks": [
    {
     "from": "2026-10-31",
@@ -922,14 +922,14 @@
    },
    {
     "from": "2026-11-28",
-    "to": "2026-12-03",
-    "flow_m": 139.7,
+    "to": "2026-12-04",
+    "flow_m": 142.2,
     "funds": 16,
-    "stale": 16
+    "stale": 9
    }
   ],
   "cov_mf_bn": 39.58,
-  "cov_etf_bn": 1.48,
+  "cov_etf_bn": 1.59,
   "rep_mf_bn": 40.012,
   "rep_etf_bn": 1.31,
   "rep_asof": "2026-09-30",
@@ -997,37 +997,37 @@
    {
     "sym": "CSRE",
     "name": "Real Estate Active ETF",
-    "na_bn": 0.67,
+    "na_bn": 0.732,
     "etf": true
    },
    {
     "sym": "CSPF",
     "name": "Preferred & Income Opp. Active ETF",
-    "na_bn": 0.38,
+    "na_bn": 0.445,
     "etf": true
    },
    {
     "sym": "CSNR",
     "name": "Natural Resources Active ETF",
-    "na_bn": 0.126,
+    "na_bn": 0.118,
     "etf": true
    },
    {
     "sym": "CSSD",
     "name": "Short Duration Pref. Active ETF",
-    "na_bn": 0.067,
+    "na_bn": 0.072,
     "etf": true
    },
    {
     "sym": "CSIO",
     "name": "Infrastructure Opp. Active ETF",
-    "na_bn": 0.052,
+    "na_bn": 0.056,
     "etf": true
    },
    {
     "sym": "CSEN",
     "name": "Future of Energy Active ETF",
-    "na_bn": 0.165,
+    "na_bn": 0.149,
     "etf": true
    },
    {
