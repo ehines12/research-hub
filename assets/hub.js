@@ -80,7 +80,7 @@
       crumbs.innerHTML = '<a href="#/">Hub</a> / ' + esc(area.title);
       if (area.id === "companies") return sub ? companiesPage(sub) : companiesHome();
       if (area.id === "bank-ma") return bankMA(area);
-      if (area.id === "guidance-tracker") return guidanceTracker(area);
+      if (area.id === "guidance-tracker") return guidanceTracker(area, sub);
       if (area.status === "live") return dashboard(area);
       return soon(area);
     } catch (e) { app.innerHTML = '<p class="err">Failed to load: ' + esc(e.message) + "</p>"; }
@@ -978,8 +978,51 @@
     };
   }
 
+  // ---- Guidance Tracker: per-company drill-down (#/guidance-tracker/<TICKER>) ----
+  function gtDetail(area, D, T, H) {
+    const SC = D.scorecards, c = SC.find(x => x.ticker === T), back = '<a class="btn sm" href="#/guidance-tracker">← Back to summary</a>';
+    crumbs.innerHTML = '<a href="#/">Hub</a> / <a href="#/guidance-tracker">' + esc(area.title) + "</a> / " + esc(c ? c.ticker : T);
+    if (!c) { document.title = area.title + " · Research Hub"; app.innerHTML = '<h1>Unknown name “' + esc(T) + '”</h1><p class="sub">No guidance data for this ticker. Names tracked: ' + SC.map(x => esc(x.ticker)).join(", ") + ".</p>" + back; return; }
+    document.title = c.ticker + " guidance · " + area.title + " · Research Hub";
+    const { vb, qb, lnk, srcl, card, biasC, pct } = H;
+    const LS = k => localStorage.getItem("gtd-" + k), SS = (k, v) => localStorage.setItem("gtd-" + k, v);
+    const vd = LS("vd") || "all", ord = +(LS("ord") || -1);
+    const mine = D.items.filter(x => x.ticker === c.ticker);
+    const nf = f => mine.filter(f).length;
+    const rows = mine.filter(x => vd === "all" || (vd === "risk" ? x.at_risk : x.verdict === vd))
+      .sort((a, b) => ord * (a.period_key.localeCompare(b.period_key) || a.given_q.localeCompare(b.given_q)) || a.id.localeCompare(b.id));
+    const seg = '<div class="seg">' + [["all", "All " + mine.length], ["beat", "Beat " + nf(x => x.verdict === "beat")], ["met", "Met " + nf(x => x.verdict === "met")], ["missed", "Missed " + nf(x => x.verdict === "missed")], ["pending", "Pending " + nf(x => x.verdict === "pending")], ["risk", "At risk " + nf(x => x.at_risk)]]
+      .map(([k, l]) => '<button data-dvd="' + k + '" class="' + (vd === k ? "on" : "") + '">' + l + "</button>").join("") + "</div>";
+    const i = SC.indexOf(c), prv = SC[(i + SC.length - 1) % SC.length], nxt = SC[(i + 1) % SC.length];
+    const nav = '<div class="qdl">' + back + ' <a class="btn sm" href="#/guidance-tracker/' + esc(prv.ticker) + '">← ' + esc(prv.ticker) + '</a> <a class="btn sm" href="#/guidance-tracker/' + esc(nxt.ticker) + '">' + esc(nxt.ticker) + " →</a></div>";
+    const bc = c.by_category.length ? '<div class="qwrap gcatw"><table class="sumtbl qtbl gtcat"><thead><tr><th class="sl">Metric category</th><th class="r">Items</th><th class="r">Scored</th><th class="r">Beat</th><th class="r">Met</th><th class="r">Missed</th><th class="r">Pending</th><th class="r">Hit rate</th></tr></thead><tbody>' +
+      c.by_category.map(k => '<tr><td class="sl b">' + esc(k.category) + '</td><td class="r">' + k.items + '</td><td class="r">' + k.scored + '</td><td class="r">' + k.beat + '</td><td class="r">' + k.met + '</td><td class="r' + (k.missed ? " neg" : "") + '">' + k.missed + '</td><td class="r">' + k.pending + '</td><td class="r b">' + pct(k.hit_rate) + "</td></tr>").join("") + "</tbody></table></div>" : "";
+    const body = rows.map(x => '<tr class="bmr" data-id="' + esc(x.id) + '"><td class="sl b"><span class="tw">▸</span> ' + esc(x.period) + "</td><td>" + esc(x.given) + "</td><td>" + esc(x.category) + '</td><td class="b">' + esc(x.metric) + '</td><td class="gtw">' + esc(x.guidance) + '</td><td class="gtw">' + esc(x.actual || "n/a") + "</td><td>" + vb(x) + '</td><td class="srcs">' + srcl(x) + "</td></tr>" +
+      '<tr class="bmd" data-for="' + esc(x.id) + '" hidden><td colspan="8"><div class="bmdet gdet"><div><span class="hint">Quote</span> ' + qb(x) + "<blockquote>" + esc(x.quote || "–") + "</blockquote></div>" +
+      (x.note ? '<div><span class="hint">Note</span> ' + esc(x.note) + "</div>" : "") +
+      '<div><span class="hint">Guidance source</span> ' + esc(x.source_type) + " · " + lnk(x.source, esc((x.source || "").replace(/^https?:\/\//, "").slice(0, 90))) + "</div>" +
+      (x.actual_source ? '<div><span class="hint">Actual source</span> ' + lnk(x.actual_source, esc(String(x.actual_source).replace(/^https?:\/\//, "").slice(0, 90))) + "</div>" : "") + "</div></td></tr>").join("");
+    app.innerHTML = '<div class="qbar"><div><h1>' + esc(c.name) + " (" + esc(c.ticker) + ')</h1><p class="sub" style="margin:0">' + esc(c.takeaway || "") + "</p></div>" + nav + "</div>" +
+      '<div class="kpis sec">' + card("Hit rate (beat + met)", c.hit_rate == null ? "n/a" : pct(c.hit_rate), c.scored + " scored of " + c.items + " items") +
+      card("Beat · Met · Missed", '<span class="pos">' + c.beat + "</span> · " + c.met + " · " + (c.missed ? '<span class="neg">' + c.missed + "</span>" : "0"), "pending items excluded") +
+      card("Pending", c.pending, c.at_risk ? '<span class="neg">' + c.at_risk + " flagged at risk</span>" : "none flagged at risk") +
+      card("Bias", '<span class="' + biasC(c.bias) + '" style="font-size:18px">' + esc(c.bias) + "</span>", "(beats − misses) / scored") + "</div>" +
+      "<h2>How guidance changed</h2>" + '<div class="pnote gnar">' + esc(c.evolution || "n/a") + "</div>" +
+      (c.caveats && c.caveats.length ? "<h2>Coverage notes &amp; caveats</h2>" + c.caveats.map(x => '<div class="pnote">' + esc(x) + "</div>").join("") : "") +
+      (bc ? "<h2>By metric category</h2>" + bc : "") +
+      '<h2>Guidance items</h2><div class="qbar"><div class="gtg"><span class="glab">Verdict</span>' + seg + '<span class="glab">Order</span><button class="btn sm" id="gdord">' + (ord < 0 ? "Newest first ▼" : "Oldest first ▲") + '</button></div><div class="qdl"><button class="btn sm" id="gdexp">Expand all</button></div></div>' +
+      '<div class="qwrap"><table class="sumtbl qtbl bmtbl gitems"><thead><tr><th class="sl">Applies to</th><th>Given</th><th>Category</th><th>Metric</th><th>Guidance</th><th>Actual</th><th>Verdict</th><th>Source</th></tr></thead><tbody>' +
+      (body || '<tr><td class="sl na" colspan="8">No items match this filter.</td></tr>') + "</tbody></table></div>" +
+      '<div class="pnote">' + rows.length + " of " + mine.length + " items for " + esc(c.ticker) + ". Click a row for the quote, its type (primary filing, third-party transcript, or paraphrase of a third-party AI summary), notes and source links. Verdicts are scored against the guide as first given.</div>" + back;
+    const re = () => gtDetail(area, D, T, H);
+    app.querySelectorAll("[data-dvd]").forEach(b => b.onclick = () => { SS("vd", b.dataset.dvd); re(); });
+    document.getElementById("gdord").onclick = () => { SS("ord", -ord); re(); };
+    app.querySelectorAll("tr.bmr").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; const d = app.querySelector('tr.bmd[data-for="' + r.dataset.id + '"]'); d.hidden = !d.hidden; r.classList.toggle("open", !d.hidden); });
+    document.getElementById("gdexp").onclick = e => { const open = e.target.textContent === "Expand all"; app.querySelectorAll("tr.bmd").forEach(d => d.hidden = !open); app.querySelectorAll("tr.bmr").forEach(r => { r.classList.toggle("open", open); }); e.target.textContent = open ? "Collapse all" : "Expand all"; };
+  }
+
   // ---- Guidance Tracker (data/guidance-tracker.json, built by companies/nowcast/guidance_tracker.py from companies/guidance/items.json) ----
-  async function guidanceTracker(area) {
+  async function guidanceTracker(area, sub) {
     const D = await load("guidance-tracker");
     document.title = area.title + " · Research Hub";
     stamp.textContent = D.generated ? "Data last updated " + fmtTime(D.generated.replace(" ", "T") + ":00Z") + " · through " + D.through : "";
@@ -1003,11 +1046,19 @@
       (x.actual_source && x.actual_source !== x.source ? " " + lnk(x.actual_source, "Actual") : "");
     const card = (t, v, d) => '<div class="kpi"><div class="t">' + t + '</div><div class="v">' + v + '</div><div class="d">' + d + "</div></div>";
     const biasC = b => /^Conservative|Leans/.test(b) ? "pos" : /Aggressive/.test(b) ? "neg" : "flat";
+    if (sub) return gtDetail(area, D, String(sub).toUpperCase(), { vb, qb, lnk, srcl, card, biasC, pct });
+    // company tiles: one per name; click opens #/guidance-tracker/<TICKER>
+    const tiles = '<div class="gtiles">' + SC.map(c => '<a class="gtile ' + (c.hit_rate == null ? "flat" : biasC(c.bias)) + '" href="#/guidance-tracker/' + esc(c.ticker) + '" title="Open ' + esc(c.name) + ' guidance history">' +
+      '<div class="gth"><span class="gtk">' + esc(c.ticker) + '</span><span class="gtn">' + esc(c.name) + '</span>' + (c.at_risk ? '<span class="gvd risk" title="Pending items flagged at risk">' + c.at_risk + " AT RISK</span>" : "") + "</div>" +
+      '<div class="gtr"><span class="gthr ' + (c.hit_rate == null ? "na" : "") + '">' + (c.hit_rate == null ? "n/a" : pct(c.hit_rate)) + '</span><span class="gtrl">hit rate<br><b class="' + (c.hit_rate == null ? "flat" : biasC(c.bias)) + '">' + esc(c.bias) + "</b></span></div>" +
+      '<div class="gtc"><span class="pos"><b>' + c.beat + "</b> beat</span><span><b>" + c.met + "</b> met</span><span" + (c.missed ? ' class="neg"' : "") + "><b>" + c.missed + "</b> missed</span><span><b>" + c.pending + "</b> pending</span></div>" +
+      '<div class="gtt">' + esc(c.takeaway || "") + "</div>" +
+      '<div class="gtf">' + c.scored + " scored of " + c.items + ' items <span class="gto">Open →</span></div></a>').join("") + "</div>";
     // scorecard
     const scBody = SC.map(c => '<tr class="gsr' + (tk === c.ticker ? " on" : "") + '" data-tk="' + esc(c.ticker) + '"><td class="sl b">' + esc(c.ticker) + ' <span class="sid">' + esc(c.name) + "</span></td>" +
       '<td class="r">' + c.items + '</td><td class="r">' + c.scored + '</td><td class="r pos">' + c.beat + '</td><td class="r">' + c.met + '</td><td class="r' + (c.missed ? " neg" : "") + '">' + c.missed + '</td><td class="r">' + c.pending + "</td>" +
-      '<td class="r b">' + pct(c.hit_rate) + '</td><td class="' + biasC(c.bias) + '">' + esc(c.bias) + '</td><td class="r' + (c.at_risk ? " neg" : "") + '">' + (c.at_risk || "") + '</td><td class="gev">' + esc(c.evolution) + "</td></tr>").join("");
-    const scFoot = '<tr class="bms"><td class="sl b">All names</td><td class="r b">' + S.items + '</td><td class="r b">' + S.scored + '</td><td class="r b">' + S.beat + '</td><td class="r b">' + S.met + '</td><td class="r b">' + S.missed + '</td><td class="r b">' + S.pending + '</td><td class="r b">' + pct(S.hit_rate) + "</td><td>" + esc(S.bias) + '</td><td class="r b">' + S.at_risk + "</td><td></td></tr>";
+      '<td class="r b">' + pct(c.hit_rate) + '</td><td class="' + biasC(c.bias) + '">' + esc(c.bias) + '</td><td class="r' + (c.at_risk ? " neg" : "") + '">' + (c.at_risk || "") + "</td></tr>").join("");
+    const scFoot = '<tr class="bms"><td class="sl b">All names</td><td class="r b">' + S.items + '</td><td class="r b">' + S.scored + '</td><td class="r b">' + S.beat + '</td><td class="r b">' + S.met + '</td><td class="r b">' + S.missed + '</td><td class="r b">' + S.pending + '</td><td class="r b">' + pct(S.hit_rate) + "</td><td>" + esc(S.bias) + '</td><td class="r b">' + S.at_risk + "</td></tr>";
     const catT = '<table class="sumtbl qtbl gtcat"><thead><tr><th class="sl">Category</th><th class="r">Scored</th><th class="r">Beat</th><th class="r">Met</th><th class="r">Missed</th><th class="r">Pending</th><th class="r">Hit rate</th><th class="r">Beat rate</th></tr></thead><tbody>' +
       D.by_category.map(c => '<tr><td class="sl b">' + esc(c.category) + '</td><td class="r">' + c.scored + '</td><td class="r">' + c.beat + '</td><td class="r">' + c.met + '</td><td class="r">' + c.missed + '</td><td class="r">' + c.pending + '</td><td class="r b">' + pct(c.hit_rate) + '</td><td class="r">' + pct(c.beat_rate) + "</td></tr>").join("") + "</tbody></table>";
     // filters
@@ -1037,9 +1088,10 @@
       card("At-risk pending", S.at_risk, "pending items flagged at risk") +
       card("Most conservative", S.most_conservative.join(", "), "highest (beats − misses) / scored") +
       card("Least reliable", S.least_reliable.join(", "), "lowest hit rate (4+ scored)") + "</div>" +
+      '<h2>By company <span class="hint">click a tile for that name\'s full guidance history</span></h2>' + tiles +
       "<h2>Scorecard by name</h2>" +
-      '<div class="qwrap"><table class="sumtbl qtbl bmtbl gsc"><thead><tr><th class="sl">Name</th><th class="r">Items</th><th class="r">Scored</th><th class="r">Beat</th><th class="r">Met</th><th class="r">Missed</th><th class="r">Pending</th><th class="r">Hit rate</th><th>Bias</th><th class="r">At risk</th><th>How guidance changed</th></tr></thead><tbody>' + scBody + "</tbody><tfoot>" + scFoot + "</tfoot></table></div>" +
-      '<div class="pnote">Hit rate = (beat + met) / scored; pending items are excluded. Bias uses (beats − misses) / scored: ≥ 40% conservative (sandbags), 10–40% leans conservative, ±10% balanced, below −10% aggressive; fewer than 4 scored = insufficient data. Click a name to filter the page.</div>' +
+      '<div class="qwrap"><table class="sumtbl qtbl bmtbl gsc"><thead><tr><th class="sl">Name</th><th class="r">Items</th><th class="r">Scored</th><th class="r">Beat</th><th class="r">Met</th><th class="r">Missed</th><th class="r">Pending</th><th class="r">Hit rate</th><th>Bias</th><th class="r">At risk</th></tr></thead><tbody>' + scBody + "</tbody><tfoot>" + scFoot + "</tfoot></table></div>" +
+      '<div class="pnote">Hit rate = (beat + met) / scored; pending items are excluded. Bias uses (beats − misses) / scored: ≥ 40% conservative (sandbags), 10–40% leans conservative, ±10% balanced, below −10% aggressive; fewer than 4 scored = insufficient data. Click a row to filter the lists below to that name, or open its tile above for the full history.</div>' +
       "<h2>By metric category</h2>" + '<div class="qwrap gcatw">' + catT + "</div>" +
       '<h2 id="gt-out">Outstanding guidance' + (sel ? " · " + esc(sel.ticker) : "") + "</h2>" + '<div class="qbar"><div class="gtg"><span class="glab">Period</span>' + segO + "</div></div>" + '<div class="qwrap">' + outT + "</div>" +
       '<h2 id="gt-items">All guidance items</h2>' +

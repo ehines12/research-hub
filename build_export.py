@@ -17,7 +17,7 @@ def main():
         if a.get("status") == "live" and f.exists():
             inline[a["id"]] = json.loads(f.read_text())
     css = (ROOT / "assets/hub.css").read_text()
-    html = html.replace('<link rel="stylesheet" href="assets/hub.css">', f"<style>\n{css}\n</style>")
+    html = re.sub(r'<link rel="stylesheet" href="assets/hub.css(\?v=[^"]*)?">', lambda m: f"<style>\n{css}\n</style>", html)
     for src in ["vendor/chart.umd.min.js", "vendor/chartjs-adapter-date-fns.bundle.min.js", "assets/hub.js"]:
         js = (ROOT / src).read_text().replace("</script", "<\\/script")
         html = re.sub(r'<script src="' + re.escape(src) + r'(\?v=[^"]*)?"></script>', lambda m: f"<script>\n{js}\n</script>", html)

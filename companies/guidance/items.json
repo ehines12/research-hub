@@ -10,91 +10,109 @@
   {
    "ticker": "SSB",
    "name": "SouthState",
+   "takeaway": "Beat FY25 guides; FY26 NIM guide walked down to 3.75–3.85%.",
    "evolution": "FY25 guides were beaten: NIM 3.85% vs 3.60–3.70%, fees above 50–55 bp, CET1 11% at the IBTX close. The FY26 NIM guide of 3.80–3.90% was cut to 3.75–3.80% after Q1 on deposit competition; it is now 3.75–3.85% through 2027. Capital return ran above the 40–60% payout framework."
   },
   {
    "ticker": "FBNC",
    "name": "First Bancorp",
+   "takeaway": "No earnings calls or forward P&L guidance; only M&A items tracked.",
    "evolution": "No earnings calls and no forward P&L guidance in releases or decks. Only M&A guidance is tracked: the First Carolina closing window narrowed from \"late Q4'26 or early Q1'27\" to \"early Q1'27\"."
   },
   {
    "ticker": "GBCI",
    "name": "Glacier Bancorp",
+   "takeaway": "Beat 2025 margin targets every quarter; 2H26 NIM hit the 4% target.",
    "evolution": "Beat its 2025 margin targets every quarter (Q4'25 exit 3.58% vs about 3.40%) and met or beat its core-expense guides. 2H26 NIM reached 4.01%, hitting the 4% target. The FY26 expense range narrowed to $750–760M."
   },
   {
    "ticker": "ABCB",
    "name": "Ameris Bancorp",
+   "takeaway": "Guided NIM compression for 6 straight qtrs while NIM rose 3.73%→3.88%.",
    "evolution": "Guided to NIM compression for six straight quarters and it never came (3.73% to 3.88%). FY25 loan and deposit growth missed (low single digits vs mid), and expenses fell vs a +4.5–5% guide. Credit is running below the 20–25 bp NCO guide."
   },
   {
    "ticker": "UCB",
    "name": "United Community Banks",
+   "takeaway": "NIM guides met or beaten every quarter; misses on balance sheet growth and a Q4'25 expense guide.",
    "evolution": "Quarterly NIM guides were met or beaten in every quarter. The Q3'26 margin held flat against a −20 to −30 bp guide for the Navitas sale. Balance sheet growth and a Q4'25 expense guide were the misses. FY26 loan growth is tracking above 5–6%."
   },
   {
    "ticker": "WTFC",
    "name": "Wintrust Financial",
+   "takeaway": "Loan growth beat repeatedly and ~3.50% NIM guide met every quarter; FY25 expenses overshot.",
    "evolution": "Loan growth beat repeatedly (FY25 +11% vs mid-to-high single digits). The NIM guide of about 3.50% was met every quarter. FY25 expense growth of +7.8% exceeded the mid-single-digit guide, partly because of Macatawa."
   },
   {
    "ticker": "CFR",
    "name": "Cullen/Frost Bankers",
+   "takeaway": "Clearest sandbagger: FY25 NII guide raised three times and still beaten (+8.2%).",
    "evolution": "The clearest sandbagger. FY25 NII guidance was raised three times (+4–6% to +7–8%) and still beaten (+8.2%). Every FY26 line except expenses has been raised each quarter: NII +3–5% to +5–5.5%, loans 5–7% to 8–8.5%, fees 4–5% to 8.5–9%."
   },
   {
    "ticker": "PEBO",
    "name": "Peoples Bancorp",
+   "takeaway": "Met FY25 guides; FY26 organic loan growth at risk (+1.2% in 9 months vs 3–5%).",
    "evolution": "Met its FY25 guides, generally at the top. The FY26 NIM guide was raised twice (4.16/4.23/4.31% vs 4.00–4.20%), helped by rate hikes. FY26 organic loan growth is at risk (+1.2% in 9 months vs 3–5%). The 2027 NIM of 4.30–4.50% depends on further hikes."
   },
   {
    "ticker": "WSBC",
    "name": "WesBanco",
+   "takeaway": "Met or beat 2025 guides; 2026 margin path walked down to about 3.60%.",
    "evolution": "Met or beat its 2025 NIM, loan and expense guides. The 2026 margin path has been walked down: the 2H26 target of mid-to-high 3.60s became about 3.60%, and Q4 is guided 1–2 bp below Q3. Expenses and fees are on guide."
   },
   {
    "ticker": "CBU",
    "name": "Community Financial System",
+   "takeaway": "Beat on margin and raised FY26 NII guide twice; expenses running above original guide.",
    "evolution": "Beat on the margin (2025 averaged +5 bp a quarter vs +3–5; Q3'26 +8 bp vs +1 to −2 bp) and raised the FY26 NII guide twice (+8–12% to +11–11.5%). FY25 expense growth of +7.1% exceeded the mid-single-digit guide. FY26 expenses will land above the original $535–550M because of acquisitions."
   },
   {
    "ticker": "EWBC",
    "name": "East West Bancorp",
+   "takeaway": "Systematically conservative on revenue: FY25 NII guide went from +4–6% to >10% (actual +12%).",
    "evolution": "Systematically conservative on revenue. FY25 NII guidance went from +4–6% to >10% (actual +12%), and NCO guidance was cut twice (25–35 bp to 10–20 bp; actual about 11 bp). FY26 NII has been raised every quarter (+5–7% to +9–10%), while expenses track the 7–9% guide."
   },
   {
    "ticker": "NBHC",
    "name": "National Bank Holdings",
+   "takeaway": "Weakest record: FY25 loans fell 4% vs mid-single-digit growth guided; FY26 targets at risk.",
    "evolution": "The weakest record. FY25 loans fell 4% vs mid-single-digit growth guided, and fees missed $72–77M. FY26 targets (about 10% loan growth, fees of $75–80M) both look at risk on Q4 guidance, though the NIM guide of about 4% is holding."
   },
   {
    "ticker": "SBCF",
    "name": "Seacoast Banking",
+   "takeaway": "Beat fee and NIM guides consistently; deposits flat vs low-to-mid-single-digit growth guided.",
    "evolution": "Beat its fee and NIM guides consistently (Q1'25 core NIM +19 bp vs +7–10). Quarterly adjusted expense guides were mixed, with two small misses at the top of the range. FY26 EPS is tracking the high end of $2.48–2.52, but deposits are flat vs low-to-mid-single-digit growth guided."
   },
   {
    "ticker": "HWC",
    "name": "Hancock Whitney",
+   "takeaway": "Mixed FY25 (NII and loans missed initial guides); TRMK deal (announced 11/12/26) is the big outstanding item.",
    "evolution": "FY25 was mixed: NII (+2.5% vs +3.5–4.5%) and loans missed the initial guides, while fees, PPNR and credit beat or met. FY26 guides have been raised mainly through the OFB deal. TRMK, announced 11/12/26, is the big outstanding item."
   },
   {
    "ticker": "COLB",
    "name": "Columbia Banking System",
+   "takeaway": "Mostly beats: expenses below guide, buybacks at the top of range; one NIM miss recovered in Q3.",
    "evolution": "Mostly beats. Expenses ex-CDI ran about $328M against guides of $330–345M, and management said the PPBI cost-save target was exceeded. Buybacks were delivered at the top of the $150–200M range. One NIM miss (Q2'26 3.93% vs crossing 4%) was recovered in Q3 (4.11%)."
   },
   {
    "ticker": "UBSI",
    "name": "United Bankshares",
+   "takeaway": "Explicit dollar guidance in every deck; FY25 NII raised three times and still beaten.",
    "evolution": "Publishes explicit dollar guidance in every deck (primary source). FY25 NII was raised three times and still beaten ($1.102B vs initial $1.02–1.05B), and provision came in under plan. FY26 guides have narrowed toward the middle (NII) or the top (fees), with provision cut from $48M to $27.5M."
   },
   {
    "ticker": "UMBF",
    "name": "UMB Financial",
+   "takeaway": "Beats on core NIM but missed operating-expense guides in four of six quarters.",
    "evolution": "HTLF closed early (Jan 31, 2025) and the $124M / 27.5% cost saves were fully realized by the Q4'25 call, ahead of the Q1'26 deadline. Core NIM (ex all accretion) beat or met in five of six quarters after a 5 bp Q3'25 miss, rising from 2.75% in Q1'25 to 3.10% in Q3'26 against mostly \"flat\" guides. Operating expenses missed four of six quarterly guides (Q2'25, Q4'25, Q2'26, Q3'26). FY26 positive operating leverage is tracking (+11.5% through Q3). El Dorado is expected to close in 1Q27; cost saves were not quantified, only \"modestly accretive\" in 2027. All P&L items are on the operating / core-NIM basis management uses; HTLF is in the combined numbers from February 2025."
   },
   {
    "ticker": "CBSH",
    "name": "Commerce Bancshares",
+   "takeaway": "No numeric guidance; only FineMark tracked: closed on time, conversion slipped to Feb 2027.",
    "evolution": "Does not give formal forward P&L guidance in releases or decks and does not hold quarterly earnings calls, so only M&A items are scored. FineMark closed on the guided date (Jan 1, 2026). The $15M / 15% cost-save target (50% in 2026) was reaffirmed in Q3'26 even after the systems conversion was pushed from late 2026 to February 2027, a miss on integration timing. EPS accretion of about 6–6.5% (fully phased) is still outstanding."
   }
  ],
@@ -107,7 +125,7 @@
   "CFR: the free transcripts labeled Q4'25 actually contain Q2'25 content. The real Q4'25 call came from AlphaStreet (third-party).",
   "Except for PEBO (calls filed on 8-K) and UBSI/FBNC (deck or release), quotes come from third-party transcripts (stockanalysis.com / Quartr). Where no verbatim line could be located, the quote is a paraphrase of the transcript site's AI summary and is labeled as such.",
   "Actuals are GAAP from XBRL companyfacts unless marked adjusted or operating. Guidance is often on an adjusted or ex-merger basis, so some verdicts carry basis risk (see notes). Average-balance growth was not computed; period-end growth is used and labeled.",
-  "Verdicts are scored against the guide as first given. Later raises or cuts are shown in the guidance text and in \"how guidance changed\"."
+  "Verdicts are scored against the guide as first given. Later raises or cuts are shown in the guidance text and in each name's notes."
  ],
  "items": [
   {

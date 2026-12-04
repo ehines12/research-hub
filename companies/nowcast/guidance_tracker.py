@@ -39,6 +39,19 @@ def score(items):
                 miss_rate=round(c["missed"] / s, 3) if s else None,
                 at_risk=sum(1 for x in items if x.get("at_risk")), bias=bias(c))
 
+def first_sentence(t):
+    m = re.match(r"(.+?[.!?])(\s|$)", (t or "").strip())
+    return m.group(1) if m else (t or "").strip()
+
+def split_gaps(gaps, tickers):
+    """Gaps that open with a ticker (e.g. 'UBSI: ...', 'CFR: ...', 'UMBF guides ...') belong to that name's
+    drill-down; the rest stay as cross-name caveats on the summary."""
+    own, general = collections.defaultdict(list), []
+    for g in gaps:
+        m = re.match(r"([A-Z]{2,5})\b", g)
+        (own[m.group(1)] if m and m.group(1) in tickers else general).append(g)
+    return own, general
+
 def main():
     S = json.loads(SRC.read_text())
     items = S["items"]
@@ -48,10 +61,13 @@ def main():
     by = collections.defaultdict(list)
     for x in items: by[x["ticker"]].append(x)
     cards = []
+    own_gaps, general_gaps = split_gaps(S["gaps"], {n["ticker"] for n in S["names"]})
     for n in S["names"]:
         t = n["ticker"]; sc = score(by[t])
         cats = collections.Counter(x["category"] for x in by[t] if x["verdict"] == "missed")
-        cards.append(dict(n, **sc, miss_categories=dict(cats),
+        by_c = [dict(category=k, **score([x for x in by[t] if x["category"] == k])) for k in sorted({x["category"] for x in by[t]})]
+        cards.append(dict(n, takeaway=n.get("takeaway") or first_sentence(n.get("evolution")), **sc, miss_categories=dict(cats),
+                          by_category=by_c, caveats=own_gaps.get(t, []),
                           last_given=max((x["given_q"] for x in by[t]), default=None)))
     cats = sorted({x["category"] for x in items})
     by_cat = [dict(category=k, **score([x for x in items if x["category"] == k])) for k in cats]
@@ -65,14 +81,14 @@ def main():
                    paraphrases=sum(1 for x in items if x["quote_type"].startswith("paraphrase")))
     outstanding = sorted([x for x in items if x["verdict"] == "pending"], key=lambda x: (not x["at_risk"], x["period_key"], x["ticker"]))
     doc = dict(generated=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
-               about=S["about"], verdict_rules=S["verdict_rules"], gaps=S["gaps"],
+               about=S["about"], verdict_rules=S["verdict_rules"], gaps=general_gaps,
                through="Q3 2026 results (reported Oct 2026)", summary=summary, scorecards=cards,
                by_category=by_cat, items=items, outstanding_ids=[x["id"] for x in outstanding])
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
-    write_xlsx(doc, outstanding)
+    write_xlsx(doc, outstanding, S["gaps"])
     print(f"guidance-tracker: {len(items)} items, {len(cards)} names, hit rate {tot['hit_rate']}")
 
-def write_xlsx(doc, outstanding):
+def write_xlsx(doc, outstanding, all_gaps):
     from openpyxl import Workbook
     from openpyxl.styles import Font, Alignment
     wb = Workbook()
@@ -116,7 +132,7 @@ def write_xlsx(doc, outstanding):
     n.append([doc["about"]]); n.append([f"Coverage: through {doc['through']}. Built {doc['generated']} UTC."])
     for k, v in doc["verdict_rules"].items(): n.append([f"{k}: {v}"])
     n.append([]); n.append(["Gaps and caveats"]); n.cell(n.max_row, 1).font = Font(bold=True)
-    for g in doc["gaps"]: n.append([g])
+    for g in all_gaps: n.append([g])
     n.column_dimensions["A"].width = 140
     for r in n.iter_rows():
         for c in r: c.alignment = Alignment(wrap_text=True, vertical="top")
