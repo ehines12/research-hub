@@ -1,11 +1,11 @@
 {
- "asof_prices": "2026-12-03",
- "generated": "2026-12-04T12:42+00:00",
+ "asof_prices": "2026-12-04",
+ "generated": "2026-12-04T19:41+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.45,
-  "end_aum_flat": 100.8,
-  "rev": 154.8,
+  "avg_aum": 99.55,
+  "end_aum_flat": 101.11,
+  "rev": 155.0,
   "eps": 0.87,
   "known_months": [
    "2026-10-31"
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 6.79,
-   "Global/intl real estate (REET)": 4.27,
-   "Global listed infrastructure (IGF)": 8.77,
-   "Preferred securities (PFF)": -6.0,
-   "Multi-strategy real assets / other (GNR)": -4.1
+   "U.S. real estate (VNQ)": 7.56,
+   "Global/intl real estate (REET)": 4.77,
+   "Global listed infrastructure (IGF)": 8.82,
+   "Preferred securities (PFF)": -6.8,
+   "Multi-strategy real assets / other (GNR)": -3.74
   },
   "path": [
    {
@@ -260,111 +260,111 @@
    },
    {
     "d": "2026-12-04",
-    "aum": 100.605,
-    "proj": true
+    "aum": 100.916,
+    "proj": false
    },
    {
     "d": "2026-12-07",
-    "aum": 100.615,
+    "aum": 100.926,
     "proj": true
    },
    {
     "d": "2026-12-08",
-    "aum": 100.626,
+    "aum": 100.937,
     "proj": true
    },
    {
     "d": "2026-12-09",
-    "aum": 100.636,
+    "aum": 100.947,
     "proj": true
    },
    {
     "d": "2026-12-10",
-    "aum": 100.647,
+    "aum": 100.958,
     "proj": true
    },
    {
     "d": "2026-12-11",
-    "aum": 100.657,
+    "aum": 100.968,
     "proj": true
    },
    {
     "d": "2026-12-14",
-    "aum": 100.667,
+    "aum": 100.978,
     "proj": true
    },
    {
     "d": "2026-12-15",
-    "aum": 100.678,
+    "aum": 100.989,
     "proj": true
    },
    {
     "d": "2026-12-16",
-    "aum": 100.688,
+    "aum": 100.999,
     "proj": true
    },
    {
     "d": "2026-12-17",
-    "aum": 100.699,
+    "aum": 101.009,
     "proj": true
    },
    {
     "d": "2026-12-18",
-    "aum": 100.709,
+    "aum": 101.02,
     "proj": true
    },
    {
     "d": "2026-12-21",
-    "aum": 100.719,
+    "aum": 101.03,
     "proj": true
    },
    {
     "d": "2026-12-22",
-    "aum": 100.73,
+    "aum": 101.041,
     "proj": true
    },
    {
     "d": "2026-12-23",
-    "aum": 100.74,
+    "aum": 101.051,
     "proj": true
    },
    {
     "d": "2026-12-24",
-    "aum": 100.75,
+    "aum": 101.061,
     "proj": true
    },
    {
     "d": "2026-12-25",
-    "aum": 100.761,
+    "aum": 101.072,
     "proj": true
    },
    {
     "d": "2026-12-28",
-    "aum": 100.771,
+    "aum": 101.082,
     "proj": true
    },
    {
     "d": "2026-12-29",
-    "aum": 100.782,
+    "aum": 101.093,
     "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 100.792,
+    "aum": 101.103,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 100.802,
+    "aum": 101.113,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 101.14,
-  "rev": 154.0,
-  "eps": 0.86
+  "avg_aum": 101.45,
+  "rev": 154.5,
+  "eps": 0.87
  },
  "consensus": {
   "asof": "2026-10-29",
@@ -923,12 +923,12 @@
    {
     "from": "2026-11-28",
     "to": "2026-12-04",
-    "flow_m": 142.2,
+    "flow_m": 137.3,
     "funds": 16,
     "stale": 9
    }
   ],
-  "cov_mf_bn": 41.81,
+  "cov_mf_bn": 39.58,
   "cov_etf_bn": 1.59,
   "rep_mf_bn": 40.012,
   "rep_etf_bn": 1.31,
@@ -979,7 +979,7 @@
    {
     "sym": "LPXIX",
     "name": "Low Duration Preferred & Income",
-    "na_bn": 2.226,
+    "na_bn": null,
     "etf": false
    },
    {
