@@ -52,7 +52,7 @@
    "title": "Companies",
    "icon": "building",
    "status": "live",
-   "tagline": "Company KPIs from earnings releases: HLI, CNS",
+   "tagline": "Company KPIs from earnings releases: HLI, CNS, WT, EVR, LAZ",
    "description": "Per-company quarterly KPIs, charts and tables built from SEC 8-K earnings releases. Switch tickers at the top."
   },
   {

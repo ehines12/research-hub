@@ -670,7 +670,10 @@
       const R = c.rows, L = R[R.length - 1], Y = R[R.length - 5], F = {}; c.fields.forEach(f => F[f.key] = f);
       const kp = (c.tiles || c.kpis.slice(0, 3)).map(k => { const f = F[k], y = cchg(L[k], Y[k], f.fmt), cl = !y || Math.abs(y.d) < 1e-9 ? "flat" : (y.d > 0) !== !!f.invert ? "pos" : "neg";
         return '<div class="ctk"><span>' + esc(f.label.replace("*", "")) + "</span><b>" + cfmt(L[k], f.fmt) + '</b><i class="' + cl + '">' + (y ? y.t + " YoY" : "") + "</i></div>"; }).join("");
-      return '<a class="tile" href="#/companies/' + esc(c.ticker) + '"><span class="badge live">' + esc(L.q) + '</span><div class="ic">' + ICONS.building + "</div><h3>" + esc(c.name) + ' <span class="hint">' + esc(c.ticker) + '</span></h3><div class="ctks">' + kp + "</div>" + (c.ticker === "WT" ? '<div class="ctks" id="wtmft"></div>' : "") + "</a>"; }).join("") + "</div>";
+      return '<a class="tile" href="#/companies/' + esc(c.ticker) + '"><span class="badge live">' + esc(L.q) + '</span><div class="ic">' + ICONS.building + "</div><h3>" + esc(c.name) + ' <span class="hint">' + esc(c.ticker) + '</span></h3><div class="ctks">' + kp + "</div>" + (c.ticker === "WT" ? '<div class="ctks" id="wtmft"></div>' : c.ticker === "LAZ" ? '<div class="ctks" id="lazmt"></div>' : "") + "</a>"; }).join("") + "</div>";
+    load("laz_monthly_aum").then(D => { const el = document.getElementById("lazmt"); if (!el || !D) return; const L = D.months[D.months.length - 1], S = D.stats;
+      const mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+L.month.slice(5) - 1] + " " + L.month.slice(2, 4), b = v => (v < 0 ? "−$" : "$") + Math.abs(v / 1000).toFixed(1) + "bn";
+      el.innerHTML = '<div class="ctk"><span>' + mo + ' net flows</span><b>' + b(L.net) + '</b><i class="flat">' + (L.rounded ? "rounded · " : "") + 'monthly</i></div><div class="ctk"><span>T12M net flows*</span><b>' + b(S.t12.net) + '</b><i class="' + (S.t12.net >= 0 ? "pos" : "neg") + '">' + (S.t12.net_pct_beg >= 0 ? "+" : "−") + Math.abs(S.t12.net_pct_beg).toFixed(1) + "% of AUM</i></div>"; }).catch(() => {});
     load("wt_monthly_flows").then(D => { const el = document.getElementById("wtmft"); if (!el || !D) return; const M = D.months.filter(r => !r.missing), L = M[M.length - 1];
       const mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+L.month.slice(5) - 1] + " " + L.month.slice(2, 4), sg = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
       el.innerHTML = '<div class="ctk"><span>' + mo + ' net flows</span><b>' + (L.net < 0 ? "−$" : "$") + Math.abs(L.net / 1000).toFixed(2) + 'bn</b><i class="flat">monthly</i></div><div class="ctk"><span>' + mo + ' organic growth*</span><b>' + sg(L.og_ann_pct) + '</b><i class="' + (L.t6_og_pct == null ? "flat" : L.og_ann_pct >= L.t6_og_pct ? "pos" : "neg") + '">6M avg ' + (L.t6_og_pct == null ? "n/a" : sg(L.t6_og_pct)) + "</i></div>"; }).catch(() => {});
@@ -688,17 +691,21 @@
     const kp = c.kpis.map(k => { const f = F[k], q = cchg(L[k], P[k], f.fmt), y = cchg(L[k], Y[k], f.fmt);
       const cl = o => !o || Math.abs(o.d) < 1e-9 ? "flat" : (o.d > 0) !== !!f.invert ? "pos" : "neg";
       return '<div class="kpi"><div class="t">' + esc(f.label) + '</div><div class="v">' + cfmt(L[k], f.fmt) + '</div><div class="d"><span class="' + cl(q) + '">' + (q ? q.t : "n/a") + '</span> <span class="flat">QoQ</span> &nbsp; <span class="' + cl(y) + '">' + (y ? y.t : "n/a") + '</span> <span class="flat">YoY</span></div></div>'; }).join("");
-    const th = "<tr><th class=\"sl\">Quarter</th><th>Period end</th>" + c.fields.map(f => '<th class="r">' + esc(f.label) + "</th>").join("") + "<th>Source</th></tr>";
-    const tb = R.slice().reverse().map(r => '<tr><td class="sl b">' + esc(r.q) + "</td><td>" + esc(r.end) + "</td>" + c.fields.map(f => '<td class="r' + (r[f.key] == null ? " na" : "") + '">' + cfmt(r[f.key], f.fmt) + "</td>").join("") + '<td><a class="hint" style="color:var(--acc)" href="' + esc(r.src) + '" target="_blank" rel="noopener noreferrer">8-K ' + EXT + "</a></td></tr>").join("");
+    const grs = []; c.fields.forEach(f => { if (!f.grp) return; const l = grs[grs.length - 1]; if (l && l.g === f.grp) l.n++; else grs.push({ g: f.grp, n: 1 }); });
+    const th = (grs.length ? '<tr><th class="sl"></th><th></th>' + grs.map(g => '<th colspan="' + g.n + '" style="text-align:left;color:var(--acc);border-left:1px solid var(--line)">' + esc(g.g) + "</th>").join("") + "<th></th></tr>" : "") +
+      "<tr><th class=\"sl\">Quarter</th><th>Period end</th>" + c.fields.map(f => '<th class="r">' + esc(f.label) + "</th>").join("") + "<th>Source</th></tr>";
+    const lk = (u, t) => '<a class="hint" style="color:var(--acc);margin-right:8px" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + " " + EXT + "</a>";
+    const tb = R.slice().reverse().map(r => '<tr><td class="sl b">' + esc(r.q) + (r.flags && r.flags.length ? '<sup title="' + esc(r.flags.join("; ")) + '">calc ⚠</sup>' : "") + "</td><td>" + esc(r.end) + "</td>" + c.fields.map(f => '<td class="r' + (r[f.key] == null ? " na" : "") + '">' + cfmt(r[f.key], f.fmt) + "</td>").join("") +
+      "<td>" + lk(r.src, "8-K") + (r.src2 ? lk(r.src2, r.src2_label || "10-Q") : "") + (r.src3 ? lk(r.src3, r.src3_label || "src") : "") + "</td></tr>").join("");
     app.innerHTML = '<div class="qbar"><div><h1>' + esc(c.name) + " (" + esc(c.ticker) + ')</h1><p class="sub" style="margin:0">Latest quarter: ' + esc(L.q) + " (ended " + esc(L.end) + "). " + esc(c.fiscal) + "</p></div>" + sw + "</div>" +
-      '<h2>Latest quarter <span class="hint">vs prior quarter (QoQ) and year-ago quarter (YoY)</span></h2><div class="kpis sec">' + kp + "</div>" + (c.ticker === "CNS" ? '<div id="ncw"></div>' : c.ticker === "WT" ? '<div id="wtmf"></div><div id="wtw"></div>' : "") +
+      '<h2>Latest quarter <span class="hint">vs prior quarter (QoQ) and year-ago quarter (YoY)</span></h2><div class="kpis sec">' + kp + "</div>" + (c.ticker === "CNS" ? '<div id="ncw"></div>' : c.ticker === "WT" ? '<div id="wtmf"></div><div id="wtw"></div>' : c.ticker === "LAZ" ? '<div id="lazm"></div>' : "") +
       '<h2>Trends <span class="hint">last ' + n + ' quarters</span></h2><div class="panels">' + c.charts.map((ch, i) => '<div class="panel"><h4>' + esc(ch.title) + '</h4><div class="cv"><canvas id="cc' + i + '"></canvas></div></div>').join("") + "</div>" +
       '<div class="qbar" style="margin-top:30px"><h2 style="margin:0">Quarterly data</h2><div class="qdl"><button class="btn" id="cocsv">CSV</button><a class="btn" href="data/company-' + esc(c.ticker) + '.xlsx" download>Excel</a></div></div>' +
-      '<div class="qwrap"><table class="sumtbl qtbl"><thead>' + th + "</thead><tbody>" + tb + "</tbody></table></div>" +
+      '<div class="qwrap"><table class="sumtbl qtbl' + (grs.length ? " mftbl" : "") + '"><thead>' + th + "</thead><tbody>" + tb + "</tbody></table></div>" +
       c.notes.map(x => '<div class="pnote">' + esc(x) + "</div>").join("") + (c.ticker === "CNS" ? '<div id="cnsmf"></div>' : "");
     document.getElementById("cocsv").onclick = () => {
       const q = v => { v = v == null ? "n/a" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-      const rows = [["Quarter", "Period end"].concat(c.fields.map(f => f.label), ["Source"])].concat(R.map(r => [r.q, r.end].concat(c.fields.map(f => r[f.key]), [r.src])));
+      const rows = [["Quarter", "Period end"].concat(c.fields.map(f => f.label), ["Source"], R.some(r => r.src2) ? ["Source 2", "Source 3", "Flags"] : [])].concat(R.map(r => [r.q, r.end].concat(c.fields.map(f => r[f.key]), [r.src], R.some(x => x.src2) ? [r.src2, r.src3, (r.flags || []).join("; ")] : [])));
       const blob = new Blob([rows.map(r => r.map(q).join(",")).concat(["", ...c.notes.map(q)]).join("\r\n")], { type: "text/csv" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "company-" + c.ticker + ".csv"; document.body.appendChild(a); a.click(); a.remove();
     };
@@ -717,6 +724,7 @@
     });
     if (c.ticker === "CNS") cnsNowcast(R).catch(e => { const el = document.getElementById("ncw"); if (el) el.innerHTML = '<div class="pnote">Nowcast unavailable: ' + esc(e.message) + "</div>"; });
     if (c.ticker === "CNS") cnsMonthlyFlows().catch(e => { const el = document.getElementById("cnsmf"); if (el) el.innerHTML = '<div class="pnote">Monthly flows unavailable: ' + esc(e.message) + "</div>"; });
+    if (c.ticker === "LAZ") lazMonthly().catch(e => { const el = document.getElementById("lazm"); if (el) el.innerHTML = '<div class="pnote">Monthly AUM unavailable: ' + esc(e.message) + "</div>"; });
     if (c.ticker === "WT") wtMonthlyFlows().catch(e => { const el = document.getElementById("wtmf"); if (el) el.innerHTML = '<div class="pnote">Monthly flows unavailable: ' + esc(e.message) + "</div>"; });
     if (c.ticker === "WT") wtEarningsPower(R).catch(e => { const el = document.getElementById("wtw"); if (el) el.innerHTML = '<div class="pnote">Earnings power unavailable: ' + esc(e.message) + "</div>"; });
   }
@@ -1118,6 +1126,66 @@
       const blob = new Blob([[K.map(k => k[1])].concat(L).map(r => r.map(cq).join(",")).concat(["", ...D.gaps.map(cq)]).join("\r\n")], { type: "text/csv" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "guidance-tracker-" + (tk === "all" ? "all" : tk) + (vd !== "all" ? "-" + vd : "") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
     };
+  }
+
+  // ---- LAZ monthly AUM rollforward (data/laz_monthly_aum.json, built by companies/nowcast/laz_monthly_aum.py) ----
+  async function lazMonthly() {
+    const D = await load("laz_monthly_aum"), el = document.getElementById("lazm"); if (!el) return;
+    const A = D.months, L = A[A.length - 1], S = D.stats;
+    const all = localStorage.getItem("laz-m-all") !== "0";
+    const ml = m => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m.slice(5) - 1] + " " + m.slice(0, 4);
+    const fs = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 0 }) + "M";
+    const fb = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v / 1000).toFixed(1) + "bn";
+    const f0 = v => v == null ? "–" : "$" + (v / 1000).toFixed(1) + "bn";
+    const fp = (v, d) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 2 : d) + "%";
+    const cl = v => v == null ? "na" : v > 0 ? "pos" : v < 0 ? "neg" : "flat";
+    const card = (t, v, d) => '<div class="kpi"><div class="t">' + t + '</div><div class="v">' + v + '</div><div class="d">' + d + "</div></div>";
+    const rk = k => S[k].rank_worst + " of " + S[k].of;
+    const rows = (all ? A : A.slice(-12)).slice().reverse();
+    const tb = rows.map(r => '<tr class="' + (r.month === L.month ? "latest" : "") + '"><td class="sl b">' + ml(r.month) + (r.month === L.month ? '<span class="tag">LATEST</span>' : "") + (r.rounded ? '<sup title="Components stated in the press release rounded to $0.1B; ending AUM exact">ROUNDED $0.1B</sup>' : "") + (r.note ? '<sup title="' + esc(r.note) + '">ⓘ</sup>' : "") + "</td>" +
+      '<td class="r">' + f0(r.beg) + '</td><td class="r ' + cl(r.mkt) + '">' + fs(r.mkt) + '</td><td class="r ' + cl(r.fx) + '">' + fs(r.fx) + '</td><td class="r b ' + cl(r.net) + '">' + fs(r.net) + '</td><td class="r' + (r.acq ? " " + cl(r.acq) : " na") + '">' + (r.acq ? fs(r.acq) : "–") + '</td><td class="r b">' + f0(r.end) + "</td>" +
+      '<td class="r ' + cl(r.net_pct) + '">' + fp(r.net_pct) + '</td><td class="r ' + cl(r.og_ann_pct) + '">' + fp(r.og_ann_pct, 1) + '</td><td class="r ' + cl(r.mkt_pct) + '">' + fp(r.mkt_pct) + '</td><td class="r ' + cl(r.fx_pct) + '">' + fp(r.fx_pct) + '</td><td class="r ' + cl(r.t12_net) + '">' + fs(r.t12_net) + '</td><td class="r ' + cl(r.t24_net) + '">' + fs(r.t24_net) + "</td>" +
+      "<td>" + '<a class="hint" style="color:var(--acc);margin-right:8px" href="' + esc(r.comp_src) + '" target="_blank" rel="noopener noreferrer">' + (r.rounded ? "Release" : "Hist. table") + " " + EXT + "</a>" + (r.rel_src && r.rel_src !== r.comp_src ? '<a class="hint" style="color:var(--acc)" href="' + esc(r.rel_src) + '" target="_blank" rel="noopener noreferrer">Release ' + EXT + "</a>" : "") + "</td></tr>").join("");
+    const c12 = S.t12, c24 = S.t24;
+    el.innerHTML = '<h2>Asset Management: monthly AUM rollforward <span class="hint">Lazard monthly AUM releases · ' + ml(D.coverage.from) + " → " + ml(D.coverage.to) + " · $M</span></h2>" +
+      '<h3 style="margin:6px 0 10px">' + ml(L.month) + ' <span class="hint">' + (L.release_date ? "released " + esc(L.release_date) + " · " : "") + (L.rounded ? "components as stated in the release, rounded to $0.1B; ending AUM exact" : "exact $M") + "</span></h3>" +
+      '<div class="kpis sec">' +
+      card("Net flows, " + ml(L.month), '<span class="' + cl(L.net) + '">' + fs(L.net) + "</span>", '<span class="flat">' + fp(L.net_pct) + ' of beg. AUM* · ' + rk("net") + " (1 = worst) vs prior " + S.n_prior + "M</span>") +
+      card("Market, " + ml(L.month), '<span class="' + cl(L.mkt) + '">' + fs(L.mkt) + "</span>", '<span class="flat">' + fp(L.mkt_pct) + " · rank " + rk("mkt") + " · prior avg " + fs(S.mkt.mean) + "</span>") +
+      card("FX, " + ml(L.month), '<span class="' + cl(L.fx) + '">' + fs(L.fx) + "</span>", '<span class="flat">' + fp(L.fx_pct) + " · rank " + rk("fx") + " · prior avg " + fs(S.fx.mean) + "</span>") +
+      card("Prior " + S.n_prior + "M net flows: mean / median*", fs(Math.round(S.net.mean)) + " / " + fs(S.net.median), '<span class="flat">' + S.outflow_months_prior + " of " + S.n_prior + " months were outflows · ex Nov 2025: " + fs(S.prior_ex_nov25.mean) + " / " + fs(S.prior_ex_nov25.median) + "</span>") +
+      card("Trailing 12M net flows*", '<span class="' + cl(c12.net) + '">' + fb(c12.net) + "</span>", '<span class="flat">' + ml(c12.from) + " → " + ml(L.month) + " · " + fp(c12.net_pct_beg, 1) + " of beg. AUM</span>") +
+      card("Trailing 24M net flows*", '<span class="' + cl(c24.net) + '">' + fb(c24.net) + "</span>", '<span class="flat">' + ml(c24.from) + " → " + ml(L.month) + " · " + fp(c24.net_pct_ann, 1) + " ann. of beg. AUM</span>") + "</div>" +
+      '<div class="panels c2"><div class="panel"><h4>Monthly AUM change by component ($M) · latest highlighted · line = net change in AUM</h4><div class="cv"><canvas id="lazma"></canvas></div></div>' +
+      '<div class="panel"><h4>Net flows as % of beginning AUM (monthly, calculated) · line = trailing 12M net flows ($bn, right axis)</h4><div class="cv"><canvas id="lazmb"></canvas></div></div></div>' +
+      '<div class="qbar" style="margin-top:18px"><div class="gtg"><div class="seg"><button data-lazall="0" class="' + (all ? "" : "on") + '">Last 12 months</button><button data-lazall="1" class="' + (all ? "on" : "") + '">All ' + A.length + " months</button></div></div>" +
+      '<div class="qdl"><button class="btn" id="lazmcsv">CSV</button>' + (INLINE ? "" : '<a class="btn" href="data/company-LAZ-monthly-aum.xlsx" download>Excel</a>') + "</div></div>" +
+      '<div class="qwrap"><table class="sumtbl qtbl mftbl wtmf"><thead><tr><th class="sl">Month</th><th class="r">Beginning AUM</th><th class="r">Market</th><th class="r">FX</th><th class="r">Net flows</th><th class="r">Other (acq./div.)</th><th class="r">Ending AUM</th><th class="r">Net flows % beg.*</th><th class="r">Organic growth ann.*</th><th class="r">Market % beg.*</th><th class="r">FX % beg.*</th><th class="r">T12M net flows*</th><th class="r">T24M net flows*</th><th>Source</th></tr></thead><tbody>' + tb + "</tbody></table></div>" +
+      D.notes.map(x => '<div class="pnote">' + esc(x) + "</div>").join("") +
+      '<div class="pnote">Refresh: the weekday workflow checks PR Newswire for the next "Lazard Reports {Month} {Year} Assets Under Management" release and appends it (rounded components, exact ending AUM, checked against the AUM change). Built ' + esc(D.generated) + " UTC.</div>";
+    el.querySelectorAll("[data-lazall]").forEach(b => b.onclick = () => { localStorage.setItem("laz-m-all", b.dataset.lazall); lazMonthly(); });
+    document.getElementById("lazmcsv").onclick = () => {
+      const q = v => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      const hdr = ["Month", "Beginning AUM ($M)", "Market ($M)", "FX ($M)", "Net flows ($M)", "Acq./(div.) ($M)", "Ending AUM ($M)", "Net flows % beg. (calc.)", "Organic growth % ann. (calc.)", "Market % beg. (calc.)", "FX % beg. (calc.)", "Trailing 12M net flows $M (calc.)", "Trailing 24M net flows $M (calc.)", "Rounded to $0.1B", "Components source", "Release", "Note"];
+      const body = A.map(r => [r.month, r.beg, r.mkt, r.fx, r.net, r.acq, r.end, r.net_pct, r.og_ann_pct, r.mkt_pct, r.fx_pct, r.t12_net, r.t24_net, r.rounded ? "yes" : "no", r.comp_src, r.rel_src, r.note]);
+      const blob = new Blob([[hdr].concat(body).map(r => r.map(q).join(",")).concat(["", ...D.notes.map(q)]).join("\r\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "LAZ-monthly-aum.csv"; document.body.appendChild(a); a.click(); a.remove();
+    };
+    ["lazma", "lazmb"].forEach(id => { const o = charts.find(c => c.canvas && c.canvas.id === id); if (o) { o.destroy(); charts = charts.filter(c => c !== o); } });
+    const g = { color: "#1f2a37" }, tk = { color: "#8b9bb0" }, lab = A.map(r => ml(r.month)), isL = r => r.month === L.month;
+    const ds = (label, key, col) => ({ type: "bar", label, data: A.map(r => r[key]), backgroundColor: A.map(r => isL(r) ? col : col + "b0"), borderColor: A.map(r => isL(r) ? "#e3b341" : "transparent"), borderWidth: A.map(r => isL(r) ? 2 : 0), stack: "s", order: 1 });
+    charts.push(new Chart(document.getElementById("lazma"), { type: "bar", data: { labels: lab, datasets: [
+      ds("Market", "mkt", "#1f6feb"), ds("FX", "fx", "#8fb8de"), ds("Net flows", "net", "#f0883e"), ds("Acq./(div.)", "acq", "#8b949e"),
+      { type: "line", label: "Net change in AUM", data: A.map(r => r.chg), borderColor: "#e6edf3", backgroundColor: "#e6edf3", borderWidth: 1.5, pointRadius: A.map(r => isL(r) ? 5 : 2), pointBackgroundColor: A.map(r => isL(r) ? "#e3b341" : "#e6edf3"), order: 0 }] },
+      options: { animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        scales: { x: { stacked: true, grid: g, ticks: Object.assign({ maxTicksLimit: 13, maxRotation: 0, autoSkip: true }, tk) }, y: { stacked: true, grid: g, ticks: tk } },
+        plugins: { legend: { labels: { color: "#e6edf3", boxWidth: 12 } }, tooltip: { callbacks: { label: it => it.dataset.label + ": " + fs(it.parsed.y), footer: its => { const r = A[its[0].dataIndex]; return r.rounded ? "Components rounded to $0.1B (press release)" : ""; } } } } } }));
+    charts.push(new Chart(document.getElementById("lazmb"), { type: "bar", data: { labels: lab, datasets: [
+      { type: "bar", label: "Net flows % of beg. AUM", data: A.map(r => r.net_pct), backgroundColor: A.map(r => isL(r) ? "#e3b341" : r.net_pct < 0 ? "#f85149c0" : COLORS[0] + "c0"), yAxisID: "y", order: 1 },
+      { type: "line", label: "Trailing 12M net flows ($bn)", data: A.map(r => r.t12_net == null ? null : r.t12_net / 1000), borderColor: "#e6edf3", borderWidth: 1.5, pointRadius: 1.5, yAxisID: "y2", order: 0, spanGaps: false }] },
+      options: { animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        scales: { x: { grid: g, ticks: Object.assign({ maxTicksLimit: 13, maxRotation: 0, autoSkip: true }, tk) }, y: { grid: g, ticks: Object.assign({ callback: v => v + "%" }, tk) }, y2: { position: "right", grid: { display: false }, ticks: Object.assign({ callback: v => "$" + v + "bn" }, tk) } },
+        plugins: { legend: { labels: { color: "#e6edf3", boxWidth: 12 } }, tooltip: { callbacks: { label: it => it.dataset.yAxisID === "y2" ? it.dataset.label + ": " + (it.parsed.y < 0 ? "−$" : "$") + Math.abs(it.parsed.y).toFixed(1) + "bn" : it.dataset.label + ": " + fp(it.parsed.y) } } } } }));
   }
 
   // ---- WT monthly net flows / organic growth (data/wt_monthly_flows.json, built by companies/nowcast/wt_monthly_flows.py) ----

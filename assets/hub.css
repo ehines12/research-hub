@@ -148,3 +148,4 @@ table.qtbl td.gtw{white-space:normal;min-width:200px;max-width:340px;word-break:
 .gtt{font-size:13px;line-height:1.4;flex:1}
 .gtf{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}.gto{color:var(--acc)}
 .gnar{white-space:normal;line-height:1.55;font-size:13.5px;color:var(--txt);max-width:1000px}
+.qtbl.mftbl thead tr+tr th{top:31px}

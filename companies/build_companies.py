@@ -192,7 +192,81 @@ def evr():
             "Segment labels: 'Investment Banking' renamed 'Investment Banking & Equities' from the Q4 2022 release; client-fee counts labelled 'from Advisory Client Transactions' through Q4 2022 and 'from Advisory and Underwriting Client Transactions' from Q1 2023 (year-ago comparatives unchanged, so treated as continuous).",
             "Adj. comp and non-comp ratios, adj. operating margin and EPS are Evercore's non-GAAP figures (A-2 reconciliation); adj. diluted shares include Evercore LP units. Wealth Mgmt AUM is period-end AUM of the consolidated Wealth Management business. First-quarter EPS is lifted by the tax deduction on employee share awards vesting above grant price (adj. effective tax rate 3.0% in Q1 2026 and (39.7%) in Q1 2025 vs ~25-29% in other quarters)."]}
 
-COMPANIES = [hli, cns, wt, evr]
+def laz():
+    raw = json.loads((RAW / "laz_raw.json").read_text())  # built by companies/nowcast/laz_quarterly.py from 8-K Ex. 99.1 + 10-Q / 10-K
+    Q = raw["quarters"]; rows = []
+    bn = lambda v: None if v is None else round(v / 1000, 2)
+    for i, e in enumerate(Q):
+        rf = e["rf"]; T = rf["Total"]; g = lambda c, k: bn(rf[c][k]) if c in rf else None
+        mfo = e.get("mfo_adj"); mfo_calc = mfo is None and e.get("mf_adj") is not None
+        if mfo_calc: mfo = e["mf_adj"] + e.get("oth_adj", 0)
+        mf = e.get("mf_adj", e.get("mf_adj_recast")); oth = e.get("oth_adj", e.get("oth_adj_recast"))
+        ltm = round(sum(x["fa_adj"] for x in Q[i-3:i+1]), 3) if i >= 3 else None
+        flags = []
+        if e.get("q4_flows_calc"): flags.append("Q4 AUM flows / market / FX by asset class = full year (10-K) minus nine months (Q3 10-Q): calculated")
+        if mfo_calc: flags.append("Mgmt fees & other = management fees + other revenue (reported separately from 2026): calculated")
+        if e.get("mf_adj_recast") is not None: flags.append("Mgmt fees ex other / other revenue for this 2025 quarter are the recast comparatives from the 2026 10-Q / release")
+        rows.append({"q": e["q"], "end": e["end"], "src": e["src"], "filed": e["filed"], "src2": e["src2"], "src2_label": e["src2_form"],
+            "src3": e.get("src3"), "src3_label": "Q3 10-Q" if e.get("src3") else None, "flags": flags,
+            "aum_end": bn(T[7]), "aum_avg": bn(e["aum_avg"]),
+            "aum_eq": g("Equity", 7), "aum_fi": g("Fixed Income", 7), "aum_oth": g("Other", 7), "aum_ma": g("Multi Asset", 7), "aum_alt": g("Alternative Investments", 7),
+            "infl": bn(T[1]), "outfl": bn(T[2]), "flow_tot": bn(T[3]),
+            "flow_eq": g("Equity", 3), "flow_fi": g("Fixed Income", 3), "flow_oth": g("Other", 3), "flow_ma": g("Multi Asset", 3), "flow_alt": g("Alternative Investments", 3),
+            "acq": bn(T[4]), "mkt": bn(T[5]), "fx": bn(T[6]),
+            "og": round(T[3] * 4 / T[0] * 100, 1),
+            "am_adj": round(e["am_adj"], 1), "mfo_adj": mfo, "mf_adj": mf, "oth_adj": oth, "inc_adj": e.get("inc_adj"),
+            "fee_mfo": round(mfo * 4 / e["aum_avg"] * 10000, 1), "fee_mf": None if mf is None else round(mf * 4 / e["aum_avg"] * 10000, 1),
+            "fa_adj": round(e["fa_adj"], 1), "fa_ltm": ltm, "md_fa": e.get("md_fa"), "clients_1m": e.get("clients_1m"),
+            "rev_md_q": round(e["fa_adj"] / e["md_fa"], 2) if e.get("md_fa") else None,
+            "rev_md_ltm": round(ltm / e["md_fa"], 2) if ltm and e.get("md_fa") else None,
+            "adj_rev": round(e["adj_rev"], 1), "adj_comp": e["adj_comp"], "adj_noncomp": e["adj_noncomp"], "opm_adj": e.get("opm_adj"),
+            "adj_eps": e["adj_eps"], "md_tot": e.get("md_tot")})
+    return {"ticker": "LAZ", "name": "Lazard", "fiscal": "Calendar fiscal year. Asset Management and Financial Advisory segments; monthly AUM rollforward below.",
+        "monthly": "laz_monthly_aum",
+        "fields": [
+            {"key": "aum_end", "label": "Ending AUM", "fmt": "bn1", "grp": "Asset Management"}, {"key": "aum_avg", "label": "Average AUM", "fmt": "bn1", "grp": "Asset Management"},
+            {"key": "aum_eq", "label": "AUM: Equity", "fmt": "bn1", "grp": "Asset Management"}, {"key": "aum_fi", "label": "AUM: Fixed Income", "fmt": "bn1", "grp": "Asset Management"},
+            {"key": "aum_oth", "label": "AUM: Other (to 2025)", "fmt": "bn1", "grp": "Asset Management"}, {"key": "aum_ma", "label": "AUM: Multi Asset (2026+)", "fmt": "bn1", "grp": "Asset Management"},
+            {"key": "aum_alt", "label": "AUM: Alternatives (2026+)", "fmt": "bn1", "grp": "Asset Management"},
+            {"key": "infl", "label": "Gross inflows", "fmt": "bn2", "grp": "Asset Management"}, {"key": "outfl", "label": "Gross outflows", "fmt": "bnf", "grp": "Asset Management", "invert": True},
+            {"key": "flow_tot", "label": "Net flows", "fmt": "bnf", "grp": "Asset Management"},
+            {"key": "flow_eq", "label": "Net flows: Equity", "fmt": "bnf", "grp": "Asset Management"}, {"key": "flow_fi", "label": "Net flows: Fixed Income", "fmt": "bnf", "grp": "Asset Management"},
+            {"key": "flow_oth", "label": "Net flows: Other (to 2025)", "fmt": "bnf", "grp": "Asset Management"}, {"key": "flow_ma", "label": "Net flows: Multi Asset (2026+)", "fmt": "bnf", "grp": "Asset Management"},
+            {"key": "flow_alt", "label": "Net flows: Alternatives (2026+)", "fmt": "bnf", "grp": "Asset Management"},
+            {"key": "mkt", "label": "Market apprec./(deprec.)", "fmt": "bnf", "grp": "Asset Management"}, {"key": "fx", "label": "FX apprec./(deprec.)", "fmt": "bnf", "grp": "Asset Management"},
+            {"key": "acq", "label": "Acquisitions/(divestitures)", "fmt": "bnf", "grp": "Asset Management"},
+            {"key": "og", "label": "Organic growth, ann.*", "fmt": "pct1", "grp": "Asset Management"},
+            {"key": "am_adj", "label": "AM adj. net revenue", "fmt": "m1", "grp": "Asset Management"},
+            {"key": "mfo_adj", "label": "Mgmt fees & other rev. (adj.)", "fmt": "m1", "grp": "Asset Management"},
+            {"key": "mf_adj", "label": "Mgmt fees ex other (adj.)", "fmt": "m1", "grp": "Asset Management"}, {"key": "oth_adj", "label": "AM other revenue (adj.)", "fmt": "m1", "grp": "Asset Management"},
+            {"key": "inc_adj", "label": "Incentive fees (adj.)", "fmt": "m1", "grp": "Asset Management"},
+            {"key": "fee_mfo", "label": "Fee rate: mgmt fees & other*", "fmt": "bps", "grp": "Asset Management"}, {"key": "fee_mf", "label": "Fee rate: mgmt fees ex other*", "fmt": "bps", "grp": "Asset Management"},
+            {"key": "fa_adj", "label": "FA adj. net revenue", "fmt": "m1", "grp": "Financial Advisory"}, {"key": "fa_ltm", "label": "FA adj. revenue, LTM*", "fmt": "m1", "grp": "Financial Advisory"},
+            {"key": "md_fa", "label": "FA managing directors", "fmt": "n0", "grp": "Financial Advisory"}, {"key": "rev_md_q", "label": "FA rev / MD (qtr)*", "fmt": "m2", "grp": "Financial Advisory"},
+            {"key": "rev_md_ltm", "label": "FA rev / MD (LTM)*", "fmt": "m2", "grp": "Financial Advisory"}, {"key": "clients_1m", "label": "FA clients with fees > $1M", "fmt": "n0", "grp": "Financial Advisory"},
+            {"key": "adj_rev", "label": "Firm adj. net revenue", "fmt": "m1", "grp": "Firm-wide"}, {"key": "adj_comp", "label": "Adj. comp ratio", "fmt": "pct1", "invert": True, "grp": "Firm-wide"},
+            {"key": "adj_noncomp", "label": "Adj. non-comp ratio", "fmt": "pct1", "invert": True, "grp": "Firm-wide"}, {"key": "opm_adj", "label": "Adj. operating margin", "fmt": "pct1", "grp": "Firm-wide"},
+            {"key": "adj_eps", "label": "Adj. diluted EPS", "fmt": "usd2", "grp": "Firm-wide"}, {"key": "md_tot", "label": "Total managing directors", "fmt": "n0", "grp": "Firm-wide"}],
+        "tiles": ["aum_end", "fa_adj", "adj_comp"],
+        "kpis": ["aum_end", "aum_avg", "flow_tot", "og", "am_adj", "fee_mfo", "fa_adj", "md_fa", "rev_md_ltm", "adj_comp", "adj_noncomp", "opm_adj"],
+        "charts": [
+            {"title": "Asset Management: AUM by asset class ($bn, period end)", "type": "bar", "stacked": True, "series": ["aum_eq", "aum_fi", "aum_oth", "aum_ma", "aum_alt"]},
+            {"title": "Asset Management: quarterly AUM change ($bn)", "type": "bar", "stacked": True, "series": ["flow_tot", "mkt", "fx", "acq"]},
+            {"title": "Asset Management: net flows by asset class ($bn)", "type": "bar", "stacked": True, "series": ["flow_eq", "flow_fi", "flow_oth", "flow_ma", "flow_alt"]},
+            {"title": "Asset Management: adj. revenue mix ($M)", "type": "bar", "stacked": True, "series": ["mfo_adj", "inc_adj"]},
+            {"title": "Asset Management: fee rate (bps of average AUM, annualized, calculated)", "type": "line", "series": ["fee_mfo", "fee_mf"]},
+            {"title": "Financial Advisory: adj. revenue ($M) vs managing directors", "type": "bar", "series": ["fa_adj", "md_fa"], "y2": ["md_fa"], "types": ["bar", "line"]},
+            {"title": "Financial Advisory: revenue per MD ($M, calculated)", "type": "line", "series": ["rev_md_q", "rev_md_ltm"]},
+            {"title": "Firm-wide: adj. comp, non-comp ratios and operating margin (%)", "type": "line", "series": ["adj_comp", "adj_noncomp", "opm_adj"]}],
+        "rows": rows,
+        "notes": ["Sources (one set of links per quarter in the table): the quarterly earnings release (SEC Form 8-K Item 2.02, Exhibit 99.1) for segment adjusted net revenue, adjusted comp / non-comp ratios, adjusted operating margin, adjusted EPS, average AUM and the adjusted management / incentive / other fee figures; the Form 10-Q (Q1-Q3) or 10-K (Q4) MD&A for AUM by asset class, gross inflows / outflows, net flows by asset class, market and FX, managing-director headcount and the count of Financial Advisory clients paying > $1M. Each quarter is as first reported. Refreshed automatically: the weekday workflow checks EDGAR for a new 10-Q / 10-K with its earnings release and adds the quarter only if FA + AM + Corporate adjusted revenue = adjusted net revenue, each asset-class rollforward ties and classes sum to the total, and management + incentive fees tie to AM adjusted revenue within rounding.",
+            "* Calculated, not reported: organic growth = quarterly net flows x 4 / beginning AUM; fee rate = adjusted fees x 4 / average AUM (bps); FA LTM = sum of the last four quarters (blank until four quarters are loaded); revenue per MD = FA adjusted revenue (quarter or LTM) / period-end Financial Advisory managing directors.",
+            "Q4 rows: the 10-K shows only the full-year AUM rollforward, so Q4 inflows, outflows, net flows, market and FX (total and by class) = full year minus nine months from the Q3 10-Q (calculated; the Q4 total net flows match the Q4 earnings release). The 10-K reports the count of FA clients paying > $1M for the full year only, so Q4 is blank.",
+            "Fee definitions changed in 2026: through Q4 2025 Lazard reported 'management fees and other revenue' on an adjusted basis; from Q1 2026 it reports management fees and other revenue (commissions, net interest, investment gains) separately. For 2026 'Mgmt fees & other rev.' = the two added together (calculated) to keep one consistent series. 'Mgmt fees ex other' for Q1-Q3 2025 are the recast comparatives in the 2026 10-Qs / releases; Q4 2025 and 2024 have no recast and are blank. Fee figures are in the release text, rounded to $1M.",
+            "Asset classes changed in 2026: 2024-2025 quarters use Equity / Fixed Income / Other as first reported; from Q1 2026 Lazard reports Equity / Fixed Income / Multi Asset / Alternative Investments (with recast comparatives not applied here), so the 'Other' and 'Multi Asset' / 'Alternatives' columns are not comparable across the break.",
+            "Gaps: Lazard does not publish Financial Advisory revenue by practice (M&A vs restructuring / liability management vs private capital vs capital solutions); the 10-Q says it measures revenue by practice area internally but discloses only segment totals, so no split is shown. Headcount is period end. Lazard CL (Campbell Lutyens, closed Nov 2026) will first appear in Q4 2026 results."]}
+
+COMPANIES = [hli, cns, wt, evr, laz]
 
 
 def xlsx(c):
@@ -200,7 +274,7 @@ def xlsx(c):
     F = c["fields"]; ws.append(["Quarter", "Period end"] + [f["label"] for f in F] + ["Source"])
     for x in ws[1]: x.font = Font(bold=True)
     for r in c["rows"]:
-        ws.append([r["q"], r["end"]] + [r.get(f["key"]) if r.get(f["key"]) is not None else "n/a" for f in F] + [r["src"]])
+        ws.append([r["q"], r["end"]] + [r.get(f["key"]) if r.get(f["key"]) is not None else "n/a" for f in F] + [r["src"]] + ([r["src2"]] if r.get("src2") else []) + ([r["src3"]] if r.get("src3") else []))
     ws.freeze_panes = "C2"
     n = wb.create_sheet("Notes"); [n.append([t]) for t in c["notes"]]
     wb.save(ROOT / "data" / f"company-{c['ticker']}.xlsx")

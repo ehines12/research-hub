@@ -88,6 +88,22 @@ jobs:
           python3 -m pip install --quiet openpyxl || true
           python3 companies/nowcast/evr_quarterly.py || echo "::warning::EVR quarterly refresh failed; previous data kept"
 
+      - name: LAZ quarterly KPIs from 8-K earnings releases + 10-Q/10-K (warn-only)
+        # Checks EDGAR for a new Lazard Item 2.02 8-K (late Jan/Apr/Jul/Oct) and its 10-Q/10-K (AUM rollforward by class, MD headcount).
+        # A new quarter is added only if FA + AM + Corporate = firm adjusted revenue, each AUM rollforward ties and fees tie to AM revenue.
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet openpyxl || true
+          python3 companies/nowcast/laz_quarterly.py || echo "::warning::LAZ quarterly refresh failed; previous data kept"
+
+      - name: LAZ monthly AUM rollforward from PR Newswire (warn-only)
+        # Lazard posts "Lazard Reports <Month> <Year> Assets Under Management" ~2nd-3rd business day; incremental, so most runs are a no-op.
+        # Release components are rounded to $0.1B (flagged ROUNDED); a month is added only if it ties to the change in ending AUM within $300M.
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet openpyxl || true
+          python3 companies/nowcast/laz_monthly_aum.py || echo "::warning::LAZ monthly AUM refresh failed; previous data/laz_monthly_aum.json kept"
+
       - name: Bank M&A status / close-date refresh (warn-only)
         # Only re-checks deals still marked pending (acquirer or target 8-K Item 2.01 / 1.02 on EDGAR), including rows the weekly
         # scan auto-added. New deals come from the weekly EDGAR scan (.github/workflows/bank-ma-weekly.yml, bank_ma_scan.py);
@@ -99,7 +115,7 @@ jobs:
 
       - name: Commit data if changed
         run: |
-          git add data/*.json data/*.json.gz data/*-history.csv data/*-quarterly.csv data/*-quarterly.xlsx data/*-growth5y.csv data/*-growth5y.xlsx data/company-*.xlsx data/bank-ma*.xlsx companies/raw/evr_raw.json companies/raw/hli_raw.json
+          git add data/*.json data/*.json.gz data/*-history.csv data/*-quarterly.csv data/*-quarterly.xlsx data/*-growth5y.csv data/*-growth5y.xlsx data/company-*.xlsx data/bank-ma*.xlsx companies/raw/evr_raw.json companies/raw/hli_raw.json companies/raw/laz_raw.json companies/raw/laz_monthly_raw.json
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
