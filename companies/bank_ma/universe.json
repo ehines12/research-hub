@@ -1,9 +1,9 @@
 {
  "coverage_start": "2026-01-01",
- "last_scanned": "2026-12-01 00:32",
+ "last_scanned": "2026-12-08 00:55",
  "last_window": [
-  "2026-11-16",
-  "2026-12-01"
+  "2026-11-24",
+  "2026-12-08"
  ],
  "note": "2026 YTD backfilled from an EDGAR full-text sweep (8-K + 425, bank/thrift SICs) on 2026-11-16; rows hand-checked. Later rows come from the weekly scan.",
  "deals": [
@@ -704,9 +704,13 @@
    "roles": {
     "1746109": "acq"
    },
-   "status": "pending",
+   "status": "closed",
    "origin": "backfill",
-   "first_seen": "2026-11-16"
+   "first_seen": "2026-11-16",
+   "close_date": "2026-12-05",
+   "close_src": "https://www.sec.gov/Archives/edgar/data/1746109/000110465926135015/tm2631284d1_8k.htm",
+   "close_q": "Effective December 5, 2026, Bank First Corporation, a Wisconsin corporation (“BFC”), completed its previously-announced merger (the “Merger”) with PSB Holdings, Inc, a Wisconsin corporation (“PSB”), pursuant to that certain Agreement and Plan of Merger by and between BFC and PSB, dated as of",
+   "close_filed": "2026-12-07"
   },
   {
    "id": "bogota-gsl",
@@ -731,7 +735,12 @@
    },
    "status": "pending",
    "origin": "backfill",
-   "first_seen": "2026-11-16"
+   "first_seen": "2026-11-16",
+   "exp_update": {
+    "q": "The merger is anticipated to close on or about January 1, 2027",
+    "src": "https://www.sec.gov/Archives/edgar/data/1787414/000094337426000498/bsbk-20261204.htm",
+    "filed": "2026-12-04"
+   }
   },
   {
    "id": "isabella-grand",
@@ -1300,9 +1309,13 @@
    "roles": {
     "1227500": "acq"
    },
-   "status": "pending",
+   "status": "closed",
    "origin": "backfill",
-   "first_seen": "2026-11-16"
+   "first_seen": "2026-11-16",
+   "close_date": "2026-12-01",
+   "close_src": "https://www.sec.gov/Archives/edgar/data/1227500/000119312526482888/d180805d8k.htm",
+   "close_q": "Effective December 1, 2026, Equity Bancshares, Inc, a Kansas corporation (the “ Company ”), completed its previously announced acquisition of Lincoln Bancorp, an Iowa corporation (“ Lincoln ”), pursuant to the terms of the Agreement and Plan of Reorganization, dated as of September 2, 2026 (the “ M",
+   "close_filed": "2026-12-01"
   },
   {
    "id": "john-eagle",
@@ -1360,8 +1373,8 @@
    "first_seen": "2026-11-16",
    "exp_update": {
     "q": "The Proposed Transaction is expected to close during the first quarter of 2027",
-    "src": "https://www.sec.gov/Archives/edgar/data/1710482/000110465926130177/jmsb-20261119x8k.htm",
-    "filed": "2026-11-19"
+    "src": "https://www.sec.gov/Archives/edgar/data/1710482/000110465926133352/jmsb-20261201x8k.htm",
+    "filed": "2026-12-01"
    }
   },
   {
@@ -1899,6 +1912,14 @@
  ],
  "candidates": [
   {
+   "filed": "2026-12-01",
+   "acc": "0001193125-26-483009",
+   "form": "8-K",
+   "filer": "BCB BANCORP INC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1228454/000119312526483009/d79585dex991.htm",
+   "lead": "….htm EX-99.1 EX-99.1 Exhibit 99.1 CONTACT: JAWAD CHAUDHRY EVP, CFO (800) 680-6872 BCB Bancorp, Inc. Announces Definitive Agreement to Sell Cannabis Business-Related Commercial Loans and Transfer Cannabis Business-Related Deposits BAYONNE, N.J.…"
+  },
+  {
    "filed": "2026-11-19",
    "acc": "0001104659-26-130133",
    "form": "8-K",
@@ -2052,6 +2073,7 @@
   "0001004702-26-000041",
   "0001004702-26-000042",
   "0001004702-26-000050",
+  "0001015328-26-000033",
   "0001104659-26-000016",
   "0001104659-26-000083",
   "0001104659-26-001549",
@@ -2173,6 +2195,9 @@
   "0001104659-26-130177",
   "0001104659-26-130181",
   "0001104659-26-130183",
+  "0001104659-26-133352",
+  "0001104659-26-133355",
+  "0001104659-26-135015",
   "0001115055-26-000002",
   "0001128361-26-000018",
   "0001128361-26-000049",
@@ -2194,6 +2219,7 @@
   "0001140361-26-036192",
   "0001140361-26-036855",
   "0001140361-26-041436",
+  "0001140361-26-047052",
   "0001163370-26-000027",
   "0001163370-26-000032",
   "0001163370-26-000034",
@@ -2409,6 +2435,12 @@
   "0001193125-26-468675",
   "0001193125-26-468835",
   "0001193125-26-480961",
+  "0001193125-26-482888",
+  "0001193125-26-483009",
+  "0001193125-26-483748",
+  "0001193125-26-483751",
+  "0001193125-26-484422",
+  "0001193125-26-488823",
   "0001206774-26-000226",
   "0001213900-26-018452",
   "0001213900-26-103052",
