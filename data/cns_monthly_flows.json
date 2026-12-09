@@ -1,13 +1,11 @@
 {
- "generated": "2026-12-08 22:18",
+ "generated": "2026-12-09 00:25",
  "units": "$ millions",
  "coverage": {
   "from": "2021-11",
-  "to": "2026-10",
-  "n": 60,
-  "missing": [
-   "2026-11"
-  ]
+  "to": "2026-11",
+  "n": 61,
+  "missing": []
  },
  "vehicles": [
   {
@@ -4827,6 +4825,97 @@
    "url": "https://www.cohenandsteers.com/news/cohen-steers-announces-preliminary-assets-under-management-and-net-flows-for-october-2026/",
    "source": "cohenandsteers.com",
    "period_end": "2026-10-31",
+   "checks": []
+  },
+  {
+   "month": "2026-11",
+   "rows": {
+    "mutual_funds": {
+     "beg": 41412.0,
+     "net": -718.0,
+     "mkt": 110.0,
+     "dist": -45.0,
+     "end": 40759.0,
+     "xfer": null,
+     "label": "Mutual Funds",
+     "og_ann_pct": -20.81
+    },
+    "etfs": {
+     "beg": 1486.0,
+     "net": 124.0,
+     "mkt": -16.0,
+     "dist": -3.0,
+     "end": 1591.0,
+     "xfer": null,
+     "label": "ETFs",
+     "og_ann_pct": 100.13
+    },
+    "sicavs": {
+     "beg": 2284.0,
+     "net": -3.0,
+     "mkt": -34.0,
+     "dist": -1.0,
+     "end": 2246.0,
+     "xfer": null,
+     "label": "SICAVs",
+     "og_ann_pct": -1.58
+    },
+    "other_wealth": {
+     "beg": 4264.0,
+     "net": 11.0,
+     "mkt": 7.0,
+     "dist": -1.0,
+     "end": 4281.0,
+     "xfer": null,
+     "label": "Other Wealth",
+     "og_ann_pct": 3.1
+    },
+    "wealth": {
+     "beg": 49446.0,
+     "net": -586.0,
+     "mkt": 67.0,
+     "dist": -50.0,
+     "end": 48877.0,
+     "xfer": null,
+     "label": "Total Wealth",
+     "og_ann_pct": -14.22
+    },
+    "institutional": {
+     "beg": 37753.0,
+     "net": -47.0,
+     "mkt": 132.0,
+     "dist": -47.0,
+     "end": 37791.0,
+     "xfer": null,
+     "label": "Institutional",
+     "og_ann_pct": -1.49
+    },
+    "cef": {
+     "beg": 12407.0,
+     "net": 0.0,
+     "mkt": 27.0,
+     "dist": -57.0,
+     "end": 12377.0,
+     "xfer": null,
+     "label": "Closed-end Funds",
+     "og_ann_pct": 0.0
+    },
+    "total": {
+     "beg": 99606.0,
+     "net": -633.0,
+     "mkt": 226.0,
+     "dist": -154.0,
+     "end": 99045.0,
+     "xfer": null,
+     "label": "Total AUM",
+     "og_ann_pct": -7.63
+    }
+   },
+   "transfers_column": false,
+   "release_date": "2026-12-08",
+   "url": "https://www.cohenandsteers.com/news/cohen-steers-announces-preliminary-assets-under-management-and-net-flows-for-november-2026/",
+   "source": "cohenandsteers.com",
+   "period_end": "2026-11-30",
    "checks": []
   }
  ]
