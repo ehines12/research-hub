@@ -27,6 +27,7 @@ Run: python3 companies/nowcast/bank_ma.py          (refresh pending deals, rebui
 """
 import datetime as dt, html, json, pathlib, re, statistics, sys, time
 import urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CURDIR = ROOT / "companies" / "bank_ma"  # deals_*.json
@@ -274,6 +275,30 @@ def write_xlsx(D):
     c.append(["Filed", "Filer", "Form", "Lead text", "Source URL", "Merger announcements the weekly scan could not parse - NOT in either table, for manual review"])
     for x in D.get("candidates") or []:
         if "error" not in x: c.append([x.get("filed"), x.get("filer") or x.get("company"), x.get("form"), x.get("lead") or x.get("q"), x.get("url")])
+    r = wb.create_sheet("Acquirer vs KRE")
+    r.append(["Announced", "Acquirer", "Acquirer ticker (price)", "Target", "Release time (ET)", "Timing basis", "Reaction session", "Base close date (t0)", "Rule applied",
+              "t+1 end", "t+1 acquirer TR % (calc)", "t+1 KRE TR % (calc)", "t+1 acquirer minus KRE, pp (calc)",
+              "t+10 end", "t+10 acquirer TR % (calc)", "t+10 KRE TR % (calc)", "t+10 acquirer minus KRE, pp (calc)",
+              "t+63 end", "t+63 acquirer TR % (calc)", "t+63 KRE TR % (calc)", "t+63 acquirer minus KRE, pp (calc)", "Blank reason / note", "Timing source", "Price source (Yahoo Finance)"])
+    for c in r[1]: c.font = Font(bold=True); c.alignment = Alignment(wrap_text=True, vertical="top")
+    for d in D["deals"]:
+        x = d.get("rel") or {}; w = x.get("windows") or {}; tm = x.get("timing") or {}
+        row = [d["announced"], d["acquirer"], x.get("ticker") or d["acq_ticker"], d["target"], tm.get("release_et"), tm.get("basis"), x.get("reaction_date"), x.get("base_date"), x.get("rule")]
+        why = [x.get("why")] if x.get("why") else []
+        for k in ("t1", "t10", "t63"):
+            q = w.get(k, {}); row += [q.get("end"), q.get("acq"), q.get("kre"), q.get("rel")]
+            if q.get("why"): why.append(k + ": " + q["why"])
+        if x.get("note"): why.append(x["note"])
+        r.append(row + ["; ".join(why), tm.get("src"), x.get("ticker_src")])
+    r.append([])
+    for lab, key in (("Average", "mean"), ("Median", "median"), ("% underperformed KRE", "pct_under"), ("n", "n")):
+        row = [lab] + [None] * 8
+        for k in ("t1", "t10", "t63"): row += [None, None, None, (D.get("rel_summary") or {}).get(k, {}).get(key)]
+        r.append(row)
+        for c in r[r.max_row]: c.font = Font(bold=True)
+    r.append([]); r.append(["Method"]); [r.append([t]) for t in (D.get("rel_meta") or {}).get("rules", [])]; r.append(["Source: " + (D.get("rel_meta") or {}).get("source", "")])
+    r.freeze_panes = "C2"
+    for col in r.columns: col[0].parent.column_dimensions[col[0].column_letter].width = 15
     n = wb.create_sheet("Notes")
     for x in D["notes"] + D["exclusions"]: n.append([x])
     wb.save(XLSX)
@@ -304,6 +329,16 @@ def main(full=False, offline=False):
                 warnings.append(f"{d['id']}: close check failed: {e}")
         deals.append(d)
     deals.sort(key=lambda d: d["announced"])
+    # acquirer total return minus KRE total return after announcement (Yahoo adjusted closes) -> d["rel"], D["rel_summary"]
+    import bank_ma_rel as rel
+    try:
+        w, rel_sum = rel.build(deals, prev, UA, offline=offline, full="--rel-full" in sys.argv)
+        warnings += w
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"KRE-relative build failed: {e}")
+        for d in deals:
+            if prev.get(d["id"], {}).get("rel"): d["rel"] = prev[d["id"]]["rel"]
+        rel_sum = rel.summarize(deals)
     # unparsed announcements + the all-deals table come from the weekly EDGAR scan (bank_ma_scan.py)
     U = json.loads(UNIV.read_text()) if UNIV.exists() else {"deals": [], "candidates": []}
     cands = U.get("candidates", [])
@@ -338,6 +373,7 @@ def main(full=False, offline=False):
         "warnings": warnings,
         "candidates": cands,
         "summary": stats(deals),
+        "rel_meta": rel.meta(), "rel_summary": rel_sum,
         "columns": [{"key": k, "label": lab, "fmt": f, "stat": s} for k, lab, f, s in COLS],
         "deals": deals,
     }

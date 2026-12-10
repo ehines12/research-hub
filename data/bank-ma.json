@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 01:22",
+ "generated": "2026-12-10 03:33",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
  "last_scanned": "2026-12-08 00:55",
  "scan_window": [
@@ -1841,6 +1841,84 @@
    "mean": 26.589
   }
  },
+ "rel_meta": {
+  "source": "Yahoo Finance chart API (free, no login): daily closes adjusted for dividends and splits (\"adjclose\"), acquirer vs KRE (State Street SPDR S&P Regional Banking ETF). Announcement times: EDGAR acceptance time of each deal's announcement 8-K / Form 425 (links in the row detail), or the press-release timestamp where the release states one.",
+  "benchmark": "KRE",
+  "windows": [
+   {
+    "key": "t1",
+    "n": 1,
+    "label": "t+1 (announcement day)"
+   },
+   {
+    "key": "t10",
+    "n": 10,
+    "label": "t+10 trading days"
+   },
+   {
+    "key": "t63",
+    "n": 63,
+    "label": "t+63 trading days (~90 calendar days)"
+   }
+  ],
+  "rules": [
+   "Relative return = acquirer total return minus KRE total return, in percentage points (calc). Total return = dividend- and split-adjusted close (Yahoo adjclose) at the window end divided by the adjusted close at the base, minus 1.",
+   "Base (t0) = the last close before the first trading session in which the market could react. A release before the 4:00 pm ET close is reacted to the same day, so the base is the prior session's close; an after-close release is reacted to the next session, so the base is the announcement-day close. Weekend/holiday releases roll to the next session.",
+   "Release time = earliest EDGAR acceptance time (ET) of the deal's announcement 8-K / Form 425 (shown in the row detail), or the press release's own timestamp where it states one (FirstSun/First Foundation: 1:58 pm ET). The EDGAR time is an upper bound on the release time, so filings accepted before 4:00 pm ET are treated as released before the close; those accepted after 4:00 pm ET are treated as after-close (confirmed against the call times in the releases where stated).",
+   "t+1 = the reaction session's close; t+10 = the close of the 10th session after the base (the reaction session counts as session 1); t+63 = the close of the 63rd session after the base, about 90 calendar days. The 90-day window uses trading days, not calendar days.",
+   "A window is blank until its end session has closed, and also where an adjusted close is missing for the acquirer or KRE on the base or end date. Nothing is estimated or filled.",
+   "Scope: the deals in the $500M+ table above (announced since 2024-01-01). The 'All announced bank deals' list is not included. KRE is an equal-weighted ~140-bank ETF, so any one acquirer is a small share of it. Relative returns are not beta-adjusted."
+  ]
+ },
+ "rel_summary": {
+  "t1": {
+   "n": 31,
+   "mean": -2.756,
+   "median": -2.594,
+   "under": 26,
+   "pct_under": 83.9,
+   "min": -11.695,
+   "max": 7.063
+  },
+  "t10": {
+   "n": 31,
+   "mean": -3.001,
+   "median": -2.022,
+   "under": 24,
+   "pct_under": 77.4,
+   "min": -18.871,
+   "max": 9.869
+  },
+  "t63": {
+   "n": 28,
+   "mean": -4.645,
+   "median": -5.65,
+   "under": 21,
+   "pct_under": 75.0,
+   "min": -18.468,
+   "max": 17.662
+  },
+  "post": {
+   "t1_t10": {
+    "n": 31,
+    "mean": -0.312,
+    "median": 0.581,
+    "under": 12,
+    "pct_under": 38.7,
+    "min": -18.369,
+    "max": 5.438
+   },
+   "t1_t63": {
+    "n": 28,
+    "mean": -2.206,
+    "median": -1.436,
+    "under": 17,
+    "pct_under": 60.7,
+    "min": -17.245,
+    "max": 13.018
+   }
+  }
+ },
  "columns": [
   {
    "key": "deal_value_m",
@@ -2075,7 +2153,50 @@
    "close_q": "On August 1, 2024, Wintrust and Macatawa issued a joint press release announcing the completion of the previously announced acquisition of Macatawa in accordance with the Agreement and Plan of Merger, dated as of April 15, 2024 (the “Merger Agreement”), by and among Macatawa, Wintrust and Le",
    "close_filed": "2024-08-01",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-04-15 16:15",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1015328/000110465924047276/tm2411576d1_ex99-2.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1015328/000110465924047276/tm2411576d1_ex99-2.htm": "2024-04-15 16:15:17",
+      "https://www.sec.gov/Archives/edgar/data/1015328/000110465924047276/tm2411576d1_ex99-3.htm": "2024-04-15 16:15:17"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-04-16",
+      "acq": -1.87,
+      "kre": -1.273,
+      "rel": -0.597
+     },
+     "t10": {
+      "end": "2024-04-29",
+      "acq": 2.047,
+      "kre": 3.086,
+      "rel": -1.039
+     },
+     "t63": {
+      "end": "2024-07-16",
+      "acq": 16.759,
+      "kre": 21.993,
+      "rel": -5.234
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2024-04-16",
+    "base_date": "2024-04-15",
+    "base": {
+     "acq": 92.2198,
+     "kre": 43.4235
+    },
+    "ticker": "WTFC",
+    "ticker_src": "https://finance.yahoo.com/quote/WTFC/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "umbf-htlf",
@@ -2210,7 +2331,50 @@
    "close_q": "☐ Introduction This Current Report on Form 8-K is being filed in connection with the completion on January 31, 2025 (the “Closing Date”) of the previously announced merger between UMB Financial Corporation, a Missouri corporation (“UMB” or the “Company”) and Heartland Financial USA, Inc, a Delaware ",
    "close_filed": "2025-02-03",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-04-29 08:00",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/101382/000119312524120054/d808030dex991.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/101382/000119312524120054/d808030dex991.htm": "2024-04-29 08:00:10",
+      "https://www.sec.gov/Archives/edgar/data/101382/000119312524120054/d808030dex992.htm": "2024-04-29 08:00:10"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-04-29",
+      "acq": -6.517,
+      "kre": -0.872,
+      "rel": -5.645
+     },
+     "t10": {
+      "end": "2024-05-10",
+      "acq": -0.83,
+      "kre": 4.482,
+      "rel": -5.312
+     },
+     "t63": {
+      "end": "2024-07-29",
+      "acq": 18.438,
+      "kre": 21.306,
+      "rel": -2.868
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-04-29",
+    "base_date": "2024-04-26",
+    "base": {
+     "acq": 80.1301,
+     "kre": 45.1571
+    },
+    "ticker": "UMBF",
+    "ticker_src": "https://finance.yahoo.com/quote/UMBF/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "ssb-ibtx",
@@ -2355,7 +2519,50 @@
    "close_q": "This Current Report on Form 8-K is being filed in connection with the completion (the “Closing”) on January 1, 2025 (the “Closing Date”) of the previously announced merger of Independent Bank Group, Inc, a Texas corporation (“IBTX”), with and into SouthState Corporation, a South Carolina corporation",
    "close_filed": "2025-01-02",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-05-20 07:03",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/764038/000155837024008442/ssb-20240517xex99d1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/764038/000155837024008442/ssb-20240517xex99d1.htm": "2024-05-20 07:03:48",
+      "https://www.sec.gov/Archives/edgar/data/764038/000155837024008442/ssb-20240517xex99d2.htm": "2024-05-20 07:03:48"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-05-20",
+      "acq": -1.212,
+      "kre": -1.446,
+      "rel": 0.233
+     },
+     "t10": {
+      "end": "2024-06-03",
+      "acq": -5.826,
+      "kre": -6.232,
+      "rel": 0.406
+     },
+     "t63": {
+      "end": "2024-08-19",
+      "acq": 14.845,
+      "kre": 9.331,
+      "rel": 5.514
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-05-20",
+    "base_date": "2024-05-17",
+    "base": {
+     "acq": 76.1536,
+     "kre": 47.9682
+    },
+    "ticker": "SSB",
+    "ticker_src": "https://finance.yahoo.com/quote/SSB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "wsbc-pfc",
@@ -2474,7 +2681,50 @@
    "close_q": "On February 28, 2025, Wesbanco, Inc, a West Virginia corporation (“ Wesbanco ”), completed its previously announced merger (the “ Merger ”) with Premier Financial Corp, an Ohio corporation (“ Premier Financial ”), pursuant to an Agreement and Plan of Merger (the “ Merger Agreement ”), da",
    "close_filed": "2025-03-03",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-07-26 08:17",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/203596/000119312524185459/d869328dex992.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/203596/000119312524185459/d869328dex992.htm": "2024-07-26 08:17:05",
+      "https://www.sec.gov/Archives/edgar/data/203596/000119312524185459/d869328dex991.htm": "2024-07-26 08:17:05"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-07-26",
+      "acq": -4.376,
+      "kre": 1.735,
+      "rel": -6.111
+     },
+     "t10": {
+      "end": "2024-08-08",
+      "acq": -12.252,
+      "kre": -8.846,
+      "rel": -3.406
+     },
+     "t63": {
+      "end": "2024-10-23",
+      "acq": -9.226,
+      "kre": 1.427,
+      "rel": -10.653
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-07-26",
+    "base_date": "2024-07-25",
+    "base": {
+     "acq": 30.6869,
+     "kre": 55.0145
+    },
+    "ticker": "WSBC",
+    "ticker_src": "https://finance.yahoo.com/quote/WSBC/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "rnst-fbms",
@@ -2605,7 +2855,50 @@
    "close_q": "On April 1, 2025 (the “Closing Date”), Renasant Corporation (“Renasant” or the “Company”), the parent holding company of Renasant Bank (“Renasant Bank” or the “Bank”), completed the transactions contemplated by the Agreement and Plan of Merger, dated as of July 29, 2024 (the “Agreement”), by and bet",
    "close_filed": "2025-04-04",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-07-29 16:31",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/715072/000119312524187608/d860233dex991.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/715072/000119312524187608/d860233dex991.htm": "2024-07-29 16:31:08",
+      "https://www.sec.gov/Archives/edgar/data/715072/000119312524187608/d860233dex992.htm": "2024-07-29 16:31:08"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-07-30",
+      "acq": -4.59,
+      "kre": 0.949,
+      "rel": -5.538
+     },
+     "t10": {
+      "end": "2024-08-12",
+      "acq": -11.266,
+      "kre": -9.85,
+      "rel": -1.416
+     },
+     "t63": {
+      "end": "2024-10-25",
+      "acq": -6.354,
+      "kre": 0.545,
+      "rel": -6.899
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2024-07-30",
+    "base_date": "2024-07-29",
+    "base": {
+     "acq": 34.01,
+     "kre": 54.7783
+    },
+    "ticker": "RNST",
+    "ticker_src": "https://finance.yahoo.com/quote/RNST/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "buse-cfb",
@@ -2716,7 +3009,50 @@
    "close_q": "On March 1, 2025, First Busey Corporation, a Nevada corporation (“Busey”), completed its previously announced merger (the “Merger”) with CrossFirst Bankshares, Inc, a Kansas corporation (“CrossFirst”), pursuant to the Agreement and Plan of Merger, dated as of August 26, 2024 (the “",
    "close_filed": "2025-03-03",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-08-27 08:30",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/314489/000110465924093098/tm2422366d1_ex99-2.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/314489/000110465924093098/tm2422366d1_ex99-2.htm": "2024-08-27 08:30:22",
+      "https://www.sec.gov/Archives/edgar/data/314489/000110465924093098/tm2422366d1_ex99-3.htm": "2024-08-27 08:30:22"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-08-27",
+      "acq": -2.738,
+      "kre": -0.96,
+      "rel": -1.778
+     },
+     "t10": {
+      "end": "2024-09-10",
+      "acq": -4.491,
+      "kre": -4.38,
+      "rel": -0.11
+     },
+     "t63": {
+      "end": "2024-11-22",
+      "acq": 0.628,
+      "kre": 19.096,
+      "rel": -18.468
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-08-27",
+    "base_date": "2024-08-26",
+    "base": {
+     "acq": 25.0036,
+     "kre": 54.1452
+    },
+    "ticker": "BUSE",
+    "ticker_src": "https://finance.yahoo.com/quote/BUSE/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "aub-sasr",
@@ -2839,7 +3175,50 @@
    "close_q": "¨ Introduction This Current Report on Form 8-K is being filed in connection with the completion on April 1, 2025 (the “Closing Date”) of the previously announced merger between Atlantic Union Bankshares Corporation, a Virginia corporation (the “Company”), and Sandy Spring Bancorp, Inc, a Maryland co",
    "close_filed": "2025-04-01",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-10-21 06:06",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/883948/000110465924110007/tm2426467d1_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/883948/000110465924110007/tm2426467d1_ex99-1.htm": "2024-10-21 06:06:06",
+      "https://www.sec.gov/Archives/edgar/data/883948/000110465924110007/tm2426467d1_ex99-2.htm": "2024-10-21 06:06:06"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-10-21",
+      "acq": -6.699,
+      "kre": -2.934,
+      "rel": -3.765
+     },
+     "t10": {
+      "end": "2024-11-01",
+      "acq": -3.092,
+      "kre": -1.677,
+      "rel": -1.415
+     },
+     "t63": {
+      "end": "2025-01-22",
+      "acq": -1.624,
+      "kre": 6.506,
+      "rel": -8.13
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-10-21",
+    "base_date": "2024-10-18",
+    "base": {
+     "acq": 35.501,
+     "kre": 56.732
+    },
+    "ticker": "AUB",
+    "ticker_src": "https://finance.yahoo.com/quote/AUB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "onb-bremer",
@@ -2964,7 +3343,50 @@
    "close_q": "On May 1, 2025, Old National Bancorp completed its previously-announced Merger with Bremer pursuant to the Merger Agreement",
    "close_filed": "2025-05-01",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-11-25 06:17",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/707179/000110465924122326/tm2429075d4_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/707179/000110465924122326/tm2429075d4_ex99-1.htm": "2024-11-25 06:17:41",
+      "https://www.sec.gov/Archives/edgar/data/707179/000110465924122326/tm2429075d4_ex99-2.htm": "2024-11-25 06:17:41"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-11-25",
+      "acq": 5.958,
+      "kre": 1.637,
+      "rel": 4.321
+     },
+     "t10": {
+      "end": "2024-12-09",
+      "acq": 6.461,
+      "kre": -3.408,
+      "rel": 9.869
+     },
+     "t63": {
+      "end": "2025-02-27",
+      "acq": 8.646,
+      "kre": -9.016,
+      "rel": 17.662
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-11-25",
+    "base_date": "2024-11-22",
+    "base": {
+     "acq": 20.4801,
+     "kre": 64.4846
+    },
+    "ticker": "ONB",
+    "ticker_src": "https://finance.yahoo.com/quote/ONB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "indb-ebtc",
@@ -3100,7 +3522,50 @@
    "close_q": "Effective as of July 1, 2025 (the “Effective Time”), Independent Bank Corp (“Independent” or the “Company”) completed its previously announced merger (the “Merger”) with Enterprise Bancorp, Inc (“Enterprise”) pursuant to an Agreement and Plan of Merger (the “Merger Agreement”), dated as of December ",
    "close_filed": "2025-07-01",
    "checked": "2026-11-11",
-   "deal_type": "Acquisition"
+   "deal_type": "Acquisition",
+   "rel": {
+    "timing": {
+     "release_et": "2024-12-09 07:33",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/776901/000077690124000173/exhibit991-pressrelease.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/776901/000077690124000173/exhibit991-pressrelease.htm": "2024-12-09 07:33:51",
+      "https://www.sec.gov/Archives/edgar/data/776901/000077690124000173/investorpresentation.htm": "2024-12-09 07:33:51"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-12-09",
+      "acq": -1.505,
+      "kre": -1.623,
+      "rel": 0.118
+     },
+     "t10": {
+      "end": "2024-12-20",
+      "acq": -8.012,
+      "kre": -8.639,
+      "rel": 0.627
+     },
+     "t63": {
+      "end": "2025-03-12",
+      "acq": -13.706,
+      "kre": -15.67,
+      "rel": 1.963
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-12-09",
+    "base_date": "2024-12-06",
+    "base": {
+     "acq": 67.062,
+     "kre": 63.3146
+    },
+    "ticker": "INDB",
+    "ticker_src": "https://finance.yahoo.com/quote/INDB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "bhlb-brkl",
@@ -3216,7 +3681,51 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1108134/000110465925086043/tm2524397d1_8k.htm",
    "close_q": "On September 1, 2025, Beacon Financial Corporation, a Delaware corporation previously known as “Berkshire Hills Bancorp, Inc” (the “Company” or “Beacon Financial”), completed its previously announced merger of equals transaction with Brookline Bancorp, Inc, a Delaware corporation (“Brookline”), purs",
    "close_filed": "2025-09-02",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2024-12-16 08:45",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1108134/000110465924128694/tm2431117d1_ex99-2.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1108134/000110465924128694/tm2431117d1_ex99-2.htm": "2024-12-16 08:45:46",
+      "https://www.sec.gov/Archives/edgar/data/1108134/000110465924128694/tm2431117d1_ex99-1.htm": "2024-12-16 08:45:46"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2024-12-16",
+      "acq": -1.093,
+      "kre": 0.494,
+      "rel": -1.587
+     },
+     "t10": {
+      "end": "2024-12-30",
+      "acq": -6.523,
+      "kre": -6.08,
+      "rel": -0.443
+     },
+     "t63": {
+      "end": "2025-03-19",
+      "acq": -12.274,
+      "kre": -10.339,
+      "rel": -1.935
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2024-12-16",
+    "base_date": "2024-12-13",
+    "base": {
+     "acq": 28.0193,
+     "kre": 61.6119
+    },
+    "ticker": "BBT",
+    "ticker_src": "https://finance.yahoo.com/quote/BBT/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "note": "Ticker changed BHLB -> BBT (Beacon Financial) after the Brookline merger; Yahoo serves the continuous history under BBT.",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "colb-ppbi",
@@ -3356,7 +3865,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/887343/000119312525193405/d21865d8k.htm",
    "close_q": "Effective on August 31, 2025 (the “ Closing Date ”), Columbia completed its previously announced all-stock acquisition of Pacific Premier (the “ Closing ”)",
    "close_filed": "2025-09-02",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-04-23 17:04",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/887343/000119312525091469/d908038dex991.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/887343/000119312525091469/d908038dex991.htm": "2025-04-23 17:04:03",
+      "https://www.sec.gov/Archives/edgar/data/887343/000119312525091469/d908038dex992.htm": "2025-04-23 17:04:03"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-04-24",
+      "acq": -0.85,
+      "kre": 1.681,
+      "rel": -2.531
+     },
+     "t10": {
+      "end": "2025-05-07",
+      "acq": -0.51,
+      "kre": 3.66,
+      "rel": -4.17
+     },
+     "t63": {
+      "end": "2025-07-24",
+      "acq": 0.798,
+      "kre": 16.918,
+      "rel": -16.12
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2025-04-24",
+    "base_date": "2025-04-23",
+    "base": {
+     "acq": 21.4623,
+     "kre": 51.6273
+    },
+    "ticker": "COLB",
+    "ticker_src": "https://finance.yahoo.com/quote/COLB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "sbcf-villages",
@@ -3469,7 +4021,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/730708/000073070825000204/sbcf-20251001.htm",
    "close_q": "Effective October 1, 2025, Seacoast Banking Corporation of Florida (“Seacoast” or the “Company”), and Seacoast's wholly-owned subsidiary Seacoast National Bank, completed the previously announced merger (the \"Merger\") with Villages Bancorporation, Inc (“VBI”), parent company of Citizens First Bank",
    "close_filed": "2025-10-06",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-05-29 16:24",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/730708/000110465925054274/tm2516417d1_ex99-2.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/730708/000110465925054274/tm2516417d1_ex99-2.htm": "2025-05-29 16:24:39",
+      "https://www.sec.gov/Archives/edgar/data/730708/000110465925054274/tm2516417d1_ex99-1.htm": "2025-05-29 16:24:39"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-05-30",
+      "acq": 3.114,
+      "kre": -0.716,
+      "rel": 3.829
+     },
+     "t10": {
+      "end": "2025-06-12",
+      "acq": 2.954,
+      "kre": 0.855,
+      "rel": 2.099
+     },
+     "t63": {
+      "end": "2025-08-28",
+      "acq": 24.502,
+      "kre": 15.156,
+      "rel": 9.346
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2025-05-30",
+    "base_date": "2025-05-29",
+    "base": {
+     "acq": 24.152,
+     "kre": 55.233
+    },
+    "ticker": "SBCF",
+    "ticker_src": "https://finance.yahoo.com/quote/SBCF/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "cbsh-finemark",
@@ -3607,7 +4202,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/22356/000110465926000016/tm2534427d1_8k.htm",
    "close_q": "Effective on January 1, 2026 (the “ Closing Date ”), Commerce completed its previously announced all-stock acquisition of FineMark (the “ Closing ”)",
    "close_filed": "2026-01-02",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-06-16 07:45",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/22356/000110465925059658/tm2517993d1_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/22356/000110465925059658/tm2517993d1_ex99-1.htm": "2025-06-16 07:45:16",
+      "https://www.sec.gov/Archives/edgar/data/22356/000110465925059658/tm2517993d1_ex99-2.htm": "2025-06-16 07:45:16"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-06-16",
+      "acq": 0.231,
+      "kre": 0.462,
+      "rel": -0.232
+     },
+     "t10": {
+      "end": "2025-06-30",
+      "acq": 2.455,
+      "kre": 6.35,
+      "rel": -3.894
+     },
+     "t63": {
+      "end": "2025-09-15",
+      "acq": -2.3,
+      "kre": 15.25,
+      "rel": -17.549
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-06-16",
+    "base_date": "2025-06-13",
+    "base": {
+     "acq": 56.3713,
+     "kre": 54.211
+    },
+    "ticker": "CBSH",
+    "ticker_src": "https://finance.yahoo.com/quote/CBSH/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "hban-vbtx",
@@ -3721,7 +4359,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/49196/000114036125038574/ef20057398_8k.htm",
    "close_q": "Effective October 20, 2025 (the “Closing Date”), Huntington completed its previously announced acquisition of Veritex Holdings, Inc, a Texas corporation (“Veritex”), pursuant to the Agreement and Plan of Merger, dated as of July 13, 2025 (the “Mer",
    "close_filed": "2025-10-20",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-07-14 08:14",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/49196/000114036125025732/ef20051952_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/49196/000114036125025732/ef20051952_ex99-1.htm": "2025-07-14 08:14:57",
+      "https://www.sec.gov/Archives/edgar/data/49196/000114036125025732/ef20051952_ex99-2.htm": "2025-07-14 08:14:57"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-07-14",
+      "acq": -1.84,
+      "kre": 1.129,
+      "rel": -2.969
+     },
+     "t10": {
+      "end": "2025-07-25",
+      "acq": -3.163,
+      "kre": -1.526,
+      "rel": -1.636
+     },
+     "t63": {
+      "end": "2025-10-09",
+      "acq": -5.195,
+      "kre": 0.712,
+      "rel": -5.907
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-07-14",
+    "base_date": "2025-07-11",
+    "base": {
+     "acq": 16.5972,
+     "kre": 61.051
+    },
+    "ticker": "HBAN",
+    "ticker_src": "https://finance.yahoo.com/quote/HBAN/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "pnfp-snv",
@@ -3831,7 +4512,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1115055/000111505526000002/pnfp-20260102.htm",
    "close_q": "On January 2, 2026, Pinnacle and Synovus issued a press release announcing the completion of the Merger, a copy of which is filed as Exhibit 99",
    "close_filed": "2026-01-02",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-07-24 17:10",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1115055/000114036125027137/ef20052543_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1115055/000114036125027137/ef20052543_ex99-1.htm": "2025-07-24 17:10:38",
+      "https://www.sec.gov/Archives/edgar/data/1115055/000114036125027137/ef20052543_ex99-2.htm": "2025-07-24 17:10:38"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-07-25",
+      "acq": -12.097,
+      "kre": -0.402,
+      "rel": -11.695
+     },
+     "t10": {
+      "end": "2025-08-07",
+      "acq": -15.514,
+      "kre": -5.355,
+      "rel": -10.159
+     },
+     "t63": {
+      "end": "2025-10-22",
+      "acq": -15.832,
+      "kre": -2.2,
+      "rel": -13.632
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2025-07-25",
+    "base_date": "2025-07-24",
+    "base": {
+     "acq": 101.5639,
+     "kre": 60.3617
+    },
+    "ticker": "PNFP",
+    "ticker_src": "https://finance.yahoo.com/quote/PNFP/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "pnc-firstbank",
@@ -3922,7 +4646,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/713676/000071367626000003/pnc-20260105.htm",
    "close_q": "On January 5, 2026, PNC issued a press release announcing the completion of the Mergers, a copy of which is attached as Exhibit 99",
    "close_filed": "2026-01-05",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-09-08 07:26",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/713676/000071367625000062/a2025_0908xrlsxpncaquire.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/713676/000071367625000062/a2025_0908xrlsxpncaquire.htm": "2025-09-08 07:26:36",
+      "https://www.sec.gov/Archives/edgar/data/713676/000071367625000062/firstbankacquisition_inv.htm": "2025-09-08 07:26:36"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-09-08",
+      "acq": -0.308,
+      "kre": 0.107,
+      "rel": -0.415
+     },
+     "t10": {
+      "end": "2025-09-19",
+      "acq": 0.548,
+      "kre": -0.168,
+      "rel": 0.716
+     },
+     "t63": {
+      "end": "2025-12-04",
+      "acq": -2.109,
+      "kre": -0.276,
+      "rel": -1.833
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-09-08",
+    "base_date": "2025-09-05",
+    "base": {
+     "acq": 196.085,
+     "kre": 63.5361
+    },
+    "ticker": "PNC",
+    "ticker_src": "https://finance.yahoo.com/quote/PNC/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "fitb-cma",
@@ -4036,7 +4803,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/35527/000119312526032625/d642888d8k.htm",
    "close_q": "This Current Report on Form 8-K is being filed in connection with the closing on February 1, 2026 (the “Closing Date”) of the previously announced Mergers (as defined below) contemplated by the Agreement and Plan of Merger, dated as of October 5, 2025 (the “Merger Agreement”), by and among Fifth Thi",
    "close_filed": "2026-02-02",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-10-06 06:37",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm": "2025-10-06 06:37:52",
+      "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex992.htm": "2025-10-06 06:37:52"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-10-06",
+      "acq": -1.396,
+      "kre": 1.009,
+      "rel": -2.405
+     },
+     "t10": {
+      "end": "2025-10-17",
+      "acq": -7.926,
+      "kre": -6.903,
+      "rel": -1.023
+     },
+     "t63": {
+      "end": "2026-01-05",
+      "acq": 10.409,
+      "kre": 5.558,
+      "rel": 4.851
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-10-06",
+    "base_date": "2025-10-03",
+    "base": {
+     "acq": 42.9775,
+     "kre": 61.974
+    },
+    "ticker": "FITB",
+    "ticker_src": "https://finance.yahoo.com/quote/FITB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "nic-mofg",
@@ -4171,7 +4981,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000072/nic-20260213.htm",
    "close_q": "Effective February 13, 2026 , Nicolet Bankshares, Inc (“Nicolet” or the “Company”) completed its previously announced merger (the “Merger”) with MidWest One Financial Group, Inc (“MidWest One ”), pursuant to the terms of the Agreement and Plan of Merger, dated October 23, 2025, by and betw",
    "close_filed": "2026-02-20",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-10-23 16:17",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1174850/000117485025000056/exhibit99_1heartlandpressr.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1174850/000117485025000056/exhibit99_1heartlandpressr.htm": "2025-10-23 16:17:10",
+      "https://www.sec.gov/Archives/edgar/data/1174850/000117485025000056/exhibit992nicmofgmergerp.htm": "2025-10-23 16:17:10"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-10-24",
+      "acq": -1.42,
+      "kre": 1.728,
+      "rel": -3.148
+     },
+     "t10": {
+      "end": "2025-11-06",
+      "acq": -1.349,
+      "kre": -0.033,
+      "rel": -1.315
+     },
+     "t63": {
+      "end": "2026-01-26",
+      "acq": 14.196,
+      "kre": 13.584,
+      "rel": 0.612
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2025-10-24",
+    "base_date": "2025-10-23",
+    "base": {
+     "acq": 124.6291,
+     "kre": 58.7801
+    },
+    "ticker": "NIC",
+    "ticker_src": "https://finance.yahoo.com/quote/NIC/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "fsun-ffwm",
@@ -4278,7 +5131,47 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1709442/000155278126000187/e26165_fsun-8k.htm",
    "close_q": "On April 1, 2026, FirstSun Capital Bancorp (“ FirstSun, ” “ we ,” us “ and “ our ”) completed its previously announced merger (the “ Merger ”) with First Foundation Inc (“ First Foundation ”), pursuant to the Agreement and Plan of Merger, dated as of October 27, 2025, as amended (the “ Merg",
    "close_filed": "2026-04-01",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-10-27 13:58",
+     "basis": "Press release timestamp (Oct 27, 2025 1:58 PM Eastern Daylight Time) - earlier than the 4:56 pm ET EDGAR acceptance of the 8-K",
+     "src": "https://www.sec.gov/Archives/edgar/data/1709442/000155278125000372/e25387_ex99-2.htm",
+     "q": "Oct 27, 2025 1:58 PM Eastern Daylight Time FirstSun Capital Bancorp and First Foundation Inc. Combining in All-Stock Merger Transaction"
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-10-27",
+      "acq": -0.717,
+      "kre": -0.082,
+      "rel": -0.635
+     },
+     "t10": {
+      "end": "2025-11-07",
+      "acq": -19.214,
+      "kre": -0.343,
+      "rel": -18.871
+     },
+     "t63": {
+      "end": "2026-01-27",
+      "acq": -3.82,
+      "kre": 12.197,
+      "rel": -16.017
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-10-27",
+    "base_date": "2025-10-24",
+    "base": {
+     "acq": 40.44,
+     "kre": 59.7959
+    },
+    "ticker": "FSUN",
+    "ticker_src": "https://finance.yahoo.com/quote/FSUN/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "hban-cade",
@@ -4407,7 +5300,51 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/49196/000114036126003083/ef20064500_8k.htm",
    "close_q": "Effective February 1, 2026, Huntington Bancshares Incorporated (“Huntington” or the “Company”) completed its previously announced acquisition of Cadence Bank, a Mississippi-chartered bank (“Cadence”), pursuant to the Agreement and Plan of Merger, dated as of October 26, 2025 (the “Merger Agreement”)",
    "close_filed": "2026-02-02",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-10-27 07:15",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/49196/000114036125039391/ef20057752_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/49196/000114036125039391/ef20057752_ex99-1.htm": "2025-10-27 07:15:24",
+      "https://www.sec.gov/Archives/edgar/data/49196/000114036125039392/ef20057752_425.htm": "2025-10-27 07:16:39",
+      "https://www.sec.gov/Archives/edgar/data/49196/000114036125039508/ef20057815_425.htm": "2025-10-27 20:39:02"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-10-27",
+      "acq": -2.676,
+      "kre": -0.082,
+      "rel": -2.594
+     },
+     "t10": {
+      "end": "2025-11-07",
+      "acq": -2.365,
+      "kre": -0.343,
+      "rel": -2.022
+     },
+     "t63": {
+      "end": "2026-01-27",
+      "acq": 9.418,
+      "kre": 12.197,
+      "rel": -2.779
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-10-27",
+    "base_date": "2025-10-24",
+    "base": {
+     "acq": 15.475,
+     "kre": 59.7959
+    },
+    "ticker": "HBAN",
+    "ticker_src": "https://finance.yahoo.com/quote/HBAN/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "asb-anb",
@@ -4538,7 +5475,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/7789/000119312526138248/d141611d8k.htm",
    "close_q": "On April 1, 2026, Associated Banc-Corp (“Associated”) completed its previously announced acquisition of American National Corporation (“American National”) pursuant to the terms of the Agreement and Plan of Merger, dated November 30, 2025 (the “Merger Agreement",
    "close_filed": "2026-04-01",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-12-01 14:39",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/7789/000000778925000189/asb-ancpressreleasefinal.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/7789/000000778925000189/asb-ancpressreleasefinal.htm": "2025-12-01 14:39:32",
+      "https://www.sec.gov/Archives/edgar/data/7789/000000778925000189/asb-ancinvestorpresentat.htm": "2025-12-01 14:39:32"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-12-01",
+      "acq": -0.806,
+      "kre": 1.095,
+      "rel": -1.902
+     },
+     "t10": {
+      "end": "2025-12-12",
+      "acq": 4.031,
+      "kre": 6.493,
+      "rel": -2.462
+     },
+     "t63": {
+      "end": "2026-03-03",
+      "acq": 2.118,
+      "kre": 7.511,
+      "rel": -5.393
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2025-12-01",
+    "base_date": "2025-11-28",
+    "base": {
+     "acq": 25.1734,
+     "kre": 61.5247
+    },
+    "ticker": "ASB",
+    "ticker_src": "https://finance.yahoo.com/quote/ASB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "cvbf-htbk",
@@ -4667,7 +5647,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/354647/000119312526167264/d123515d8k.htm",
    "close_q": "Effective April 17, 2026 (the “Closing Date”), CVB Financial Corp, a California corporation (“CVBF” or the “Company”) completed its previously announced acquisition of Heritage Commerce Corp, a California corporation (“Heritage”), in accordance",
    "close_filed": "2026-04-21",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-12-17 17:27",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/354647/000119312525322972/d91305dex991.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/354647/000119312525322972/d91305dex991.htm": "2025-12-17 17:27:02",
+      "https://www.sec.gov/Archives/edgar/data/354647/000119312525322972/d91305dex992.htm": "2025-12-17 17:27:02"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-12-18",
+      "acq": -2.914,
+      "kre": 0.282,
+      "rel": -3.196
+     },
+     "t10": {
+      "end": "2026-01-02",
+      "acq": -6.851,
+      "kre": -2.44,
+      "rel": -4.411
+     },
+     "t63": {
+      "end": "2026-03-20",
+      "acq": -7.2,
+      "kre": -5.73,
+      "rel": -1.47
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2025-12-18",
+    "base_date": "2025-12-17",
+    "base": {
+     "acq": 19.4783,
+     "kre": 65.7247
+    },
+    "ticker": "CVBF",
+    "ticker_src": "https://finance.yahoo.com/quote/CVBF/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "ocfc-ffic",
@@ -4803,7 +5826,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1004702/000119312526251758/d145829d8k.htm",
    "close_q": "Effective as of June 1, 2026 (the “ Closing Date ”), OceanFirst consummated its previously announced transaction with Flushing (the “ Closing ”)",
    "close_filed": "2026-06-01",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2025-12-29 19:46",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1004702/000119312525335646/d51796dex992.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1004702/000119312525335646/d51796dex992.htm": "2025-12-29 19:46:04",
+      "https://www.sec.gov/Archives/edgar/data/1004702/000119312525335646/d51796dex991.htm": "2025-12-29 19:46:04"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2025-12-30",
+      "acq": -6.636,
+      "kre": -0.758,
+      "rel": -5.878
+     },
+     "t10": {
+      "end": "2026-01-13",
+      "acq": -9.239,
+      "kre": 0.455,
+      "rel": -9.694
+     },
+     "t63": {
+      "end": "2026-03-31",
+      "acq": -6.919,
+      "kre": -0.624,
+      "rel": -6.295
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2025-12-30",
+    "base_date": "2025-12-29",
+    "base": {
+     "acq": 18.771,
+     "kre": 64.809
+    },
+    "ticker": "OCFC",
+    "ticker_src": "https://finance.yahoo.com/quote/OCFC/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "pb-stel",
@@ -4946,7 +6012,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526291486/d109409d8k.htm",
    "close_q": "Effective July 1, 2026 (the “Closing Date”), Prosperity Bancshares, Inc (“Prosperity” or the “Company”) completed its previously announced acquisition of Stellar Bancorp, Inc, a Texas corporation (“Stellar”), pursuant to the Agreement and Plan",
    "close_filed": "2026-07-01",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2026-01-28 06:40",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526025602/d103745dex991.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1068851/000119312526025602/d103745dex991.htm": "2026-01-28 06:40:28",
+      "https://www.sec.gov/Archives/edgar/data/1068851/000119312526025602/d103745dex992.htm": "2026-01-28 06:40:28"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-01-28",
+      "acq": -7.942,
+      "kre": -0.703,
+      "rel": -7.239
+     },
+     "t10": {
+      "end": "2026-02-10",
+      "acq": 3.663,
+      "kre": 6.417,
+      "rel": -2.754
+     },
+     "t63": {
+      "end": "2026-04-28",
+      "acq": -3.808,
+      "kre": 3.69,
+      "rel": -7.498
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-01-28",
+    "base_date": "2026-01-27",
+    "base": {
+     "acq": 71.0333,
+     "kre": 67.0892
+    },
+    "ticker": "PB",
+    "ticker_src": "https://finance.yahoo.com/quote/PB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "clbk-nfbk",
@@ -5072,7 +6181,50 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/1493225/000119312526312412/d173115d8k.htm",
    "close_q": "completion on July 20, 2026 of the previously announced merger between Columbia Financial, Inc, a Maryland corporation (“Columbia Financial”), and Northfield Bancorp, Inc, a Delaware corporation (“Northfield Bancorp”), pursuant to the Agreement and Plan of Merger, dated as of",
    "close_filed": "2026-07-22",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2026-02-02 07:59",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/1723596/000110465926008969/tm264645d1_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/1723596/000110465926008969/tm264645d1_ex99-1.htm": "2026-02-02 07:59:51",
+      "https://www.sec.gov/Archives/edgar/data/1723596/000110465926008969/tm264645d1_ex99-2.htm": "2026-02-02 07:59:51"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-02-02",
+      "acq": 8.851,
+      "kre": 1.788,
+      "rel": 7.063
+     },
+     "t10": {
+      "end": "2026-02-13",
+      "acq": 13.153,
+      "kre": 3.59,
+      "rel": 9.563
+     },
+     "t63": {
+      "end": "2026-05-01",
+      "acq": 18.316,
+      "kre": 2.057,
+      "rel": 16.259
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-02-02",
+    "base_date": "2026-01-30",
+    "base": {
+     "acq": 7.3297,
+     "kre": 67.6297
+    },
+    "ticker": "CLBK",
+    "ticker_src": "https://finance.yahoo.com/quote/CLBK/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "san-wbs",
@@ -5156,7 +6308,51 @@
    "close_src": "https://www.sec.gov/Archives/edgar/data/801337/000119312526357758/d919931d8k.htm",
    "close_q": "This Current Report on Form 8-K is being filed in connection with the completion on August 20, 2026 (the “Closing Date”) of the previously announced acquisition of Webster Financial Corporation, a Delaware corporation (“Webster”), by Banco Santander, S",
    "close_filed": "2026-08-20",
-   "checked": "2026-11-11"
+   "checked": "2026-11-11",
+   "rel": {
+    "timing": {
+     "release_et": "2026-02-03 13:50",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/801337/000095010326001521/dp240963_425-2.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/801337/000119312526035891/d101831dex991.htm": "2026-02-03 17:23:53",
+      "https://www.sec.gov/Archives/edgar/data/801337/000095010326001521/dp240963_425-2.htm": "2026-02-03 13:50:29"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-02-03",
+      "acq": -6.355,
+      "kre": 1.713,
+      "rel": -8.069
+     },
+     "t10": {
+      "end": "2026-02-17",
+      "acq": -5.743,
+      "kre": 2.127,
+      "rel": -7.87
+     },
+     "t63": {
+      "end": "2026-05-04",
+      "acq": -10.472,
+      "kre": -0.927,
+      "rel": -9.545
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-02-03",
+    "base_date": "2026-02-02",
+    "base": {
+     "acq": 12.7428,
+     "kre": 68.8386
+    },
+    "ticker": "SAN",
+    "ticker_src": "https://finance.yahoo.com/quote/SAN/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "note": "Acquirer is Banco Santander (NYSE ADR, USD); the ADR trades US hours, so the Madrid line is not used. Target is ~$12bn against a much larger acquirer.",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "fhb-tcbk",
@@ -5282,7 +6478,50 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-10"
+   "checked": "2026-12-09",
+   "rel": {
+    "timing": {
+     "release_et": "2026-07-13 07:16",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/36377/000110465926082856/tm2620283d1_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/36377/000110465926082856/tm2620283d1_ex99-1.htm": "2026-07-13 07:16:25",
+      "https://www.sec.gov/Archives/edgar/data/36377/000110465926082856/tm2620283d1_ex99-2.htm": "2026-07-13 07:16:25"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-07-13",
+      "acq": -3.286,
+      "kre": 0.133,
+      "rel": -3.419
+     },
+     "t10": {
+      "end": "2026-07-24",
+      "acq": -6.704,
+      "kre": 0.946,
+      "rel": -7.651
+     },
+     "t63": {
+      "end": "2026-10-08",
+      "acq": -16.373,
+      "kre": -6.71,
+      "rel": -9.663
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-07-13",
+    "base_date": "2026-07-10",
+    "base": {
+     "acq": 29.5339,
+     "kre": 74.5951
+    },
+    "ticker": "FHB",
+    "ticker_src": "https://finance.yahoo.com/quote/FHB/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "wafd-everbank",
@@ -5394,7 +6633,50 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-10"
+   "checked": "2026-12-09",
+   "rel": {
+    "timing": {
+     "release_et": "2026-09-08 06:05",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_ex99-1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_ex99-1.htm": "2026-09-08 06:05:37",
+      "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_ex99-2.htm": "2026-09-08 06:05:37"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-09-08",
+      "acq": -5.565,
+      "kre": -1.275,
+      "rel": -4.289
+     },
+     "t10": {
+      "end": "2026-09-21",
+      "acq": -11.047,
+      "kre": -3.813,
+      "rel": -7.234
+     },
+     "t63": {
+      "end": "2026-12-04",
+      "acq": -29.169,
+      "kre": -10.787,
+      "rel": -18.382
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-09-08",
+    "base_date": "2026-09-04",
+    "base": {
+     "acq": 35.9448,
+     "kre": 74.8437
+    },
+    "ticker": "WAFD",
+    "ticker_src": "https://finance.yahoo.com/quote/WAFD/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": true,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "pebo-cbnk",
@@ -5530,7 +6812,47 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-10"
+   "checked": "2026-12-09",
+   "rel": {
+    "timing": {
+     "release_et": "2026-09-30 07:04",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/318300/000031830026000205/projectpioneerpressrelease.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/318300/000031830026000205/projectpioneerpressrelease.htm": "2026-09-30 07:04:54",
+      "https://www.sec.gov/Archives/edgar/data/318300/000031830026000205/projectpioneerinvestorde.htm": "2026-09-30 07:04:54"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-09-30",
+      "acq": -5.866,
+      "kre": -0.558,
+      "rel": -5.307
+     },
+     "t10": {
+      "end": "2026-10-13",
+      "acq": -7.512,
+      "kre": -1.103,
+      "rel": -6.41
+     },
+     "t63": {
+      "why": "not yet elapsed"
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-09-30",
+    "base_date": "2026-09-29",
+    "base": {
+     "acq": 38.4467,
+     "kre": 69.83
+    },
+    "ticker": "PEBO",
+    "ticker_src": "https://finance.yahoo.com/quote/PEBO/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": false,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "umbf-eldorado",
@@ -5599,7 +6921,47 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-10"
+   "checked": "2026-12-09",
+   "rel": {
+    "timing": {
+     "release_et": "2026-10-27 16:05",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/101382/000119312526434196/umbf-ex99_1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/101382/000119312526434196/umbf-ex99_1.htm": "2026-10-27 16:05:18",
+      "https://www.sec.gov/Archives/edgar/data/101382/000119312526434196/umbf-ex99_2.htm": "2026-10-27 16:05:18"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-10-28",
+      "acq": -1.091,
+      "kre": -0.648,
+      "rel": -0.444
+     },
+     "t10": {
+      "end": "2026-11-10",
+      "acq": 1.54,
+      "kre": 0.703,
+      "rel": 0.837
+     },
+     "t63": {
+      "why": "not yet elapsed"
+     }
+    },
+    "rule": "next session (released after the close)",
+    "reaction_date": "2026-10-28",
+    "base_date": "2026-10-27",
+    "base": {
+     "acq": 133.8,
+     "kre": 72.58
+    },
+    "ticker": "UMBF",
+    "ticker_src": "https://finance.yahoo.com/quote/UMBF/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": false,
+    "asof": "2026-12-09"
+   }
   },
   {
    "id": "hwc-trmk",
@@ -5736,7 +7098,47 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-10"
+   "checked": "2026-12-09",
+   "rel": {
+    "timing": {
+     "release_et": "2026-11-12 08:00",
+     "basis": "Earliest EDGAR acceptance time (ET) among the announcement filings",
+     "src": "https://www.sec.gov/Archives/edgar/data/750577/000119312526457037/hwc-ex99_1.htm",
+     "accepted": {
+      "https://www.sec.gov/Archives/edgar/data/750577/000119312526457037/hwc-ex99_1.htm": "2026-11-12 08:00:56",
+      "https://www.sec.gov/Archives/edgar/data/750577/000119312526457037/hwc-ex99_2.htm": "2026-11-12 08:00:56"
+     }
+    },
+    "windows": {
+     "t1": {
+      "end": "2026-11-12",
+      "acq": -10.196,
+      "kre": -0.589,
+      "rel": -9.607
+     },
+     "t10": {
+      "end": "2026-11-25",
+      "acq": -16.704,
+      "kre": -4.277,
+      "rel": -12.427
+     },
+     "t63": {
+      "why": "not yet elapsed"
+     }
+    },
+    "rule": "same session (released before the 4:00 pm ET close)",
+    "reaction_date": "2026-11-12",
+    "base_date": "2026-11-11",
+    "base": {
+     "acq": 71.756,
+     "kre": 72.95
+    },
+    "ticker": "HWC",
+    "ticker_src": "https://finance.yahoo.com/quote/HWC/history/",
+    "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
+    "complete": false,
+    "asof": "2026-12-09"
+   }
   }
  ]
 }

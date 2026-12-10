@@ -150,3 +150,6 @@ table.qtbl td.gtw{white-space:normal;min-width:200px;max-width:340px;word-break:
 .gnar{white-space:normal;line-height:1.55;font-size:13.5px;color:var(--txt);max-width:1000px}
 .qtbl.mftbl thead tr+tr th{top:31px}
 .ctk b{white-space:nowrap}
+.bmrel td.sl,.bmrel th.sl{min-width:110px}.bmrel td.r{white-space:nowrap}
+.bmrel td.wr{white-space:normal;min-width:130px;max-width:210px}
+.bmrel tr.rlr{cursor:pointer}.bmrel tr.rlr:hover td{background:rgba(78,161,255,.06)}.bmrel tr.rlr:hover td.sl,.bmrel tr.rlr.open td.sl{background:#16202b}

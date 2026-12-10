@@ -924,6 +924,79 @@
         (d.exp_update ? "<tr><td>Expected close (latest filing)</td><td></td><td>Auto-checked from 8-K filed " + esc(d.exp_update.filed) + '</td><td class="qq">' + esc(d.exp_update.q) + '</td><td><a href="' + esc(d.exp_update.src) + '" target="_blank" rel="noopener noreferrer">8-K ' + EXT + "</a></td></tr>" : "") +
         "</tbody></table>";
     }
+    // ---- Acquirer total return minus KRE total return after announcement (data: deal.rel, D.rel_meta; built by companies/nowcast/bank_ma_rel.py) ----
+    const WK = [["t1", "t+1", "Announcement day (t+1)"], ["t10", "t+10", "Two weeks (t+10 trading days)"], ["t63", "t+63", "90 days (t+63 trading days, ≈ 90 calendar days)"]];
+    const rW = (d, k) => (d.rel && d.rel.windows && d.rel.windows[k]) || {};
+    const rv = (d, k) => { const w = rW(d, k); return typeof w.rel === "number" ? w.rel : null; };
+    // acquirer-minus-KRE measured from the t+1 close (what is left after the first reaction), derived from the stored returns
+    const rpost = (d, k) => { const a = rW(d, "t1"), b = rW(d, k); return typeof a.rel === "number" && typeof b.rel === "number" ? 100 * ((1 + b.acq / 100) / (1 + a.acq / 100) - (1 + b.kre / 100) / (1 + a.kre / 100)) : null; };
+    const pp = (v, dp) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dp == null ? 2 : dp) + " pp";
+    const rst = xs => { const n = xs.length; return n ? { n, mean: avg(xs), median: med(xs), under: xs.filter(x => x < 0).length, pct: 100 * xs.filter(x => x < 0).length / n } : { n: 0 }; };
+    const RS = {}; WK.forEach(([k]) => { RS[k] = rst(rows.map(d => rv(d, k)).filter(v => v != null)); });
+    const RP = { t10: rst(rows.map(d => rpost(d, "t10")).filter(v => v != null)), t63: rst(rows.map(d => rpost(d, "t63")).filter(v => v != null)) };
+    function relNote() {
+      const a = RS.t1, b = RS.t10, c = RS.t63, p = RP.t10, q = RP.t63;
+      if (!a.n) return "";
+      const f = (s, lab) => s.n ? lab + " " + Math.round(s.pct) + "% of deals (median " + pp(s.median, 1) + ", average " + pp(s.mean, 1) + ", n=" + s.n + ")" : "";
+      const lean = s => !s.n ? "" : s.pct >= 65 ? "lagged in most deals" : s.pct <= 35 ? "beat KRE in most deals" : "was split roughly evenly (lagged in some, led in others)";
+      return "<b>Sell on announcement?</b> Using only the figures above: measured from the pre-announcement close, the acquirer lagged KRE in " + Math.round(a.pct) + "% of deals on announcement day (median " + pp(a.median, 1) + ", n=" + a.n + ")" +
+        (b.n ? ", " + Math.round(b.pct) + "% at t+10 (median " + pp(b.median, 1) + ", n=" + b.n + ")" : "") + (c.n ? " and " + Math.round(c.pct) + "% at t+63 (median " + pp(c.median, 1) + ", n=" + c.n + ")" : "") + ". " +
+        (p.n ? "What selling after the announcement would actually avoid is what happens after the t+1 close: relative to KRE the acquirer " + lean(p) + " over the next 9 sessions (lagged in " + Math.round(p.pct) + "%, median " + pp(p.median, 1) + ", n=" + p.n + ")" +
+          (q.n ? " and " + lean(q) + " through t+63 (lagged in " + Math.round(q.pct) + "%, median " + pp(q.median, 1) + ", n=" + q.n + ")" : "") + ". " : "") +
+        (a.pct >= 65 && p.n ? (p.pct >= 65 || (q.n && q.pct >= 65) ? "The lag kept building after the first reaction in most deals, so on these deals selling at the announcement-day close would have avoided more underperformance. " : "The consistent underperformance sits in the announcement-day move itself, which a sale after the announcement does not capture; after the t+1 close the pattern is weaker. ") : "No one-sided pattern: ") +
+        "Caveats: small sample of deals that cluster in time, relative to KRE only (not beta-adjusted), medians and averages differ because of a few large moves, and this describes past deals, not a trading rule.";
+    }
+    function relCell(d, k) {
+      const w = rW(d, k);
+      if (typeof w.rel !== "number") return '<td class="r na" title="' + esc(w.why || (d.rel && d.rel.why) || "no data") + '">–</td>';
+      return '<td class="r b ' + (w.rel < 0 ? "neg" : "pos") + '" title="' + esc("Acquirer " + pp(w.acq) .replace(" pp", "%") + " − KRE " + pp(w.kre).replace(" pp", "%") + " (total return, calc) · " + fdt(d.rel.base_date) + " close → " + fdt(w.end) + " close") + '">' + pp(w.rel) + "</td>";
+    }
+    function relDetail(d) {
+      const x = d.rel || {}, tm = x.timing || {};
+      const lnk = (u, t) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + " " + EXT + "</a>" : "";
+      const ws = WK.map(([k, s, lab]) => { const w = rW(d, k); return "<tr><td>" + esc(lab) + "</td><td>" + (w.end ? fdt(w.end) : "–") + '</td><td class="r">' + (typeof w.acq === "number" ? pp(w.acq).replace(" pp", "%") : "–") + '</td><td class="r">' + (typeof w.kre === "number" ? pp(w.kre).replace(" pp", "%") : "–") + '</td><td class="r b ' + (typeof w.rel === "number" ? (w.rel < 0 ? "neg" : "pos") : "na") + '">' + pp(w.rel) + "</td><td>" + esc(w.why || "") + "</td></tr>"; }).join("");
+      return '<table class="sumtbl"><thead><tr><th>Window (from ' + (x.base_date ? fdt(x.base_date) : "base") + ' close)</th><th>Window end</th><th class="r">Acquirer TR (calc)</th><th class="r">KRE TR (calc)</th><th class="r">Acquirer − KRE (calc)</th><th>Blank reason</th></tr></thead><tbody>' + ws + "</tbody></table>" +
+        '<div class="pnote" style="font-style:normal">Release time: ' + esc(tm.release_et || "not determined") + " ET · " + esc(tm.basis || "") + " → " + esc(x.rule || "") + " · reaction session " + (x.reaction_date ? fdt(x.reaction_date) : "–") + " · " + (x.ticker ? "price ticker " + esc(x.ticker) : "") + (x.note ? " · " + esc(x.note) : "") + " · " +
+        lnk(tm.src, "Announcement filing") + " " + lnk(x.ticker_src, "Acquirer prices (Yahoo)") + " " + lnk(x.kre_src, "KRE prices (Yahoo)") + "</div>";
+    }
+    function relSection() {
+      if (!D.rel_meta) return "";
+      const sty = v => v == null ? "" : v < 0 ? " neg" : " pos";
+      const card = (t, s) => '<div class="kpi"><div class="t">' + t + '</div><div class="v' + sty(s.median) + '">' + (s.n ? pp(s.median, 1) : "–") + '</div><div class="d">median · avg ' + (s.n ? pp(s.mean, 1) : "–") + " · " + (s.n ? Math.round(s.pct) + "% lagged KRE" : "") + " · n=" + s.n + "</div></div>";
+      const cards = '<div class="kpis sec">' + WK.map(([k, s]) => card("Acquirer − KRE, " + s + " (calc)", RS[k])).join("") + card("After the t+1 close → t+10 (calc)", RP.t10) + card("After the t+1 close → t+63 (calc)", RP.t63) + "</div>";
+      const th = '<tr><th class="sl">Announced</th><th>Acquirer</th><th>Target</th><th>Released (ET) → reaction session</th><th>Base close (t0)</th>' + WK.map(([k, s]) => '<th class="r" title="Acquirer total return minus KRE total return, percentage points, from the base close">' + s + ' vs KRE (calc)</th>').join("") + "<th>Prices</th></tr>";
+      const rb = rows.map(d => { const x = d.rel || {}, tm = x.timing || {};
+        return '<tr class="rlr" data-id="' + esc(d.id) + '"><td class="sl b"><span class="tw">▸</span> ' + fdt(d.announced) + '</td><td class="b wr">' + esc(d.acquirer) + ' <span class="sid">' + esc(d.acq_ticker) + '</span></td><td class="wr">' + esc(d.target) + "</td>" +
+          "<td" + (tm.release_et ? ' title="' + esc((tm.basis || "") + " · " + (x.rule || "")) + '">' + esc(tm.release_et.slice(5)) + " → " + (x.reaction_date ? fdt(x.reaction_date) : "–") : ' class="na">–') + "</td><td" + (x.base_date ? ">" + fdt(x.base_date) : ' class="na">–') + "</td>" +
+          WK.map(([k]) => relCell(d, k)).join("") + '<td class="srcs">' + (x.ticker_src ? '<a href="' + esc(x.ticker_src) + '" target="_blank" rel="noopener noreferrer">' + esc(x.ticker) + " " + EXT + "</a>" : "") + "</td></tr>" +
+          '<tr class="rld" data-for="' + esc(d.id) + '" hidden><td colspan="9"><div class="bmdet">' + relDetail(d) + "</div></td></tr>"; }).join("");
+      const sr = (lab, fn, fmt) => '<tr class="bms"><td class="sl b">' + lab + '</td><td></td><td></td><td></td><td></td>' + WK.map(([k]) => { const s = RS[k], v = s.n ? fn(s) : null; return '<td class="r b' + (v == null ? " na" : "") + '">' + (v == null ? "–" : fmt(v)) + "</td>"; }).join("") + "<td></td></tr>";
+      const foot = rows.length ? sr("Average", s => s.mean, v => pp(v)) + sr("Median", s => s.median, v => pp(v)) + sr("% underperformed KRE", s => s.pct, v => v.toFixed(0) + "%") + sr("n (windows elapsed, data available)", s => s.n, v => String(v)) : "";
+      return '<h2 id="bma-rel">Acquirer vs KRE after announcement <span class="hint">acquirer total return minus KRE total return, percentage points · all computed figures (calc)</span></h2>' +
+        '<p class="sub">Does the acquirer lag regional banks (KRE) once a deal is announced? Each window is measured from the last close before the market could react (pre-open release → prior day\'s close; after-close release → that day\'s close). t+1 = reaction-day close; t+10 and t+63 = the 10th and 63rd trading session after the base (63 trading days ≈ 90 calendar days). Blank = window not yet elapsed or price data missing. Filters above apply.</p>' +
+        cards +
+        '<div class="panels c2"><div class="panel"><h4>Average and median, acquirer minus KRE (pp)</h4><div class="cv"><canvas id="relb"></canvas></div></div><div class="panel"><h4>Each deal (pp vs KRE); diamonds = median</h4><div class="cv"><canvas id="rels"></canvas></div></div></div>' +
+        '<div class="pnote" style="font-style:normal;font-size:12.5px;color:var(--txt);line-height:1.5;margin:10px 0 14px">' + relNote() + "</div>" +
+        '<div class="qbar"><div class="gtg"></div><div class="qdl"><button class="btn sm" id="relcsv">Download CSV</button></div></div>' +
+        '<div class="qwrap"><table class="sumtbl qtbl bmtbl bmrel"><thead>' + th + "</thead><tbody>" + (rb || '<tr><td class="sl na" colspan="9">No deals match these filters.</td></tr>') + "</tbody><tfoot>" + foot + "</tfoot></table></div>" +
+        '<div class="pnote">Click a row for the window ends, each leg\'s total return, the announcement timestamp and its filing. Hover a value for the acquirer and KRE returns. Prices: <a href="' + esc("https://finance.yahoo.com/quote/KRE/history/") + '" target="_blank" rel="noopener noreferrer">Yahoo Finance</a> daily closes adjusted for dividends and splits (acquirer ticker vs KRE); announcement times from EDGAR. ' + D.rel_meta.rules.map(esc).join(" ") + "</div>";
+    }
+    function relCharts() {
+      destroy(); if (!D.rel_meta || !document.getElementById("relb") || !window.Chart) return;
+      const lab = WK.map(w => w[1]), grid = { color: "#1f2a37" }, tk = { color: "#8b9bb0" };
+      charts.push(new Chart(document.getElementById("relb"), { type: "bar", data: { labels: lab, datasets: [
+        { label: "Average", data: WK.map(([k]) => RS[k].n ? +RS[k].mean.toFixed(2) : null), backgroundColor: "rgba(78,161,255,.8)" },
+        { label: "Median", data: WK.map(([k]) => RS[k].n ? +RS[k].median.toFixed(2) : null), backgroundColor: "rgba(163,113,247,.8)" }] },
+        options: { animation: false, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#e6edf3", boxWidth: 12 } }, tooltip: { callbacks: { label: c => c.dataset.label + ": " + pp(c.parsed.y) + " (n=" + RS[WK[c.dataIndex][0]].n + ")" } } },
+          scales: { x: { grid, ticks: tk }, y: { grid: { color: c => c.tick.value === 0 ? "#8b9bb0" : "#1f2a37" }, ticks: Object.assign({ callback: v => v + " pp" }, tk) } } } }));
+      const jit = id => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997; return (h / 997 - 0.5) * 0.5; };
+      const pts = []; rows.forEach(d => WK.forEach(([k], i) => { const v = rv(d, k); if (v != null) pts.push({ x: i + 1 + jit(d.id + k), y: +v.toFixed(2), n: d.acq_ticker + " / " + d.tgt_ticker, ann: d.announced }); }));
+      charts.push(new Chart(document.getElementById("rels"), { type: "scatter", data: { datasets: [
+        { label: "Deal", data: pts, pointRadius: 3.5, backgroundColor: pts.map(p => p.y < 0 ? "rgba(248,81,73,.8)" : "rgba(63,185,80,.8)") },
+        { label: "Median", data: WK.map(([k], i) => RS[k].n ? { x: i + 1, y: +RS[k].median.toFixed(2) } : null).filter(Boolean), pointStyle: "rectRot", pointRadius: 8, backgroundColor: "#e6edf3", borderColor: "#0f1419", borderWidth: 1.5 }] },
+        options: { animation: false, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.raw.n ? c.raw.n + " (" + c.raw.ann + "): " + pp(c.raw.y) : "Median: " + pp(c.raw.y) } } },
+          scales: { x: { min: 0.5, max: 3.5, grid: { display: false }, ticks: Object.assign({ stepSize: 1, callback: v => lab[v - 1] || "" }, tk) }, y: { grid: { color: c => c.tick.value === 0 ? "#8b9bb0" : "#1f2a37" }, ticks: Object.assign({ callback: v => v + " pp" }, tk) } } } }));
+    }
     function allDeals() {
       const R = D.all_deals || []; if (!R.length) return "";
       const az = localStorage.getItem("bma-az") || "all";
@@ -955,13 +1028,31 @@
       card("P/TBV", "p_tbv", "x2") + card("P/forward EPS", "p_fwd_eps", "x1") + card("EPS accretion (fully phased)", "eps_accr", "pct1") + card("TBV dilution at close", "tbv_dil", "pct1") + card("TBV earnback (yrs)", "earnback", "n1") + card("Core deposit premium", "cdp", "pct1") + "</div>" +
       '<div class="qbar"><div class="gtg"><span class="glab">Status</span>' + segS + '<span class="glab">Announced</span>' + segY + '</div><div class="qdl"><button class="btn sm" id="bmacsv">Download CSV</button>' + (INLINE ? "" : '<a class="btn sm" href="data/bank-ma.xlsx" download>Download Excel</a>') + "</div></div>" +
       '<div class="qwrap"><table class="sumtbl qtbl bmtbl"><thead>' + head + "</thead><tbody>" + (body || '<tr><td class="sl na" colspan="' + (7 + C.length) + '">No deals match these filters.</td></tr>') + "</tbody><tfoot>" + foot + "</tfoot></table></div>" +
-      '<div class="pnote">Click a row for every field with its verbatim source text and document link; hover any value for its source snippet. * = see note in row detail. Median/average rows recompute for the filtered set.</div>' +
+      '<div class="pnote">Click a row for every field with its verbatim source text and document link; hover any value for its source snippet. * = see note in row detail. Median/average rows recompute for the filtered set. <a href="javascript:void 0" id="relgo" class="hint" style="color:var(--acc)">Acquirer performance vs KRE after announcement ↓</a></div>' +
+      relSection() +
       allDeals() +
       "<h2>Notes</h2>" + D.notes.map(x => '<div class="pnote">' + esc(x) + "</div>").join("") +
       "<h2>Exclusions &amp; coverage</h2>" + D.exclusions.map(x => '<div class="pnote">' + esc(x) + "</div>").join("") +
       (D.warnings && D.warnings.length ? '<div class="pnote">Last refresh warnings: ' + esc(D.warnings.join("; ")) + "</div>" : "") +
       ((D.candidates || []).length ? "<h2>Review candidates (weekly scan, not published)</h2>" + '<div class="pnote">Bank/thrift 8-K / Form 425 filings with merger-agreement language that the weekly EDGAR scan could not parse into an acquirer, target and terms. They are NOT in either table; add them by hand after review.</div>' +
         D.candidates.map(c => c.error ? '<div class="pnote">' + esc(c.error) + "</div>" : '<div class="pnote">' + esc(c.filed) + " · " + esc(c.filer || c.company || "") + (c.form ? " · " + esc(c.form) : "") + (c.value_m != null ? " · $" + c.value_m.toLocaleString("en-US") + "M" : "") + ' · <a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">Filing ' + EXT + "</a>" + (c.lead || c.q ? ' <span class="hint">' + esc((c.lead || c.q).slice(0, 260)) + "</span>" : "") + "</div>").join("") : "");
+    relCharts();
+    const rg = document.getElementById("relgo"); if (rg) rg.onclick = () => { const h = document.getElementById("bma-rel"); if (h) h.scrollIntoView(); };
+    app.querySelectorAll("table.bmrel tr.rlr").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; const dr = app.querySelector('table.bmrel tr.rld[data-for="' + r.dataset.id + '"]'); dr.hidden = !dr.hidden; r.classList.toggle("open", !dr.hidden); });
+    const rc = document.getElementById("relcsv");
+    if (rc) rc.onclick = () => {
+      const q = v => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      const hdr = ["Announced", "Acquirer", "Price ticker", "Target", "Release time (ET)", "Timing basis", "Reaction session", "Base close date (t0)", "Rule applied"];
+      WK.forEach(([k, s]) => hdr.push(s + " end", s + " acquirer TR % (calc)", s + " KRE TR % (calc)", s + " acquirer minus KRE pp (calc)"));
+      hdr.push("From t+1 close to t+10, acquirer minus KRE pp (calc)", "From t+1 close to t+63, acquirer minus KRE pp (calc)", "Blank reason / note", "Timing source", "Price source");
+      const rd = v => v == null ? "" : +v.toFixed(3);
+      const L = rows.map(d => { const x = d.rel || {}, tm = x.timing || {}, r = [d.announced, d.acquirer, x.ticker || d.acq_ticker, d.target, tm.release_et, tm.basis, x.reaction_date, x.base_date, x.rule], why = x.why ? [x.why] : [];
+        WK.forEach(([k]) => { const w = rW(d, k); r.push(w.end, w.acq, w.kre, w.rel); if (w.why) why.push(k + ": " + w.why); });
+        r.push(rd(rpost(d, "t10")), rd(rpost(d, "t63")), why.concat(x.note ? [x.note] : []).join("; "), tm.src, x.ticker_src); return r; });
+      const sm = [["Average"], ["Median"], ["% underperformed KRE"], ["n"]].map((r, i) => { const o = r.concat(Array(8).fill("")); WK.forEach(([k]) => { const s = RS[k]; o.push("", "", "", s.n ? (i === 0 ? +s.mean.toFixed(3) : i === 1 ? +s.median.toFixed(3) : i === 2 ? +s.pct.toFixed(1) : s.n) : ""); }); return o; });
+      const blob = new Blob([[hdr].concat(L, sm).map(r => r.map(q).join(",")).concat(["", q("Source: " + D.rel_meta.source)], D.rel_meta.rules.map(q)).join("\r\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "bank-ma-acquirer-vs-kre.csv"; document.body.appendChild(a); a.click(); a.remove();
+    };
     app.querySelectorAll("[data-bst]").forEach(b => b.onclick = () => { localStorage.setItem("bma-st", b.dataset.bst); bankMA(area); });
     app.querySelectorAll("[data-baz]").forEach(b => b.onclick = () => { localStorage.setItem("bma-az", b.dataset.baz); bankMA(area).then(() => { const h = document.getElementById("bma-all"); if (h) h.scrollIntoView(); }); });
     const ac = document.getElementById("bmaallcsv");
