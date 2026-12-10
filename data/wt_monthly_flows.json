@@ -1,14 +1,12 @@
 {
- "generated": "2026-12-01 00:04",
+ "generated": "2026-12-10 12:46",
  "units": "$ millions",
  "coverage": {
   "from": "2024-01",
-  "to": "2026-10",
-  "n": 34,
+  "to": "2026-11",
+  "n": 35,
   "missing": [],
-  "pending": [
-   "2026-11"
-  ]
+  "pending": []
  },
  "notes": [
   "Source: WisdomTree 'Reports Monthly Metrics' press releases (ir.wisdomtree.com), AUM rollforward table, $ millions as reported. One link per month. WisdomTree does not file these monthly releases on Form 8-K (EDGAR shows only quarterly-results 8-Ks), so the IR release is the primary source.",
@@ -1896,6 +1894,61 @@
    "checks": [],
    "t6_og_pct": 9.91,
    "t6_net": 1353.2
+  },
+  {
+   "month": "2026-11",
+   "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/818/wisdomtree-reports-monthly-metrics-for-november-2026",
+   "columns": "MTD QTD YTD MTD QTD YTD",
+   "ncol": 3,
+   "beg": 166850.0,
+   "net": 1395.0,
+   "mkt": -6570.0,
+   "acq": null,
+   "end": 161675.0,
+   "avg": 163160.0,
+   "ann_rate_rep_pct": 10.2,
+   "fee_bps": null,
+   "ytd_net": 16597.0,
+   "categories": {
+    "U.S. Equity": {
+     "net": 235.0,
+     "ann_rate_rep_pct": 5.9
+    },
+    "International Dev. Mkt Equity": {
+     "net": -49.0,
+     "ann_rate_rep_pct": -1.8
+    },
+    "Emerging Market Equity": {
+     "net": 38.0,
+     "ann_rate_rep_pct": 4.4
+    },
+    "Fixed Income": {
+     "net": 1045.0,
+     "ann_rate_rep_pct": 48.5
+    },
+    "Commodity & Currency": {
+     "net": 1.0,
+     "ann_rate_rep_pct": 0.0
+    },
+    "Alternatives": {
+     "net": 24.0,
+     "ann_rate_rep_pct": 5.1
+    },
+    "Cryptocurrency": {
+     "net": 28.0,
+     "ann_rate_rep_pct": 15.8
+    },
+    "Leveraged & Inverse": {
+     "net": 72.0,
+     "ann_rate_rep_pct": 26.8
+    }
+   },
+   "release_date": "2026-12-10",
+   "og_ann_pct": 10.03,
+   "prior_end": 166850.0,
+   "checks": [],
+   "t6_og_pct": 8.79,
+   "t6_net": 1216.5
   }
  ]
 }
