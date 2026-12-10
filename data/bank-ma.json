@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 00:25",
+ "generated": "2026-12-10 01:22",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
  "last_scanned": "2026-12-08 00:55",
  "scan_window": [
@@ -5282,7 +5282,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-09"
+   "checked": "2026-12-10"
   },
   {
    "id": "wafd-everbank",
@@ -5394,7 +5394,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-09"
+   "checked": "2026-12-10"
   },
   {
    "id": "pebo-cbnk",
@@ -5530,7 +5530,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-09"
+   "checked": "2026-12-10"
   },
   {
    "id": "umbf-eldorado",
@@ -5599,7 +5599,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-09"
+   "checked": "2026-12-10"
   },
   {
    "id": "hwc-trmk",
@@ -5736,7 +5736,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-09"
+   "checked": "2026-12-10"
   }
  ]
 }
