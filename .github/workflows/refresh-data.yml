@@ -113,6 +113,12 @@ jobs:
           python3 -m pip install --quiet openpyxl || true
           python3 companies/nowcast/bank_ma.py || echo "::warning::Bank M&A refresh failed; previous data/bank-ma.json kept"
 
+      - name: Bank underperformance episodes, KRE vs IWM (warn-only)
+        # Yahoo Finance adjusted closes; historical episodes fixed, current episode drawdown / days / rebased series recomputed daily
+        continue-on-error: true
+        run: |
+          python3 kre_iwm.py || echo "::warning::KRE vs IWM episodes refresh failed; previous data/kre-iwm.json kept"
+
       - name: Commit data if changed
         run: |
           git add data/*.json data/*.json.gz data/*-history.csv data/*-quarterly.csv data/*-quarterly.xlsx data/*-growth5y.csv data/*-growth5y.xlsx data/company-*.xlsx data/bank-ma*.xlsx companies/raw/evr_raw.json companies/raw/hli_raw.json companies/raw/laz_raw.json companies/raw/laz_monthly_raw.json

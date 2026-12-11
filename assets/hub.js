@@ -80,6 +80,7 @@
       crumbs.innerHTML = '<a href="#/">Hub</a> / ' + esc(area.title);
       if (area.id === "companies") return sub ? companiesPage(sub) : companiesHome();
       if (area.id === "bank-ma") return bankMA(area);
+      if (area.id === "kre-iwm") return kreIwm(area);
       if (area.id === "guidance-tracker") return guidanceTracker(area, sub);
       if (area.status === "live") return dashboard(area);
       return soon(area);
@@ -871,6 +872,108 @@
       options: { animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
         scales: { x: { stacked: true, grid: g, ticks: Object.assign({ maxTicksLimit: 10, maxRotation: 0 }, tk) }, y: { stacked: true, grid: g, ticks: tk } },
         plugins: { legend: { labels: { color: "#e6edf3", boxWidth: 12 } }, tooltip: { callbacks: { label: it => it.dataset.label + ": " + fs(it.parsed.y) + "M" } } } } }));
+  }
+
+  // ---- Bank Underperformance Episodes: KRE vs Russell 2000 (data/kre-iwm.json, built by kre_iwm.py from Yahoo Finance adjusted closes) ----
+  async function kreIwm(area) {
+    const D = await load("kre-iwm");
+    document.title = area.title + " · Research Hub";
+    stamp.textContent = "Data last updated " + fmtTime(D.generated.replace(" ", "T") + ":00Z") + " · prices through " + fmtDate(D.asof) + (D.latest_is_intraday ? " (intraday)" : " close");
+    const fdt = s => new Date(s + "T00:00:00Z").toLocaleString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+    const pc = (v, d) => v == null ? "–" : (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%";
+    const sc = v => v == null ? "" : v < 0 ? " neg" : v > 0 ? " pos" : "";
+    const ord = n => { n = Math.round(n); const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+    const EP = D.episodes, A = D.averages, X = D.context, cur = EP.find(e => e.current), hist = EP.filter(e => !e.current);
+    const COL = { "Global Financial Crisis": "#9e1b1b", "2023 SVB / regional bank crisis": "#d9534f", "COVID": "#f0883e", "European sovereign debt": "#e3b341",
+      "Oct 2025 credit/fraud scare": "#4ea1ff", "2016 energy / Deutsche Bank": "#a371f7", "2024 NYCB": "#3fb950", "Current (in progress)": "#ffffff" };
+    const col = e => COL[e.name] || "#8b9bb0";
+    const dashed = e => e.type === "Credit scare";
+    const src = 'Yahoo Finance adjusted closes (dividend- and split-adjusted): <a href="https://finance.yahoo.com/quote/KRE/history/" target="_blank" rel="noopener noreferrer">KRE</a> and <a href="https://finance.yahoo.com/quote/IWM/history/" target="_blank" rel="noopener noreferrer">IWM</a>';
+    const ranked = EP.slice().sort((a, b) => a.rel_dd - b.rel_dd);
+    const card = (t, v, d, c) => '<div class="kpi"><div class="t" title="' + esc(t) + '">' + t + '</div><div class="v' + (c || "") + '">' + v + '</div><div class="d">' + d + "</div></div>";
+    const rr = X.relative_returns;
+    let h = "<h1>Bank Underperformance Episodes: KRE vs Russell 2000</h1>" +
+      '<p class="sub">Regional banks (KRE) relative to small caps (IWM): the KRE/IWM ratio, each peak-to-trough episode of relative underperformance since 2006, and where the current one stands. Source: ' + src + ". Episode windows, rebasing, averages and percentiles are calculations (calc).</p>" +
+      '<div class="kpis sec">' +
+      card("Current episode, relative drawdown (calc)", pc(cur.rel_dd), "since " + fdt(cur.peak) + " relative peak · " + cur.days + " days (T+" + cur.trading_days + ")", " neg") +
+      card("KRE/IWM ratio (calc)", X.now.toFixed(3), "10-yr high " + X.high.toFixed(3) + " · low " + X.low.toFixed(3) + " · as of " + fdt(D.asof) + (D.latest_is_intraday ? " (intraday)" : "")) +
+      card("Percentile of 10-yr range (calc)", ord(X.pctile_rank), "share of daily ratios in the last 10 years at or below today · " + Math.round(X.range_position) + "% of the way from low to high") +
+      card("Current vs episode averages (calc)", pc(cur.rel_dd), "credit scares " + pc(A.credit.rel_dd) + " · all " + pc(A.all.rel_dd) + " · systemic " + pc(A.systemic.rel_dd)) + "</div>";
+    h += '<h2>Episode overlay <span class="hint">each episode\'s KRE/IWM ratio rebased to 0% at its relative peak (T+0) · trading days from the peak · dots = trough · hover for every episode at T+n (calc)</span></h2>' +
+      '<div class="panel full"><div class="cv" id="kieov" style="height:500px"><canvas id="kie1"></canvas></div><div class="kleg" id="kieleg"></div>' +
+      '<div class="pnote">Dotted lines: average relative drawdown at the trough (calc) for the 3 credit scares, all 7 completed episodes and the 4 systemic episodes. Lines run up to 400 trading days from each peak; an episode whose trough is later (GFC, T+' + EP.find(e => e.name === "Global Financial Crisis").trading_days + ") is truncated. The current line (white) extends with each daily close.</div>" +
+      '<div class="src">Source: ' + src + ". Rebasing and averages are calculations (calc).</div></div>";
+    h += '<h2>KRE/IWM ratio, full history <span class="hint">shaded = relative peak to trough (calc) · ratio of adjusted closes, Jun 2006 to ' + fdt(D.asof) + "</span></h2>" +
+      '<div class="panel full"><div class="cv" style="height:340px"><canvas id="kie2"></canvas></div><div class="src">Source: ' + src + ". Episode windows are calculations (calc): peak and trough are the highest and lowest ratio in each window.</div></div>";
+    // episode table
+    const tr = (e, i) => '<tr class="' + (e.current ? "kcur" : "") + '"><td class="r">' + (i + 1) + '</td><td class="b">' + esc(e.name) + (e.current ? ' <span class="kcb">NOW</span>' : "") + '</td><td>' + esc(e.type) + "</td><td>" + fdt(e.peak) + "</td><td>" +
+      (e.current ? fdt(e.end) + ' <span class="hint">as of' + (D.latest_is_intraday ? ", intraday" : "") + "</span>" : fdt(e.end)) + '</td><td class="r">' + e.days.toLocaleString() + '</td><td class="r">' + e.trading_days.toLocaleString() + '</td><td class="r b' + sc(e.rel_dd) + '">' + pc(e.rel_dd) +
+      '</td><td class="r' + sc(e.kre_tr) + '">' + pc(e.kre_tr) + '</td><td class="r' + sc(e.iwm_tr) + '">' + pc(e.iwm_tr) + "</td></tr>";
+    const ar = (lab, g) => '<tr class="bms"><td></td><td class="b" colspan="2">' + lab + " <span class=\"hint\">n=" + g.n + '</span></td><td></td><td></td><td class="r b">' + g.days.toLocaleString() + '</td><td class="r b">' + g.trading_days.toLocaleString() + '</td><td class="r b' + sc(g.rel_dd) + '">' + pc(g.rel_dd) + '</td><td class="r' + sc(g.kre_tr) + '">' + pc(g.kre_tr) + '</td><td class="r' + sc(g.iwm_tr) + '">' + pc(g.iwm_tr) + "</td></tr>";
+    h += '<h2>Episodes ranked by depth <span class="hint">relative drawdown = KRE/IWM ratio at trough ÷ ratio at relative peak − 1 (calc) · current episode highlighted</span></h2><div class="qbar"><div class="gtg"></div><div class="qdl"><button class="btn sm" id="kiecsv">Download CSV</button></div></div>' +
+      '<div class="qwrap"><table class="sumtbl kie"><thead><tr><th class="r">Rank</th><th>Episode</th><th>Type</th><th>Relative peak</th><th>Trough</th><th class="r" title="Calendar days, peak to trough (current: peak to latest close)">Days (calc)</th><th class="r" title="Trading sessions, peak to trough">Trading days (calc)</th><th class="r">Relative drawdown (calc)</th><th class="r" title="KRE total return over the same peak-to-trough dates">KRE return (calc)</th><th class="r" title="IWM total return over the same peak-to-trough dates">IWM return (calc)</th></tr></thead><tbody>' +
+      ranked.map(tr).join("") + "</tbody><tfoot>" + ar("Average, all completed episodes (calc)", A.all) + ar("Average, systemic: GFC, SVB, COVID, Euro debt (calc)", A.systemic) + ar("Average, credit scares: 2016, 2024 NYCB, Oct 2025 (calc)", A.credit) + "</tfoot></table></div>" +
+      '<div class="pnote">Current episode: relative peak ' + fdt(cur.peak) + ", " + pc(cur.rel_dd) + " at the latest " + (D.latest_is_intraday ? "intraday price" : "close") + " (" + fdt(D.asof) + ")" + (cur.deepest_dd != null && cur.deepest !== D.asof ? "; deepest so far " + pc(cur.deepest_dd) + " on " + fdt(cur.deepest) : "") + ". Its peak moves only if the ratio makes a new high. <b>The KRE and IWM return columns cover the relative peak-to-trough dates of each episode, not each ETF's own drawdown.</b> Averages are simple means of the completed episodes (calc). Source: " + src + ".</div>";
+    // context panel
+    const pos = Math.max(0, Math.min(100, X.range_position));
+    h += '<h2>Context <span class="hint">where the ratio and its recent relative returns sit vs the last 10 years · all percentiles are calculations (calc)</span></h2><div class="panels c2">' +
+      '<div class="panel"><h4>KRE/IWM ratio vs its 10-year range (calc)</h4><table class="sumtbl"><tbody>' +
+      '<tr><td>Now (' + fdt(D.asof) + (D.latest_is_intraday ? ", intraday" : "") + ')</td><td class="r b">' + X.now.toFixed(3) + "</td></tr>" +
+      '<tr><td>10-year high (' + fdt(X.high_date) + ')</td><td class="r b">' + X.high.toFixed(3) + "</td></tr>" +
+      '<tr><td>10-year low (' + fdt(X.low_date) + ')</td><td class="r b">' + X.low.toFixed(3) + "</td></tr>" +
+      '<tr><td>Percentile rank of daily ratios, ' + fdt(X.window_from) + " to now</td><td class=\"r b\">" + ord(X.pctile_rank) + "</td></tr>" +
+      '<tr><td>Position in high-low range</td><td class="r b">' + X.range_position.toFixed(0) + "%</td></tr></tbody></table>" +
+      '<div class="kbar"><i style="left:' + pos + '%"></i></div><div class="kbarl"><span>10-yr low ' + X.low.toFixed(3) + "</span><span>10-yr high " + X.high.toFixed(3) + "</span></div>" +
+      '<div class="src">Source: ' + src + " (calc).</div></div>" +
+      '<div class="panel"><h4>KRE relative to IWM, trailing windows (calc)</h4><table class="sumtbl"><thead><tr><th>Window</th><th>From</th><th class="r">Relative return</th><th class="r">Percentile since ' + fdt(X.window_from).replace(/^[A-Za-z]+ \d+, /, "") + "</th></tr></thead><tbody>" +
+      rr.map(r => "<tr><td>" + r.window.replace("m", " mo") + " (" + r.sessions + ' sessions)</td><td>' + fdt(r.from) + '</td><td class="r b' + sc(r.rel_return) + '">' + pc(r.rel_return) + '</td><td class="r b">' + ord(r.pctile) + "</td></tr>").join("") + "</tbody></table>" +
+      '<div class="pnote">Relative return = change in the KRE/IWM ratio over the window, i.e. (1 + KRE return) ÷ (1 + IWM return) − 1. Percentile = share of overlapping daily windows in the last 10 years with a return at or below today\'s (low = weak). Low percentile means KRE is lagging IWM more than usual.</div>' +
+      '<div class="src">Source: ' + src + " (calc).</div></div></div>" +
+      '<p class="pnote" style="font-style:normal;margin-top:14px">All prices are Yahoo Finance adjusted closes' + (D.latest_is_intraday ? "; the latest point is an intraday price and will change until the close" : "") + ". Historical episodes use fixed relative peak and trough dates; only the current episode updates daily (weekday data refresh). Nothing is estimated or hand-entered.</p>";
+    app.innerHTML = h;
+
+    // overlay chart
+    const grid = { color: "#1f2a37" }, tk = { color: "#8b9bb0" }, MAX = D.overlay_max;
+    const order = EP.slice().sort((a, b) => (a.current ? 1 : 0) - (b.current ? 1 : 0));
+    const ds = order.map(e => ({ label: e.name, data: e.series.map((v, i) => ({ x: i, y: v })), borderColor: col(e), backgroundColor: col(e), borderWidth: e.current ? 4 : 1.8, borderDash: dashed(e) ? [6, 3] : [],
+      pointRadius: e.series.map((v, i) => !e.current && i === e.trading_days ? 5 : 0), pointHoverRadius: 4, pointBackgroundColor: col(e), tension: 0, order: e.current ? 0 : 1, _e: e }));
+    const lines = [[A.credit.rel_dd, "Credit-scare avg " + pc(A.credit.rel_dd) + " (calc)"], [A.all.rel_dd, "All-episode avg " + pc(A.all.rel_dd) + " (calc)"], [A.systemic.rel_dd, "Systemic avg " + pc(A.systemic.rel_dd) + " (calc)"]];
+    const avgPlug = { id: "kieavg",
+      beforeDatasetsDraw(c) { const x = c.ctx, a = c.chartArea; x.save(); x.setLineDash([2, 3]); x.strokeStyle = "rgba(139,155,176,.85)"; lines.forEach(l => { const y = c.scales.y.getPixelForValue(l[0]); x.beginPath(); x.moveTo(a.left, y); x.lineTo(a.right, y); x.stroke(); }); x.restore(); },
+      afterDatasetsDraw(c) { const x = c.ctx, a = c.chartArea; x.save(); x.font = "11.5px system-ui,sans-serif"; x.textAlign = "right";
+        lines.forEach(l => { const y = c.scales.y.getPixelForValue(l[0]), tw = x.measureText(l[1]).width; x.fillStyle = "rgba(22,29,38,.9)"; x.fillRect(a.right - tw - 12, y - 19, tw + 8, 16); x.fillStyle = "#c9d4e2"; x.fillText(l[1], a.right - 8, y - 6); }); x.restore(); } };
+    const cross = { id: "kiecross", afterDatasetsDraw(c) { const t = c.tooltip; if (!t || !t.getActiveElements().length) return; const x = t.getActiveElements()[0].element.x, a = c.chartArea, g = c.ctx; g.save(); g.strokeStyle = "rgba(230,237,243,.35)"; g.beginPath(); g.moveTo(x, a.top); g.lineTo(x, a.bottom); g.stroke(); g.restore(); } };
+    charts.push(new Chart(document.getElementById("kie1"), { type: "line", data: { datasets: ds }, plugins: [avgPlug, cross],
+      options: { animation: false, maintainAspectRatio: false, parsing: false, normalized: true, interaction: { mode: "index", axis: "x", intersect: false },
+        plugins: { legend: { display: false },
+          tooltip: { itemSort: (a, b) => b.parsed.y - a.parsed.y, callbacks: { title: it => "T+" + it[0].parsed.x + " trading days from relative peak", label: c => { const e = c.dataset._e, atT = c.parsed.x === e.trading_days; return " " + e.short + ": " + pc(c.parsed.y, 1) + (atT ? (e.current ? "  (latest)" : "  (trough)") : ""); } } } },
+        scales: { x: { type: "linear", min: 0, max: MAX, grid, title: { display: true, text: "Trading days from relative peak (T+0)", color: "#8b9bb0" }, ticks: Object.assign({ stepSize: 50 }, tk) },
+          y: { grid: { color: c => c.tick.value === 0 ? "#8b9bb0" : "#1f2a37" }, title: { display: true, text: "KRE vs IWM relative performance since peak (%)", color: "#8b9bb0" }, ticks: Object.assign({ callback: v => v + "%" }, tk) } } } }));
+
+    const ovc = charts[charts.length - 1];
+    document.getElementById("kieleg").innerHTML = ranked.map(e => { const i = ds.findIndex(d => d._e === e); return '<button class="kl" data-i="' + i + '" title="Click to show / hide"><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="' + col(e) + '" stroke-width="' + (e.current ? 4 : 2.4) + '"' + (dashed(e) ? ' stroke-dasharray="6 3"' : "") + "/></svg><span>" + (e.current ? "<b>Current (peak " + fdt(e.peak) + ")</b>: " + pc(e.rel_dd) + " at T+" + e.trading_days : "<b>" + esc(e.name) + "</b> (" + e.peak.slice(0, 7) + "): trough " + pc(e.rel_dd) + " at T+" + e.trading_days) + "</span></button>"; }).join("");
+    document.querySelectorAll("#kieleg .kl").forEach(b => b.onclick = () => { const i = +b.dataset.i; ovc.setDatasetVisibility(i, !ovc.isDatasetVisible(i)); b.classList.toggle("off", !ovc.isDatasetVisible(i)); ovc.update(); });
+
+    // full-history ratio chart with shaded episodes
+    const rd = D.ratio.d, rv = D.ratio.v, pts = rd.map((d, i) => ({ x: Date.parse(d + "T00:00:00Z"), y: rv[i] }));
+    const shade = { id: "kieshade", beforeDatasetsDraw(c) { const x = c.ctx, a = c.chartArea, sx = c.scales.x; x.save(); x.beginPath(); x.rect(a.left, a.top, a.right - a.left, a.bottom - a.top); x.clip();
+      EP.forEach(e => { const l = sx.getPixelForValue(new Date(e.peak + "T00:00:00Z").getTime()), r = Math.max(sx.getPixelForValue(new Date(e.end + "T00:00:00Z").getTime()), l + 2.5);
+        x.fillStyle = e.current ? "rgba(255,255,255,.16)" : e.type === "Systemic" ? "rgba(248,81,73,.22)" : "rgba(227,179,65,.24)"; x.fillRect(l, a.top, r - l, a.bottom - a.top); });
+      x.restore(); },
+      afterDatasetsDraw(c) { const x = c.ctx, a = c.chartArea, sx = c.scales.x; x.save(); x.font = "11.5px system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "top";
+        EP.slice().sort((p, q) => p.peak < q.peak ? -1 : 1).forEach((e, i) => { const l = sx.getPixelForValue(new Date(e.peak + "T00:00:00Z").getTime()), r = sx.getPixelForValue(new Date(e.end + "T00:00:00Z").getTime()), cx = Math.min((l + r) / 2, a.right - 22);
+          x.fillStyle = e.current ? "#ffffff" : "#e6edf3"; x.fillText(e.short, cx, a.top + 4 + (i % 2) * 15); x.fillStyle = "#8b9bb0"; x.fillText(pc(e.rel_dd, 0), cx, a.top + 19 + (i % 2) * 15); }); x.restore(); } };
+    charts.push(new Chart(document.getElementById("kie2"), { type: "line", data: { datasets: [{ label: "KRE/IWM ratio", data: pts, borderColor: "#4ea1ff", borderWidth: 1.4, pointRadius: 0, tension: 0 }] }, plugins: [shade],
+      options: { animation: false, maintainAspectRatio: false, parsing: false, normalized: true, interaction: { mode: "nearest", axis: "x", intersect: false },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => fdt(rd[it[0].dataIndex]), label: c => " KRE/IWM: " + c.parsed.y.toFixed(3) } } },
+        scales: { x: { type: "time", time: { unit: "year" }, grid, ticks: Object.assign({ maxRotation: 0, autoSkip: true }, tk) }, y: { suggestedMax: 0.6, grid, title: { display: true, text: "KRE / IWM (adjusted closes)", color: "#8b9bb0" }, ticks: tk } } } }));
+
+    document.getElementById("kiecsv").onclick = () => {
+      const rows = [["rank", "episode", "type", "relative_peak", "trough_or_latest", "calendar_days", "trading_days", "relative_drawdown_pct", "kre_return_pct", "iwm_return_pct"]].concat(ranked.map((e, i) => [i + 1, e.name, e.type, e.peak, e.end, e.days, e.trading_days, e.rel_dd, e.kre_tr, e.iwm_tr]));
+      rows.push([], ["Average, all completed (calc)", "", "", "", "", A.all.days, A.all.trading_days, A.all.rel_dd, A.all.kre_tr, A.all.iwm_tr], ["Average, systemic (calc)", "", "", "", "", A.systemic.days, A.systemic.trading_days, A.systemic.rel_dd, A.systemic.kre_tr, A.systemic.iwm_tr], ["Average, credit scares (calc)", "", "", "", "", A.credit.days, A.credit.trading_days, A.credit.rel_dd, A.credit.kre_tr, A.credit.iwm_tr], [], ["Source: Yahoo Finance adjusted closes; KRE and IWM columns cover each episode's relative peak-to-trough dates, not each ETF's own drawdown; prices through " + D.asof + (D.latest_is_intraday ? " (intraday)" : "")]);
+      const blob = new Blob([rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "kre-iwm-episodes.csv"; document.body.appendChild(a); a.click(); a.remove();
+    };
   }
 
   // ---- Bank M&A (data/bank-ma.json, built by companies/nowcast/bank_ma.py from curated companies/bank_ma/deals_2024.json) ----

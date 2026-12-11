@@ -153,3 +153,11 @@ table.qtbl td.gtw{white-space:normal;min-width:200px;max-width:340px;word-break:
 .bmrel td.sl,.bmrel th.sl{min-width:110px}.bmrel td.r{white-space:nowrap}
 .bmrel td.wr{white-space:normal;min-width:130px;max-width:210px}
 .bmrel tr.rlr{cursor:pointer}.bmrel tr.rlr:hover td{background:rgba(78,161,255,.06)}.bmrel tr.rlr:hover td.sl,.bmrel tr.rlr.open td.sl{background:#16202b}
+
+.kie td.r,.kie th.r{text-align:right}.kie tr.kcur td{background:rgba(78,161,255,.14);box-shadow:inset 0 1px 0 rgba(78,161,255,.5),inset 0 -1px 0 rgba(78,161,255,.5)}.kie tr.kcur td:first-child{box-shadow:inset 3px 0 0 var(--acc),inset 0 1px 0 rgba(78,161,255,.5),inset 0 -1px 0 rgba(78,161,255,.5)}
+.kie tfoot td{background:var(--panel2)}.kie tfoot tr:first-child td{border-top:2px solid var(--line)}
+.kcb{background:var(--acc);color:#0f1419;font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.kbar{position:relative;height:8px;border-radius:4px;margin:16px 4px 4px;background:linear-gradient(90deg,#5a2a2a,#5a4a1f 50%,#1f4a2a)}.kbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#e6edf3;transform:translateX(-2px)}
+.kbarl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:0 4px 6px}
+.kleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:2px 16px;margin:10px 4px 4px}
+.kl{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--txt);font:inherit;font-size:12px;text-align:left;padding:3px 4px;border-radius:5px;cursor:pointer}.kl:hover{background:var(--panel2)}.kl.off{opacity:.4}.kl b{font-weight:600}.kl svg{flex:none}

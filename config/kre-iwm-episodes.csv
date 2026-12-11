@@ -1,0 +1,9 @@
+episode,short,type,rel_peak,trough
+Global Financial Crisis,GFC,Systemic,2006-07-21,2008-07-15
+2023 SVB / regional bank crisis,SVB,Systemic,2022-10-14,2023-05-11
+COVID,COVID,Systemic,2019-12-17,2020-09-22
+European sovereign debt,Euro debt,Systemic,2010-01-28,2011-09-21
+Oct 2025 credit/fraud scare,Oct 2025,Credit scare,2025-07-08,2025-10-16
+2016 energy / Deutsche Bank,2016,Credit scare,2015-11-17,2016-07-05
+2024 NYCB,2024 NYCB,Credit scare,2023-12-14,2024-03-01
+Current (in progress),Current,Current,2026-02-05,
