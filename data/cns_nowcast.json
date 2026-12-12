@@ -1,12 +1,12 @@
 {
- "asof_prices": "2026-12-10",
- "generated": "2026-12-11T12:50+00:00",
+ "asof_prices": "2026-12-11",
+ "generated": "2026-12-12T04:08+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 98.99,
-  "end_aum_flat": 98.92,
+  "avg_aum": 99.02,
+  "end_aum_flat": 99.03,
   "rev": 154.1,
-  "eps": 0.86,
+  "eps": 0.87,
   "known_months": [
    "2026-10-31"
   ],
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 5.36,
-   "Global/intl real estate (REET)": 2.25,
-   "Global listed infrastructure (IGF)": 5.9,
-   "Preferred securities (PFF)": -8.37,
-   "Multi-strategy real assets / other (GNR)": -6.96
+   "U.S. real estate (VNQ)": 5.84,
+   "Global/intl real estate (REET)": 2.79,
+   "Global listed infrastructure (IGF)": 4.86,
+   "Preferred securities (PFF)": -8.47,
+   "Multi-strategy real assets / other (GNR)": -8.4
   },
   "path": [
    {
@@ -285,85 +285,85 @@
    },
    {
     "d": "2026-12-11",
-    "aum": 98.778,
-    "proj": true
+    "aum": 98.882,
+    "proj": false
    },
    {
     "d": "2026-12-14",
-    "aum": 98.788,
-    "proj": true
-   },
-   {
-    "d": "2026-12-15",
-    "aum": 98.799,
-    "proj": true
-   },
-   {
-    "d": "2026-12-16",
-    "aum": 98.809,
-    "proj": true
-   },
-   {
-    "d": "2026-12-17",
-    "aum": 98.819,
-    "proj": true
-   },
-   {
-    "d": "2026-12-18",
-    "aum": 98.83,
-    "proj": true
-   },
-   {
-    "d": "2026-12-21",
-    "aum": 98.84,
-    "proj": true
-   },
-   {
-    "d": "2026-12-22",
-    "aum": 98.851,
-    "proj": true
-   },
-   {
-    "d": "2026-12-23",
-    "aum": 98.861,
-    "proj": true
-   },
-   {
-    "d": "2026-12-24",
-    "aum": 98.871,
-    "proj": true
-   },
-   {
-    "d": "2026-12-25",
-    "aum": 98.882,
-    "proj": true
-   },
-   {
-    "d": "2026-12-28",
     "aum": 98.892,
     "proj": true
    },
    {
-    "d": "2026-12-29",
-    "aum": 98.902,
+    "d": "2026-12-15",
+    "aum": 98.903,
     "proj": true
    },
    {
-    "d": "2026-12-30",
+    "d": "2026-12-16",
     "aum": 98.913,
     "proj": true
    },
    {
+    "d": "2026-12-17",
+    "aum": 98.924,
+    "proj": true
+   },
+   {
+    "d": "2026-12-18",
+    "aum": 98.934,
+    "proj": true
+   },
+   {
+    "d": "2026-12-21",
+    "aum": 98.944,
+    "proj": true
+   },
+   {
+    "d": "2026-12-22",
+    "aum": 98.955,
+    "proj": true
+   },
+   {
+    "d": "2026-12-23",
+    "aum": 98.965,
+    "proj": true
+   },
+   {
+    "d": "2026-12-24",
+    "aum": 98.975,
+    "proj": true
+   },
+   {
+    "d": "2026-12-25",
+    "aum": 98.986,
+    "proj": true
+   },
+   {
+    "d": "2026-12-28",
+    "aum": 98.996,
+    "proj": true
+   },
+   {
+    "d": "2026-12-29",
+    "aum": 99.007,
+    "proj": true
+   },
+   {
+    "d": "2026-12-30",
+    "aum": 99.017,
+    "proj": true
+   },
+   {
     "d": "2026-12-31",
-    "aum": 98.923,
+    "aum": 99.027,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 99.26,
-  "rev": 151.2,
+  "avg_aum": 99.36,
+  "rev": 151.3,
   "eps": 0.85
  },
  "consensus": {
@@ -888,9 +888,9 @@
   }
  },
  "wealth": {
-  "snapshots": 38,
+  "snapshots": 39,
   "first": "2026-10-29",
-  "last": "2026-12-11",
+  "last": "2026-12-12",
   "weeks": [
    {
     "from": "2026-10-31",
@@ -929,8 +929,8 @@
    },
    {
     "from": "2026-12-05",
-    "to": "2026-12-11",
-    "flow_m": 295.7,
+    "to": "2026-12-12",
+    "flow_m": 269.7,
     "funds": 16,
     "stale": 7
    }
