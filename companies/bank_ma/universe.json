@@ -1,9 +1,9 @@
 {
  "coverage_start": "2026-01-01",
- "last_scanned": "2026-12-08 00:55",
+ "last_scanned": "2026-12-15 09:02",
  "last_window": [
-  "2026-11-24",
-  "2026-12-08"
+  "2026-12-01",
+  "2026-12-15"
  ],
  "note": "2026 YTD backfilled from an EDGAR full-text sweep (8-K + 425, bank/thrift SICs) on 2026-11-16; rows hand-checked. Later rows come from the weekly scan.",
  "deals": [
@@ -914,7 +914,8 @@
    },
    "parties_q": "…First Bancorp (Nasdaq: FBNC), the parent company of First Bank, and First Carolina Bancshares Corporation (“First Carolina”), the parent company of Carolina Bank & Trust Company (“Carolina Bank”), announced the signing of a definitive merger agreement under which First Bancorp will acquire First Carolina in a stock and cash transaction with an aggregate value of $166 million, based on First Bancorp's stock price of $64…",
    "roles": {
-    "811589": "acq"
+    "811589": "acq",
+    "1070296": "acq"
    },
    "status": "pending",
    "origin": "backfill",
@@ -1908,6 +1909,76 @@
    "status": "pending",
    "origin": "backfill",
    "first_seen": "2026-11-16"
+  },
+  {
+   "id": "pioneer-ny",
+   "announced": "2026-12-10",
+   "acquirer": "Pioneer Bancorp, Inc.",
+   "acq_ticker": null,
+   "target": "NY-based Champlain Bank Corporation",
+   "tgt_ticker": null,
+   "f": {
+    "deal_value_m": {
+     "v": 63.0,
+     "src": "https://www.sec.gov/Archives/edgar/data/1769663/000110465926136118/pbfs-ex99d2.htm",
+     "q": "…he agreement, Pioneer will acquire all outstanding shares of Champlain common stock for cash, representing an aggregate transaction value of approximately $63 million. Immediately following the merger, Champlain National Bank will merge with and into Pioneer Bank, National As…"
+    },
+    "pf_assets_b": {
+     "v": 3.1,
+     "src": "https://www.sec.gov/Archives/edgar/data/1769663/000110465926136118/pbfs-ex99d2.htm",
+     "q": "…range of banking and other diversified financial services. Based on financials as of September 30, 2026, the combined company would have approximately $3.1 billion in total assets, $2.3 billion in net loans and $2.6 billion in deposits, with 32 branches throughout Upstate New York. Tom Am…"
+    }
+   },
+   "sources": {
+    "Announcement (8-K)": "https://www.sec.gov/Archives/edgar/data/1769663/000110465926136118/pbfs-ex99d1.htm"
+   },
+   "parties_q": "…ny of Champlain National Bank, today announced the signing of a definitive merger agreement pursuant to which Pioneer will acquire Champlain. The strategic acquisition represents a natural geographic expansion of Pioneer’s footprint into the North Country…",
+   "roles": {
+    "1769663": "acq"
+   },
+   "status": "pending",
+   "origin": "scan",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "civista-farmers",
+   "announced": "2026-12-14",
+   "acquirer": "Civista Bancshares, Inc.",
+   "acq_ticker": "CIVB",
+   "target": "Farmers Financial Corporation",
+   "tgt_ticker": null,
+   "f": {
+    "eps_accr": {
+     "v": 10.0,
+     "src": "https://www.sec.gov/Archives/edgar/data/944745/000119312526495910/civb-ex99_1.htm",
+     "q": "…the Merger, extensive due diligence was performed over a multi-week period. The transaction is expected to be approximately 10% accretive to Civista's diluted earnings per share once anticipated cost savings are fully phased-in. In addition, any dilution to Civista’s tangible book value…"
+    },
+    "expected_close": {
+     "v": "2Q 2027",
+     "src": "https://www.sec.gov/Archives/edgar/data/944745/000119312526495910/civb-ex99_1.htm",
+     "q": "…f March 31, 2027, is below an agreed minimum amount, as set forth in the Merger Agreement. The transaction is expected to close in the second quarter of 2027, subject to the required approval of the Farmers shareholders, receipt of all required regulatory approvals a…"
+    },
+    "consideration": {
+     "v": "100% cash",
+     "src": "https://www.sec.gov/Archives/edgar/data/944745/000119312526495910/civb-20261214.htm",
+     "q": "…eadquartered in Milton, Kentucky and the parent company of The Farmers Bank of Milton (“Farmers Bank”), in an all-cash transaction. Upon the terms and subject to the conditions of the Merger Agreement, at the effective time of t…"
+    },
+    "tgt_state": {
+     "v": "KY",
+     "src": "https://www.sec.gov/Archives/edgar/data/944745/000119312526495910/civb-ex99_1.htm",
+     "q": "…on shares are traded on the NASDAQ Capital Market under the symbol \"CIVB\". Learn more at www.civb.com . About Farmers Financial Corporation Farmers Financial Corporation is a bank holding company headquartered in Milton, Kentucky. Its primary subsidiary, The Farmers Bank of Milton, is a $302 million commercial bank serving customers thro…"
+    }
+   },
+   "sources": {
+    "Announcement (8-K)": "https://www.sec.gov/Archives/edgar/data/944745/000119312526495910/civb-ex99_1.htm"
+   },
+   "parties_q": "…announced the signing of a definitive agreement and plan of merger (the “Merger Agreement”) pursuant to which Civista will acquire Farmers, a bank holding company headquartered in Milton, Kentucky and the parent company of The Farmers Bank of Milto…",
+   "roles": {
+    "944745": "acq"
+   },
+   "status": "pending",
+   "origin": "scan",
+   "first_seen": "2026-12-15"
   }
  ],
  "candidates": [
@@ -1935,6 +2006,7 @@
   "0000007789-26-000191",
   "0000007789-26-000219",
   "0000007789-26-000257",
+  "0000007789-26-000271",
   "0000036104-26-000005",
   "0000039311-26-000020",
   "0000039311-26-000025",
@@ -2198,6 +2270,11 @@
   "0001104659-26-133352",
   "0001104659-26-133355",
   "0001104659-26-135015",
+  "0001104659-26-135582",
+  "0001104659-26-136118",
+  "0001104659-26-136936",
+  "0001104659-26-136938",
+  "0001104659-26-136993",
   "0001115055-26-000002",
   "0001128361-26-000018",
   "0001128361-26-000049",
@@ -2441,6 +2518,7 @@
   "0001193125-26-483751",
   "0001193125-26-484422",
   "0001193125-26-488823",
+  "0001193125-26-495910",
   "0001206774-26-000226",
   "0001213900-26-018452",
   "0001213900-26-103052",
