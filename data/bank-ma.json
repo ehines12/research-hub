@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 05:08",
+ "generated": "2026-12-16 22:07",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
  "last_scanned": "2026-12-15 09:02",
  "scan_window": [
@@ -6913,7 +6913,7 @@
     "ticker_src": "https://finance.yahoo.com/quote/PEBO/history/",
     "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
     "complete": false,
-    "asof": "2026-12-15"
+    "asof": "2026-12-16"
    }
   },
   {
@@ -7023,7 +7023,7 @@
     "ticker_src": "https://finance.yahoo.com/quote/UMBF/history/",
     "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
     "complete": false,
-    "asof": "2026-12-15"
+    "asof": "2026-12-16"
    }
   },
   {
@@ -7201,7 +7201,7 @@
     "ticker_src": "https://finance.yahoo.com/quote/HWC/history/",
     "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
     "complete": false,
-    "asof": "2026-12-15"
+    "asof": "2026-12-16"
    }
   }
  ]
