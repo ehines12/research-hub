@@ -1,11 +1,11 @@
 {
- "asof_prices": "2026-12-14",
- "generated": "2026-12-16T12:49+00:00",
+ "asof_prices": "2026-12-16",
+ "generated": "2026-12-16T20:20+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.0,
-  "end_aum_flat": 98.93,
-  "rev": 154.1,
+  "avg_aum": 98.88,
+  "end_aum_flat": 98.38,
+  "rev": 153.9,
   "eps": 0.86,
   "known_months": [
    "2026-10-31"
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 5.79,
-   "Global/intl real estate (REET)": 3.06,
-   "Global listed infrastructure (IGF)": 4.84,
-   "Preferred securities (PFF)": -8.81,
-   "Multi-strategy real assets / other (GNR)": -9.81
+   "U.S. real estate (VNQ)": 6.0,
+   "Global/intl real estate (REET)": 1.49,
+   "Global listed infrastructure (IGF)": 1.97,
+   "Preferred securities (PFF)": -8.88,
+   "Multi-strategy real assets / other (GNR)": -11.16
   },
   "path": [
    {
@@ -295,76 +295,76 @@
    },
    {
     "d": "2026-12-15",
-    "aum": 98.804,
-    "proj": true
+    "aum": 97.981,
+    "proj": false
    },
    {
     "d": "2026-12-16",
-    "aum": 98.814,
-    "proj": true
+    "aum": 98.261,
+    "proj": false
    },
    {
     "d": "2026-12-17",
-    "aum": 98.825,
+    "aum": 98.271,
     "proj": true
    },
    {
     "d": "2026-12-18",
-    "aum": 98.835,
+    "aum": 98.282,
     "proj": true
    },
    {
     "d": "2026-12-21",
-    "aum": 98.846,
+    "aum": 98.292,
     "proj": true
    },
    {
     "d": "2026-12-22",
-    "aum": 98.856,
+    "aum": 98.302,
     "proj": true
    },
    {
     "d": "2026-12-23",
-    "aum": 98.866,
+    "aum": 98.313,
     "proj": true
    },
    {
     "d": "2026-12-24",
-    "aum": 98.877,
+    "aum": 98.323,
     "proj": true
    },
    {
     "d": "2026-12-25",
-    "aum": 98.887,
+    "aum": 98.333,
     "proj": true
    },
    {
     "d": "2026-12-28",
-    "aum": 98.897,
+    "aum": 98.344,
     "proj": true
    },
    {
     "d": "2026-12-29",
-    "aum": 98.908,
+    "aum": 98.354,
     "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 98.918,
+    "aum": 98.365,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 98.929,
+    "aum": 98.375,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 99.27,
-  "rev": 151.2,
-  "eps": 0.85
+  "avg_aum": 98.71,
+  "rev": 150.3,
+  "eps": 0.84
  },
  "consensus": {
   "asof": "2026-10-29",
@@ -937,7 +937,7 @@
    {
     "from": "2026-12-12",
     "to": "2026-12-16",
-    "flow_m": 4.3,
+    "flow_m": 8.8,
     "funds": 16,
     "stale": 16
    }
