@@ -1,8 +1,8 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-17T17:03:53+00:00",
-   "data_changed_at": "2026-12-17T17:03:03+00:00",
+   "checked_at": "2026-12-17T18:39:24+00:00",
+   "data_changed_at": "2026-12-17T18:38:33+00:00",
    "series": {
     "gdp": {
      "fred": "A191RL1Q225SBEA",
@@ -318,8 +318,8 @@
      "fred": "WEI",
      "status": "ok",
      "latest": {
-      "date": "2026-12-05",
-      "value": 3.13
+      "date": "2026-12-12",
+      "value": 2.6
      }
     },
     "ccsa": {
@@ -421,7 +421,7 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-17T17:07:13+00:00",
+   "checked_at": "2026-12-17T18:43:04+00:00",
    "data_changed_at": "2026-12-12T03:57:17+00:00",
    "series": {
     "LLBDCBW027SBOG": {
@@ -2067,8 +2067,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2026-12-17T17:13:59+00:00",
-   "data_changed_at": "2026-12-17T17:08:43+00:00",
+   "checked_at": "2026-12-17T18:49:49+00:00",
+   "data_changed_at": "2026-12-17T18:44:33+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,7 +2083,7 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-17T17:14:11+00:00",
+   "checked_at": "2026-12-17T18:50:01+00:00",
    "data_changed_at": "2026-12-17T17:13:59+00:00",
    "series": {
     "gprd": {
@@ -2409,8 +2409,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-17T17:08:43+00:00",
-   "data_changed_at": "2026-12-17T17:07:13+00:00",
+   "checked_at": "2026-12-17T18:44:33+00:00",
+   "data_changed_at": "2026-12-17T18:43:04+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2553,7 +2553,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-17",
-      "value": 86.6152
+      "value": 86.6228
      }
     },
     "hy_lvl": {
@@ -2649,7 +2649,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-17",
-      "value": -8.3635
+      "value": -8.2434
      }
     },
     "kre_xlf_3m": {
@@ -2657,7 +2657,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-17",
-      "value": -12.4612
+      "value": -12.3464
      }
     },
     "iwm_spy_1m": {
@@ -2665,7 +2665,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-17",
-      "value": 0.7712
+      "value": 0.8307
      }
     },
     "iwm_spy_3m": {
@@ -2673,7 +2673,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-17",
-      "value": -0.7559
+      "value": -0.6974
      }
     },
     "dep_pricing": {
@@ -2743,6 +2743,6 @@
    }
   }
  },
- "checked_at": "2026-12-17T17:14:11+00:00",
+ "checked_at": "2026-12-17T18:50:01+00:00",
  "ok": true
 }
