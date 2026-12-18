@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 19:25",
+ "generated": "2026-12-18 20:39",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
  "last_scanned": "2026-12-15 09:02",
  "scan_window": [
@@ -1761,9 +1761,7 @@
   "Below the $500M threshold at announcement (not shown), e.g.: 2024 - German American / Heartland BancCorp (~$330M), ConnectOne / First of Long Island (~$284M), FirstSun / HomeStreet (later terminated); 2025-26 - Glacier / Guaranty Bancshares ($476M at announcement; ~$537M at close), Eastern / HarborOne (~$490M), FB Financial / Southern States (~$381M), Burke & Herbert / LINKBANCORP (~$354M), Home BancShares / Mountain Commerce (~$150M).",
   "Coverage limits: the deal list was built from SEC EDGAR filings (merger 8-Ks, Forms 425/S-4/DEFM14A, full-text search through 2026-11-16; weekly EDGAR scan thereafter). A deal whose acquirer and target both file only with bank regulators (not the SEC) could be missed."
  ],
- "warnings": [
-  "fhb-tcbk: close check failed: https://www.sec.gov/Archives/edgar/data/36377/000110465926120694/tm2628521d1_8k.htm: HTTP Error 429: Too Many Requests"
- ],
+ "warnings": [],
  "candidates": [
   {
    "filed": "2026-12-01",
