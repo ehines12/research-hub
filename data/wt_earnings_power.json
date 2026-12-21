@@ -1,60 +1,60 @@
 {
- "generated": "2026-12-19T00:51:35Z",
- "asof": "2026-12-11",
- "stale": true,
- "stale_days": 8,
+ "generated": "2026-12-21T12:50:38Z",
+ "asof": "2026-12-18",
+ "stale": false,
+ "stale_days": 3,
  "source_aum": "https://www.wisdomtree.com/-/media/us-media-files/xls/irwebsite_aum.xlsx",
  "source_inflows": "https://www.wisdomtree.com/-/media/us-media-files/xls/irwebsite_inflows.xlsx",
  "aum": {
-  "etp_onchain_m": 160198.4,
-  "etp_onchain_bn": 160.198,
+  "etp_onchain_m": 160828.6,
+  "etp_onchain_bn": 160.829,
   "private_lagged_bn": 2.055,
   "private_asof": "2026-09-30",
-  "company_bn": 162.253,
+  "company_bn": 162.884,
   "divisions": {
-   "us": 101.0,
-   "europe": 58.449,
-   "onchain": 0.749
+   "us": 102.596,
+   "europe": 57.483,
+   "onchain": 0.75
   },
   "categories_bn": {
-   "U.S. Equity": 45.423,
-   "Commodity & Currency": 35.592,
-   "International Developed Market Equity": 31.255,
-   "Fixed Income": 27.78,
-   "Emerging Market Equity": 10.194,
-   "Alternatives": 5.5,
-   "Leveraged & Inverse": 3.042,
-   "Cryptocurrency": 1.378
+   "U.S. Equity": 46.554,
+   "Commodity & Currency": 35.156,
+   "International Developed Market Equity": 30.878,
+   "Fixed Income": 28.076,
+   "Emerging Market Equity": 10.212,
+   "Alternatives": 5.536,
+   "Leveraged & Inverse": 3.056,
+   "Cryptocurrency": 1.362
   }
  },
  "changes": {
   "d1": {
-   "from": "2026-12-10",
-   "pct": -0.6
+   "from": "2026-12-17",
+   "pct": 0.37
   },
   "d5_approx_1w": {
-   "from": "2026-12-06",
-   "pct": -1.62
+   "from": "2026-12-13",
+   "pct": 0.53
   },
   "d20_approx_4w": {
-   "from": "2026-11-21",
-   "pct": 2.85
+   "from": "2026-11-28",
+   "pct": -0.14
   },
   "qtd": {
    "from": "2026-10-01",
-   "pct": -5.01
+   "pct": -4.63
   },
   "ytd": {
    "from": "2026-01-01",
-   "pct": 12.31
+   "pct": 12.76
   },
   "wow": {
-   "from": "2026-12-06",
-   "pct": -1.62
+   "from": "2026-12-13",
+   "pct": 0.53
   },
   "w4": {
-   "from": "2026-11-15",
-   "pct": -3.92
+   "from": "2026-11-22",
+   "pct": 3.25
   }
  },
  "weekly": [
@@ -304,40 +304,17 @@
    "aum_bn": 162.842
   },
   {
-   "date": "2026-12-11",
-   "aum_m": 160198.368053654,
-   "aum_bn": 160.198
+   "date": "2026-12-13",
+   "aum_m": 159977.489878092,
+   "aum_bn": 159.977
+  },
+  {
+   "date": "2026-12-18",
+   "aum_m": 160828.612066617,
+   "aum_bn": 160.829
   }
  ],
  "daily": [
-  {
-   "d": "2026-06-15",
-   "aum_bn": 165.64
-  },
-  {
-   "d": "2026-06-16",
-   "aum_bn": 165.147
-  },
-  {
-   "d": "2026-06-17",
-   "aum_bn": 164.58
-  },
-  {
-   "d": "2026-06-18",
-   "aum_bn": 163.833
-  },
-  {
-   "d": "2026-06-19",
-   "aum_bn": 163.153
-  },
-  {
-   "d": "2026-06-20",
-   "aum_bn": 163.134
-  },
-  {
-   "d": "2026-06-21",
-   "aum_bn": 163.134
-  },
   {
    "d": "2026-06-22",
    "aum_bn": 163.469
@@ -1028,7 +1005,35 @@
   },
   {
    "d": "2026-12-11",
-   "aum_bn": 160.198
+   "aum_bn": 160.061
+  },
+  {
+   "d": "2026-12-12",
+   "aum_bn": 159.977
+  },
+  {
+   "d": "2026-12-13",
+   "aum_bn": 159.977
+  },
+  {
+   "d": "2026-12-14",
+   "aum_bn": 159.229
+  },
+  {
+   "d": "2026-12-15",
+   "aum_bn": 158.152
+  },
+  {
+   "d": "2026-12-16",
+   "aum_bn": 157.706
+  },
+  {
+   "d": "2026-12-17",
+   "aum_bn": 160.233
+  },
+  {
+   "d": "2026-12-18",
+   "aum_bn": 160.829
   }
  ],
  "monthly": [
@@ -1389,8 +1394,8 @@
   {
    "month": "2026 Dec",
    "end": "2026-12-31",
-   "aum_m": 160198.368053654,
-   "aum_bn": 160.198
+   "aum_m": 160828.612066617,
+   "aum_bn": 160.829
   }
  ],
  "base": {
@@ -1435,127 +1440,127 @@
    "vs_base_rev_m": 0.0
   },
   "at_current_etp": {
-   "aum_bn": 160.198,
-   "rev_annual_m": 674.1,
-   "op_income_annual_m": 287.7,
+   "aum_bn": 160.829,
+   "rev_annual_m": 676.8,
+   "op_income_annual_m": 289.0,
    "op_margin": 42.7,
-   "pretax_annual_m": 241.0,
-   "ni_annual_m": 181.5,
-   "eps": 1.16,
-   "vs_base_rev_m": -43.4
+   "pretax_annual_m": 242.4,
+   "ni_annual_m": 182.5,
+   "eps": 1.17,
+   "vs_base_rev_m": -40.7
   },
   "at_current_company": {
-   "aum_bn": 162.253,
-   "rev_annual_m": 682.8,
-   "op_income_annual_m": 292.0,
+   "aum_bn": 162.884,
+   "rev_annual_m": 685.4,
+   "op_income_annual_m": 293.3,
    "op_margin": 42.8,
-   "pretax_annual_m": 245.4,
-   "ni_annual_m": 184.8,
-   "eps": 1.18,
-   "vs_base_rev_m": -34.7
+   "pretax_annual_m": 246.7,
+   "ni_annual_m": 185.8,
+   "eps": 1.19,
+   "vs_base_rev_m": -32.1
   }
  },
  "scenarios": [
   {
-   "aum_bn": 160.198,
-   "rev_annual_m": 674.1,
-   "op_income_annual_m": 287.7,
+   "aum_bn": 160.829,
+   "rev_annual_m": 676.8,
+   "op_income_annual_m": 289.0,
    "op_margin": 42.7,
-   "pretax_annual_m": 241.0,
-   "ni_annual_m": 181.5,
-   "eps": 1.16,
-   "vs_base_rev_m": -43.4,
+   "pretax_annual_m": 242.4,
+   "ni_annual_m": 182.5,
+   "eps": 1.17,
+   "vs_base_rev_m": -40.7,
    "label": "Current ETP/Onchain AUM (IR sheet)",
    "shares_m": 156.2,
    "incr_margin": 0.5
   },
   {
-   "aum_bn": 162.253,
-   "rev_annual_m": 682.8,
-   "op_income_annual_m": 292.0,
+   "aum_bn": 162.884,
+   "rev_annual_m": 685.4,
+   "op_income_annual_m": 293.3,
    "op_margin": 42.8,
-   "pretax_annual_m": 245.4,
-   "ni_annual_m": 184.8,
-   "eps": 1.18,
-   "vs_base_rev_m": -34.7,
+   "pretax_annual_m": 246.7,
+   "ni_annual_m": 185.8,
+   "eps": 1.19,
+   "vs_base_rev_m": -32.1,
    "label": "Current + last-reported private (Ceres)",
    "shares_m": 156.2,
    "incr_margin": 0.5
   },
   {
-   "aum_bn": 178.479,
-   "rev_annual_m": 751.1,
-   "op_income_annual_m": 326.2,
-   "op_margin": 43.4,
-   "pretax_annual_m": 279.5,
-   "ni_annual_m": 210.5,
+   "aum_bn": 179.172,
+   "rev_annual_m": 754.0,
+   "op_income_annual_m": 327.6,
+   "op_margin": 43.5,
+   "pretax_annual_m": 281.0,
+   "ni_annual_m": 211.6,
    "eps": 1.35,
-   "vs_base_rev_m": 33.6,
+   "vs_base_rev_m": 36.5,
    "label": "Company AUM, +10% AUM",
    "shares_m": 156.2,
    "incr_margin": 0.5
   },
   {
-   "aum_bn": 146.028,
-   "rev_annual_m": 614.5,
-   "op_income_annual_m": 257.9,
+   "aum_bn": 146.595,
+   "rev_annual_m": 616.9,
+   "op_income_annual_m": 259.1,
    "op_margin": 42.0,
-   "pretax_annual_m": 211.2,
-   "ni_annual_m": 159.1,
+   "pretax_annual_m": 212.4,
+   "ni_annual_m": 160.0,
    "eps": 1.02,
-   "vs_base_rev_m": -103.0,
+   "vs_base_rev_m": -100.6,
    "label": "Company AUM, \u221210% AUM",
    "shares_m": 156.2,
    "incr_margin": 0.5
   },
   {
-   "aum_bn": 162.253,
-   "rev_annual_m": 682.8,
-   "op_income_annual_m": 292.0,
+   "aum_bn": 162.884,
+   "rev_annual_m": 685.4,
+   "op_income_annual_m": 293.3,
    "op_margin": 42.8,
-   "pretax_annual_m": 245.4,
-   "ni_annual_m": 184.8,
-   "eps": 0.88,
-   "vs_base_rev_m": -34.7,
+   "pretax_annual_m": 246.7,
+   "ni_annual_m": 185.8,
+   "eps": 0.89,
+   "vs_base_rev_m": -32.1,
    "label": "Company AUM, normal convert dilution",
    "shares_m": 209.0,
    "incr_margin": 0.5
   },
   {
-   "aum_bn": 162.253,
-   "rev_annual_m": 682.8,
-   "op_income_annual_m": 292.0,
+   "aum_bn": 162.884,
+   "rev_annual_m": 685.4,
+   "op_income_annual_m": 293.3,
    "op_margin": 42.8,
-   "pretax_annual_m": 245.4,
-   "ni_annual_m": 184.8,
+   "pretax_annual_m": 246.7,
+   "ni_annual_m": 185.8,
    "eps": 0.78,
-   "vs_base_rev_m": -34.7,
+   "vs_base_rev_m": -32.1,
    "label": "Company AUM, max make-whole convert dilution",
    "shares_m": 236.9,
    "incr_margin": 0.5
   },
   {
-   "aum_bn": 162.253,
-   "rev_annual_m": 682.8,
-   "op_income_annual_m": 295.5,
+   "aum_bn": 162.884,
+   "rev_annual_m": 685.4,
+   "op_income_annual_m": 296.6,
    "op_margin": 43.3,
-   "pretax_annual_m": 248.8,
-   "ni_annual_m": 187.4,
+   "pretax_annual_m": 249.9,
+   "ni_annual_m": 188.2,
    "eps": 1.2,
-   "vs_base_rev_m": -34.7,
+   "vs_base_rev_m": -32.1,
    "label": "Company AUM, 40% incremental margin",
    "shares_m": 156.2,
    "incr_margin": 0.4
   },
   {
-   "aum_bn": 162.253,
-   "rev_annual_m": 682.8,
-   "op_income_annual_m": 288.5,
+   "aum_bn": 162.884,
+   "rev_annual_m": 685.4,
+   "op_income_annual_m": 290.1,
    "op_margin": 42.3,
-   "pretax_annual_m": 241.9,
-   "ni_annual_m": 182.1,
+   "pretax_annual_m": 243.5,
+   "ni_annual_m": 183.3,
    "eps": 1.17,
-   "vs_base_rev_m": -34.7,
+   "vs_base_rev_m": -32.1,
    "label": "Company AUM, 60% incremental margin",
    "shares_m": 156.2,
    "incr_margin": 0.6
@@ -1569,9 +1574,9 @@
  },
  "coverage": {
   "daily_from": "2026-01-01",
-  "daily_to": "2026-12-11",
-  "daily_n": 345,
-  "weekly_n": 50,
+  "daily_to": "2026-12-18",
+  "daily_n": 352,
+  "weekly_n": 51,
   "monthly_n": 247,
   "note": "IR Historical ETF AUM workbook publishes daily EOP AUM (YTD window on the Daily_EOP tab) and a long monthly history. Weekly series is the last observation in each ISO week. Totals exclude Ceres private AUM; company AUM adds the last reported private figure."
  },
