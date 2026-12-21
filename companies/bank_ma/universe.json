@@ -1,9 +1,9 @@
 {
  "coverage_start": "2026-01-01",
- "last_scanned": "2026-12-15 09:02",
+ "last_scanned": "2026-12-21 20:31",
  "last_window": [
-  "2026-12-01",
-  "2026-12-15"
+  "2026-12-08",
+  "2026-12-21"
  ],
  "note": "2026 YTD backfilled from an EDGAR full-text sweep (8-K + 425, bank/thrift SICs) on 2026-11-16; rows hand-checked. Later rows come from the weekly scan.",
  "deals": [
@@ -1141,7 +1141,12 @@
    },
    "status": "pending",
    "origin": "backfill",
-   "first_seen": "2026-11-16"
+   "first_seen": "2026-11-16",
+   "exp_update": {
+    "q": "The transaction is expected to close on or around January 1, 2027, pending satisfaction of customary closing conditions",
+    "src": "https://www.sec.gov/Archives/edgar/data/1538263/000153826326000128/htbi-20261214.htm",
+    "filed": "2026-12-15"
+   }
   },
   {
    "id": "valley-providence",
@@ -1979,9 +1984,178 @@
    "status": "pending",
    "origin": "scan",
    "first_seen": "2026-12-15"
+  },
+  {
+   "id": "optimumbank-florida",
+   "announced": "2026-12-17",
+   "acquirer": "OptimumBank Holdings, Inc.",
+   "acq_ticker": null,
+   "target": "Florida Bancshares, Inc.",
+   "tgt_ticker": null,
+   "f": {
+    "deal_value_m": {
+     "v": 26.6,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…mmon stock, established in connection with the original Letter of Intent dated August 26, 2026, the aggregate implied transaction value is approximately $26.6 million, or $22.36 per fully diluted share of Florida Bancshares common stock. The aggregate consideration consists o…"
+    },
+    "eps_accr": {
+     "v": 15.1,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…nsive income (“AOCI”), or approximately 222% of stated tangible book value. The transaction is expected to be approximately 15.1% accretive to OptimumBank’s 2028 earnings per share, the first full calendar year following the anticipated closing. The transaction is expected to generate an i…"
+    },
+    "tbv_dil": {
+     "v": 7.4,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…ted closing. The transaction is expected to generate an internal rate of return exceeding 25%, with estimated tangible book value dilution of approximately 7.4% at closing and an anticipated earnback period of 2.6 years using the crossover method. The projected financia…"
+    },
+    "earnback": {
+     "v": 2.6,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…xceeding 25%, with estimated tangible book value dilution of approximately 7.4% at closing and an anticipated earnback period of 2.6 years using the crossover method. The projected financial benefits reflect estimated expense savings of approximate…"
+    },
+    "cost_saves": {
+     "v": 45.0,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…ing the crossover method. The projected financial benefits reflect estimated expense savings of approximately 45% of FNB Pasco’s noninterest expense base and anticipated purchase accounting adjustments. OptimumBank is expected to maintain a strong regulatory…"
+    },
+    "pf_assets_b": {
+     "v": 1.9,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…lion in total deposits and $165 million in total loans. Based on financial data as of September 30, 2026, the combined organization would have approximately $1.9 billion in total assets, $1.6 billion in total deposits and $1.5 billion in total loans, before purchase accounting adjustments. At t…"
+    },
+    "expected_close": {
+     "v": "2Q 2027",
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…by the boards of directors of both OptimumBank Holdings, Inc. and Florida Bancshares, Inc. The transaction is expected to close during the second quarter of 2027, subject to receipt of required regulatory approvals, approval by Florida Bancshares shareholders and the sat…"
+    },
+    "consideration": {
+     "v": "Cash & stock",
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…cshares and FNB Pasco will merge with and into OptimumBank Holdings, Inc. and OptimumBank, respectively, in a cash and stock transaction. The acquisition represents a strategic expansion of OptimumBank’s Florida banking franchise into…"
+    }
+   },
+   "sources": {
+    "Announcement (8-K)": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm"
+   },
+   "parties_q": "…ank of Pasco (“FNB Pasco”), today jointly announced that they have entered into a definitive merger agreement pursuant to which Florida Bancshares and FNB Pasco will merge with and into OptimumBank Holdings, Inc. and OptimumBank, respectively, in a cash and stock transaction. The acquisition represents a strategic expans…",
+   "roles": {
+    "1288855": "acq"
+   },
+   "status": "pending",
+   "origin": "scan",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "id": "byline-f",
+   "announced": "2026-12-17",
+   "acquirer": "Byline Bancorp, Inc.",
+   "acq_ticker": "BY",
+   "target": "F.N.B.C",
+   "tgt_ticker": null,
+   "f": {
+    "deal_value_m": {
+     "v": 66.5,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…. of La Grange common share outstanding Based upon Byline’s closing stock price of $33.46, this equates to an aggregate transaction value of $66.5 million or $670.48 per share(1) Transaction Multiples Price / TBV: 1.68x(1) Core Deposit Premium: 5.4%(1) Price / LTM…"
+    },
+    "p_tbv": {
+     "v": 1.68,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…this equates to an aggregate transaction value of $66.5 million or $670.48 per share(1) Transaction Multiples Price / TBV: 1.68x(1) Core Deposit Premium: 5.4%(1) Price / LTM Earnings: 11.8x(1) Price / LTM Earnings + After-Tax Cost Savings…"
+    },
+    "p_ltm_eps": {
+     "v": 11.8,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…6.5 million or $670.48 per share(1) Transaction Multiples Price / TBV: 1.68x(1) Core Deposit Premium: 5.4%(1) Price / LTM Earnings: 11.8x(1) Price / LTM Earnings + After-Tax Cost Savings: 6.2x(2) Pro Forma Impacts TBV dilution of 2.7%, with earnba…"
+    },
+    "cdp": {
+     "v": 5.4,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…regate transaction value of $66.5 million or $670.48 per share(1) Transaction Multiples Price / TBV: 1.68x(1) Core Deposit Premium: 5.4%(1) Price / LTM Earnings: 11.8x(1) Price / LTM Earnings + After-Tax Cost Savings: 6.2x(2) Pro Forma Impacts TB…"
+    },
+    "cdi_pct": {
+     "v": 3.0,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…in year 1, 100% thereafter Merger Costs Expected to be approximately $12.8 million pre-tax Other Assumptions Core Deposit Intangible: ~3.0% of non-jumbo deposits, amortized over 7 years utilizing the sum-of-years digits method Customer Relationship Int…"
+    },
+    "pf_assets_b": {
+     "v": 11.1,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm",
+     "q": "…acquisition of Illinois State Bancorp, Inc. and the proposed acquisition of F.N.B.C. of La Grange, Inc., the combined franchise is expected to operate 51 branches with approximately $11.1 billion in assets, $8.3 billion in loans, and $8.9 billion in deposits. The acquisition of F.N.B.C. of La Grange is also expect…"
+    },
+    "expected_close": {
+     "v": "2Q 2027",
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm",
+     "q": "…range common share. The transaction has been approved unanimously by each company’s board of directors and is expected to close during the second quarter of 2027, and is subject to regulatory approvals, the approval of F.N.B.C. of La Grange, Inc.’s shareholders, and the…"
+    },
+    "consideration": {
+     "v": "100% stock",
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm",
+     "q": "…to which F.N.B.C. of La Grange and its wholly owned banking subsidiary will merge with and into Byline in an all-stock transaction valued at approximately $66.5 million, based upon Byline's closing stock price on December 16, 20…"
+    }
+   },
+   "sources": {
+    "Announcement (8-K)": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm"
+   },
+   "parties_q": "…EX-99.1 2 by-ex99_1.htm EX-99.1 Investor Presentation December 17, 2026 Exhibit 99.1 Byline Bancorp, Inc. to Acquire F.N.B.C. of La Grange, Inc. Important Notices BYLINE BANCORP, INC. | F.N.B.C. OF LA GRANGE, INC.…",
+   "roles": {
+    "1702750": "acq"
+   },
+   "status": "pending",
+   "origin": "scan",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "id": "capital-cars",
+   "announced": "2026-12-21",
+   "acquirer": "Capital One Financial Corporation",
+   "acq_ticker": null,
+   "target": "Cars.com Inc.",
+   "tgt_ticker": "CARS",
+   "f": {
+    "consideration": {
+     "v": "100% cash",
+     "src": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636dex991.htm",
+     "q": "…c. (NYSE: CARS) today entered into a definitive agreement under which Capital One will acquire Cars.com in an all-cash transaction for $17.00 per share or a total equity value of approximately $993 million. Cars.com is a leading…"
+    }
+   },
+   "sources": {
+    "Announcement (8-K)": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636dex991.htm"
+   },
+   "parties_q": "…Corporation (NYSE: COF) and Cars.com Inc. (NYSE: CARS) today entered into a definitive agreement under which Capital One will acquire Cars.com in an all-cash transaction for $17.00 per share or a total equity value of approximately $993 million. Cars.c…",
+   "roles": {
+    "927628": "acq"
+   },
+   "status": "pending",
+   "origin": "scan",
+   "first_seen": "2026-12-21"
   }
  ],
  "candidates": [
+  {
+   "filed": "2026-12-18",
+   "acc": "0001493152-26-057298",
+   "form": "8-K",
+   "filer": "OptimumBank Holdings, Inc.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057298/form8-ka.htm",
+   "lead": "…ing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425) ☐ Soliciting material pursuant to Rule…"
+  },
+  {
+   "filed": "2026-12-15",
+   "acc": "0001538263-26-000128",
+   "form": "8-K",
+   "filer": "HomeTrust Bancshares, Inc.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1538263/000153826326000128/htbi-20261214.htm",
+   "lead": "…Not Applicable (Former name or former address, if changed since last report) Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions…"
+  },
+  {
+   "filed": "2026-12-15",
+   "acc": "0001193125-26-497623",
+   "form": "8-K",
+   "filer": "BLUE RIDGE BANKSHARES, INC.",
+   "url": "https://www.sec.gov/Archives/edgar/data/842717/000119312526497623/brbs-ex99_1.htm",
+   "lead": "…egulatory approvals, for the proposed merger of Blue Ridge with and into HomeTrust pursuant to the companies’ Agreement and Plan of Merger dated August 16, 2026 (the “Merger Agreement”). The transaction is expected to close on or around January 1,…"
+  },
   {
    "filed": "2026-12-01",
    "acc": "0001193125-26-483009",
@@ -2146,6 +2320,7 @@
   "0001004702-26-000042",
   "0001004702-26-000050",
   "0001015328-26-000033",
+  "0001015328-26-000037",
   "0001104659-26-000016",
   "0001104659-26-000083",
   "0001104659-26-001549",
@@ -2297,6 +2472,7 @@
   "0001140361-26-036855",
   "0001140361-26-041436",
   "0001140361-26-047052",
+  "0001140361-26-048179",
   "0001163370-26-000027",
   "0001163370-26-000032",
   "0001163370-26-000034",
@@ -2519,6 +2695,12 @@
   "0001193125-26-484422",
   "0001193125-26-488823",
   "0001193125-26-495910",
+  "0001193125-26-497623",
+  "0001193125-26-499617",
+  "0001193125-26-499618",
+  "0001193125-26-501217",
+  "0001193125-26-501547",
+  "0001193125-26-504393",
   "0001206774-26-000226",
   "0001213900-26-018452",
   "0001213900-26-103052",
@@ -2576,11 +2758,14 @@
   "0001493152-26-029394",
   "0001493152-26-036754",
   "0001493152-26-039232",
+  "0001493152-26-057241",
+  "0001493152-26-057298",
   "0001493225-26-000062",
   "0001538263-26-000107",
   "0001538263-26-000108",
   "0001538263-26-000115",
   "0001538263-26-000118",
+  "0001538263-26-000128",
   "0001552781-26-000009",
   "0001552781-26-000038",
   "0001552781-26-000039",

@@ -1,13 +1,107 @@
 {
- "generated": "2026-12-21 12:50",
+ "generated": "2026-12-21 20:31",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
- "last_scanned": "2026-12-15 09:02",
+ "last_scanned": "2026-12-21 20:31",
  "scan_window": [
-  "2026-12-01",
-  "2026-12-15"
+  "2026-12-08",
+  "2026-12-21"
  ],
  "all_scope": "All announced US whole-bank / thrift deals of any size found on SEC EDGAR, announced since 2026-01-01 (basic terms as stated in the announcement; blank = not stated)",
  "all_deals": [
+  {
+   "id": "capital-cars",
+   "announced": "2026-12-21",
+   "acquirer": "Capital One Financial Corporation",
+   "acq_ticker": null,
+   "target": "Cars.com Inc.",
+   "tgt_ticker": "CARS",
+   "f": {
+    "consideration": {
+     "v": "100% cash",
+     "src": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636dex991.htm",
+     "q": "…c. (NYSE: CARS) today entered into a definitive agreement under which Capital One will acquire Cars.com in an all-cash transaction for $17.00 per share or a total equity value of approximately $993 million. Cars.com is a leading…"
+    }
+   },
+   "status": "pending",
+   "close_date": null,
+   "close_src": null,
+   "src": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636dex991.htm",
+   "parties_q": "…Corporation (NYSE: COF) and Cars.com Inc. (NYSE: CARS) today entered into a definitive agreement under which Capital One will acquire Cars.com in an all-cash transaction for $17.00 per share or a total equity value of approximately $993 million. Cars.c…",
+   "note": null,
+   "in_main": false,
+   "auto": true
+  },
+  {
+   "id": "optimumbank-florida",
+   "announced": "2026-12-17",
+   "acquirer": "OptimumBank Holdings, Inc.",
+   "acq_ticker": null,
+   "target": "Florida Bancshares, Inc.",
+   "tgt_ticker": null,
+   "f": {
+    "deal_value_m": {
+     "v": 26.6,
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…mmon stock, established in connection with the original Letter of Intent dated August 26, 2026, the aggregate implied transaction value is approximately $26.6 million, or $22.36 per fully diluted share of Florida Bancshares common stock. The aggregate consideration consists o…"
+    },
+    "consideration": {
+     "v": "Cash & stock",
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…cshares and FNB Pasco will merge with and into OptimumBank Holdings, Inc. and OptimumBank, respectively, in a cash and stock transaction. The acquisition represents a strategic expansion of OptimumBank’s Florida banking franchise into…"
+    },
+    "expected_close": {
+     "v": "2Q 2027",
+     "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+     "q": "…by the boards of directors of both OptimumBank Holdings, Inc. and Florida Bancshares, Inc. The transaction is expected to close during the second quarter of 2027, subject to receipt of required regulatory approvals, approval by Florida Bancshares shareholders and the sat…"
+    }
+   },
+   "status": "pending",
+   "close_date": null,
+   "close_src": null,
+   "src": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/ex99-1.htm",
+   "parties_q": "…ank of Pasco (“FNB Pasco”), today jointly announced that they have entered into a definitive merger agreement pursuant to which Florida Bancshares and FNB Pasco will merge with and into OptimumBank Holdings, Inc. and OptimumBank, respectively, in a cash and stock transaction. The acquisition represents a strategic expans…",
+   "note": null,
+   "in_main": false,
+   "auto": true
+  },
+  {
+   "id": "byline-f",
+   "announced": "2026-12-17",
+   "acquirer": "Byline Bancorp, Inc.",
+   "acq_ticker": "BY",
+   "target": "F.N.B.C",
+   "tgt_ticker": null,
+   "f": {
+    "deal_value_m": {
+     "v": 66.5,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…. of La Grange common share outstanding Based upon Byline’s closing stock price of $33.46, this equates to an aggregate transaction value of $66.5 million or $670.48 per share(1) Transaction Multiples Price / TBV: 1.68x(1) Core Deposit Premium: 5.4%(1) Price / LTM…"
+    },
+    "consideration": {
+     "v": "100% stock",
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm",
+     "q": "…to which F.N.B.C. of La Grange and its wholly owned banking subsidiary will merge with and into Byline in an all-stock transaction valued at approximately $66.5 million, based upon Byline's closing stock price on December 16, 20…"
+    },
+    "p_tbv": {
+     "v": 1.68,
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_1.htm",
+     "q": "…this equates to an aggregate transaction value of $66.5 million or $670.48 per share(1) Transaction Multiples Price / TBV: 1.68x(1) Core Deposit Premium: 5.4%(1) Price / LTM Earnings: 11.8x(1) Price / LTM Earnings + After-Tax Cost Savings…"
+    },
+    "expected_close": {
+     "v": "2Q 2027",
+     "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm",
+     "q": "…range common share. The transaction has been approved unanimously by each company’s board of directors and is expected to close during the second quarter of 2027, and is subject to regulatory approvals, the approval of F.N.B.C. of La Grange, Inc.’s shareholders, and the…"
+    }
+   },
+   "status": "pending",
+   "close_date": null,
+   "close_src": null,
+   "src": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526501547/by-ex99_2.htm",
+   "parties_q": "…EX-99.1 2 by-ex99_1.htm EX-99.1 Investor Presentation December 17, 2026 Exhibit 99.1 Byline Bancorp, Inc. to Acquire F.N.B.C. of La Grange, Inc. Important Notices BYLINE BANCORP, INC. | F.N.B.C. OF LA GRANGE, INC.…",
+   "note": null,
+   "in_main": false,
+   "auto": true
+  },
   {
    "id": "civista-farmers",
    "announced": "2026-12-14",
@@ -1763,6 +1857,30 @@
  ],
  "warnings": [],
  "candidates": [
+  {
+   "filed": "2026-12-18",
+   "acc": "0001493152-26-057298",
+   "form": "8-K",
+   "filer": "OptimumBank Holdings, Inc.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057298/form8-ka.htm",
+   "lead": "…ing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425) ☐ Soliciting material pursuant to Rule…"
+  },
+  {
+   "filed": "2026-12-15",
+   "acc": "0001538263-26-000128",
+   "form": "8-K",
+   "filer": "HomeTrust Bancshares, Inc.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1538263/000153826326000128/htbi-20261214.htm",
+   "lead": "…Not Applicable (Former name or former address, if changed since last report) Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions…"
+  },
+  {
+   "filed": "2026-12-15",
+   "acc": "0001193125-26-497623",
+   "form": "8-K",
+   "filer": "BLUE RIDGE BANKSHARES, INC.",
+   "url": "https://www.sec.gov/Archives/edgar/data/842717/000119312526497623/brbs-ex99_1.htm",
+   "lead": "…egulatory approvals, for the proposed merger of Blue Ridge with and into HomeTrust pursuant to the companies’ Agreement and Plan of Merger dated August 16, 2026 (the “Merger Agreement”). The transaction is expected to close on or around January 1,…"
+  },
   {
    "filed": "2026-12-01",
    "acc": "0001193125-26-483009",
