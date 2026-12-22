@@ -1,10 +1,10 @@
 {
- "asof_prices": "2026-12-21",
- "generated": "2026-12-21T23:56+00:00",
+ "asof_prices": "2026-12-18",
+ "generated": "2026-12-22T01:59+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.08,
-  "end_aum_flat": 99.55,
+  "avg_aum": 99.09,
+  "end_aum_flat": 99.6,
   "rev": 154.2,
   "eps": 0.87,
   "known_months": [
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 6.48,
-   "Global/intl real estate (REET)": 2.75,
-   "Global listed infrastructure (IGF)": 4.56,
-   "Preferred securities (PFF)": -6.85,
-   "Multi-strategy real assets / other (GNR)": -9.44
+   "U.S. real estate (VNQ)": 7.06,
+   "Global/intl real estate (REET)": 2.4,
+   "Global listed infrastructure (IGF)": 3.95,
+   "Preferred securities (PFF)": -7.22,
+   "Multi-strategy real assets / other (GNR)": -10.13
   },
   "path": [
    {
@@ -315,55 +315,55 @@
    },
    {
     "d": "2026-12-21",
-    "aum": 99.467,
-    "proj": false
+    "aum": 99.521,
+    "proj": true
    },
    {
     "d": "2026-12-22",
-    "aum": 99.478,
+    "aum": 99.532,
     "proj": true
    },
    {
     "d": "2026-12-23",
-    "aum": 99.488,
+    "aum": 99.542,
     "proj": true
    },
    {
     "d": "2026-12-24",
-    "aum": 99.499,
+    "aum": 99.552,
     "proj": true
    },
    {
     "d": "2026-12-25",
-    "aum": 99.509,
+    "aum": 99.563,
     "proj": true
    },
    {
     "d": "2026-12-28",
-    "aum": 99.519,
+    "aum": 99.573,
     "proj": true
    },
    {
     "d": "2026-12-29",
-    "aum": 99.53,
+    "aum": 99.584,
     "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 99.54,
+    "aum": 99.594,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 99.55,
+    "aum": 99.604,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 99.89,
-  "rev": 152.1,
+  "avg_aum": 99.94,
+  "rev": 152.2,
   "eps": 0.85
  },
  "consensus": {
@@ -888,9 +888,9 @@
   }
  },
  "wealth": {
-  "snapshots": 46,
+  "snapshots": 47,
   "first": "2026-10-29",
-  "last": "2026-12-21",
+  "last": "2026-12-22",
   "weeks": [
    {
     "from": "2026-10-31",
@@ -943,8 +943,8 @@
    },
    {
     "from": "2026-12-19",
-    "to": "2026-12-21",
-    "flow_m": -94.9,
+    "to": "2026-12-22",
+    "flow_m": -95.5,
     "funds": 16,
     "stale": 16
    }
