@@ -1,10 +1,10 @@
 {
- "asof_prices": "2026-12-18",
- "generated": "2026-12-22T01:59+00:00",
+ "asof_prices": "2026-12-21",
+ "generated": "2026-12-22T02:49+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.09,
-  "end_aum_flat": 99.6,
+  "avg_aum": 99.08,
+  "end_aum_flat": 99.55,
   "rev": 154.2,
   "eps": 0.87,
   "known_months": [
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 7.06,
-   "Global/intl real estate (REET)": 2.4,
-   "Global listed infrastructure (IGF)": 3.95,
-   "Preferred securities (PFF)": -7.22,
-   "Multi-strategy real assets / other (GNR)": -10.13
+   "U.S. real estate (VNQ)": 6.48,
+   "Global/intl real estate (REET)": 2.75,
+   "Global listed infrastructure (IGF)": 4.56,
+   "Preferred securities (PFF)": -6.85,
+   "Multi-strategy real assets / other (GNR)": -9.44
   },
   "path": [
    {
@@ -315,55 +315,55 @@
    },
    {
     "d": "2026-12-21",
-    "aum": 99.521,
-    "proj": true
+    "aum": 99.467,
+    "proj": false
    },
    {
     "d": "2026-12-22",
-    "aum": 99.532,
+    "aum": 99.478,
     "proj": true
    },
    {
     "d": "2026-12-23",
-    "aum": 99.542,
+    "aum": 99.488,
     "proj": true
    },
    {
     "d": "2026-12-24",
-    "aum": 99.552,
+    "aum": 99.499,
     "proj": true
    },
    {
     "d": "2026-12-25",
-    "aum": 99.563,
+    "aum": 99.509,
     "proj": true
    },
    {
     "d": "2026-12-28",
-    "aum": 99.573,
+    "aum": 99.519,
     "proj": true
    },
    {
     "d": "2026-12-29",
-    "aum": 99.584,
+    "aum": 99.53,
     "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 99.594,
+    "aum": 99.54,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 99.604,
+    "aum": 99.55,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 99.94,
-  "rev": 152.2,
+  "avg_aum": 99.89,
+  "rev": 152.1,
   "eps": 0.85
  },
  "consensus": {
@@ -944,7 +944,7 @@
    {
     "from": "2026-12-19",
     "to": "2026-12-22",
-    "flow_m": -95.5,
+    "flow_m": -206.3,
     "funds": 16,
     "stale": 16
    }
