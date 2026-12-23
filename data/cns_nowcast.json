@@ -1,11 +1,11 @@
 {
- "asof_prices": "2026-12-21",
- "generated": "2026-12-23T12:43+00:00",
+ "asof_prices": "2026-12-23",
+ "generated": "2026-12-23T17:51+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.08,
-  "end_aum_flat": 99.55,
-  "rev": 154.2,
+  "avg_aum": 99.19,
+  "end_aum_flat": 100.67,
+  "rev": 154.4,
   "eps": 0.87,
   "known_months": [
    "2026-10-31"
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 6.48,
-   "Global/intl real estate (REET)": 2.75,
-   "Global listed infrastructure (IGF)": 4.56,
-   "Preferred securities (PFF)": -6.85,
-   "Multi-strategy real assets / other (GNR)": -9.44
+   "U.S. real estate (VNQ)": 7.92,
+   "Global/intl real estate (REET)": 4.21,
+   "Global listed infrastructure (IGF)": 5.73,
+   "Preferred securities (PFF)": -6.59,
+   "Multi-strategy real assets / other (GNR)": -8.31
   },
   "path": [
    {
@@ -319,52 +319,47 @@
     "proj": false
    },
    {
-    "d": "2026-12-22",
-    "aum": 99.478,
-    "proj": true
-   },
-   {
     "d": "2026-12-23",
-    "aum": 99.488,
-    "proj": true
+    "aum": 100.608,
+    "proj": false
    },
    {
     "d": "2026-12-24",
-    "aum": 99.499,
+    "aum": 100.619,
     "proj": true
    },
    {
     "d": "2026-12-25",
-    "aum": 99.509,
+    "aum": 100.629,
     "proj": true
    },
    {
     "d": "2026-12-28",
-    "aum": 99.519,
+    "aum": 100.639,
     "proj": true
    },
    {
     "d": "2026-12-29",
-    "aum": 99.53,
+    "aum": 100.65,
     "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 99.54,
+    "aum": 100.66,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 99.55,
+    "aum": 100.67,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 99.89,
-  "rev": 152.1,
-  "eps": 0.85
+  "avg_aum": 101.01,
+  "rev": 153.8,
+  "eps": 0.86
  },
  "consensus": {
   "asof": "2026-10-29",
@@ -944,12 +939,12 @@
    {
     "from": "2026-12-19",
     "to": "2026-12-23",
-    "flow_m": -206.3,
+    "flow_m": -220.8,
     "funds": 16,
     "stale": 16
    }
   ],
-  "cov_mf_bn": 41.15,
+  "cov_mf_bn": 38.97,
   "cov_etf_bn": 1.59,
   "rep_mf_bn": 40.012,
   "rep_etf_bn": 1.31,
@@ -1000,7 +995,7 @@
    {
     "sym": "LPXIX",
     "name": "Low Duration Preferred & Income",
-    "na_bn": 2.173,
+    "na_bn": null,
     "etf": false
    },
    {
