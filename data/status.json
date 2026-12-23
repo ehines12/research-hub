@@ -1,7 +1,7 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-23T01:27:52+00:00",
+   "checked_at": "2026-12-23T12:36:10+00:00",
    "data_changed_at": "2026-12-23T01:27:34+00:00",
    "series": {
     "gdp": {
@@ -421,7 +421,7 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-23T01:28:43+00:00",
+   "checked_at": "2026-12-23T12:37:04+00:00",
    "data_changed_at": "2026-12-22T20:01:27+00:00",
    "series": {
     "LLBDCBW027SBOG": {
@@ -2067,8 +2067,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2026-12-23T01:35:05+00:00",
-   "data_changed_at": "2026-12-23T01:29:17+00:00",
+   "checked_at": "2026-12-23T12:43:34+00:00",
+   "data_changed_at": "2026-12-23T12:37:42+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,7 +2083,7 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-23T01:35:09+00:00",
+   "checked_at": "2026-12-23T12:43:38+00:00",
    "data_changed_at": "2026-12-22T17:57:51+00:00",
    "series": {
     "gprd": {
@@ -2409,8 +2409,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-23T01:29:17+00:00",
-   "data_changed_at": "2026-12-23T01:28:43+00:00",
+   "checked_at": "2026-12-23T12:37:42+00:00",
+   "data_changed_at": "2026-12-23T12:37:04+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2552,8 +2552,8 @@
      "fred": "^MOVE",
      "status": "ok",
      "latest": {
-      "date": "2026-12-22",
-      "value": 86.8893
+      "date": "2026-12-21",
+      "value": 86.93
      }
     },
     "hy_lvl": {
@@ -2743,6 +2743,6 @@
    }
   }
  },
- "checked_at": "2026-12-23T01:35:09+00:00",
+ "checked_at": "2026-12-23T12:43:38+00:00",
  "ok": true
 }
