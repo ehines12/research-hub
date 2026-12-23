@@ -1,8 +1,8 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-23T17:43:35+00:00",
-   "data_changed_at": "2026-12-23T17:43:19+00:00",
+   "checked_at": "2026-12-23T19:42:39+00:00",
+   "data_changed_at": "2026-12-23T19:42:24+00:00",
    "series": {
     "gdp": {
      "fred": "A191RL1Q225SBEA",
@@ -16,10 +16,10 @@
      "fred": "GDPNOW",
      "status": "ok",
      "latest": {
-      "date": "2026-12-17",
-      "value": 1.4654,
+      "date": "2026-12-23",
+      "value": 0.7758,
       "target": "Q4 2026",
-      "release": "Housing starts, Imp. and exp. prices"
+      "release": "GDP Q3, Pers. inc. and outlays, Adv. Census manuf. (M3-1), \nNew-home sales"
      }
     },
     "gdpnow_q": {
@@ -27,7 +27,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-10-01",
-      "value": 1.4654
+      "value": 0.7758
      }
     },
     "unrate": {
@@ -310,8 +310,8 @@
      "fred": "DCOILWTICO",
      "status": "ok",
      "latest": {
-      "date": "2026-12-15",
-      "value": 77.73
+      "date": "2026-12-22",
+      "value": 86.64
      }
     },
     "wei": {
@@ -421,7 +421,7 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-23T17:44:32+00:00",
+   "checked_at": "2026-12-23T19:43:31+00:00",
    "data_changed_at": "2026-12-22T20:01:27+00:00",
    "series": {
     "LLBDCBW027SBOG": {
@@ -2067,8 +2067,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2026-12-23T17:51:15+00:00",
-   "data_changed_at": "2026-12-23T17:45:09+00:00",
+   "checked_at": "2026-12-23T19:50:02+00:00",
+   "data_changed_at": "2026-12-23T19:44:07+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,7 +2083,7 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-23T17:51:20+00:00",
+   "checked_at": "2026-12-23T19:50:07+00:00",
    "data_changed_at": "2026-12-23T17:51:15+00:00",
    "series": {
     "gprd": {
@@ -2409,8 +2409,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-23T17:45:09+00:00",
-   "data_changed_at": "2026-12-23T17:44:32+00:00",
+   "checked_at": "2026-12-23T19:44:07+00:00",
+   "data_changed_at": "2026-12-23T19:43:31+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2553,7 +2553,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-23",
-      "value": 84.336
+      "value": 85.0891
      }
     },
     "hy_lvl": {
@@ -2649,7 +2649,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-23",
-      "value": -12.0811
+      "value": -12.0366
      }
     },
     "kre_xlf_3m": {
@@ -2657,7 +2657,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-23",
-      "value": -14.7014
+      "value": -14.6583
      }
     },
     "iwm_spy_1m": {
@@ -2665,7 +2665,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-23",
-      "value": -2.2095
+      "value": -2.167
      }
     },
     "iwm_spy_3m": {
@@ -2673,7 +2673,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-23",
-      "value": -0.9239
+      "value": -0.8809
      }
     },
     "dep_pricing": {
@@ -2743,6 +2743,6 @@
    }
   }
  },
- "checked_at": "2026-12-23T17:51:20+00:00",
+ "checked_at": "2026-12-23T19:50:07+00:00",
  "ok": true
 }
