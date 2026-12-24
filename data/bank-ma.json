@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 22:24",
+ "generated": "2026-12-24 01:39",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
  "last_scanned": "2026-12-21 20:31",
  "scan_window": [
@@ -6652,7 +6652,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "exp_update": {
     "q": "Subject to the satisfaction or waiver of the remaining customary closing conditions set forth in the Merger Agreement, First Hawaiian and TriCo expect to complete the Merger on January 1, 2027",
     "src": "https://www.sec.gov/Archives/edgar/data/36377/000110465926136936/tm2631807d1_8k.htm",
@@ -6812,7 +6812,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "rel": {
     "timing": {
      "release_et": "2026-09-08 06:05",
@@ -6991,7 +6991,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "rel": {
     "timing": {
      "release_et": "2026-09-30 07:04",
@@ -7101,7 +7101,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "rel": {
     "timing": {
      "release_et": "2026-10-27 16:05",
@@ -7279,7 +7279,7 @@
     }
    },
    "status": "pending",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "rel": {
     "timing": {
      "release_et": "2026-11-12 08:00",
