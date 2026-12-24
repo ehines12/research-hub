@@ -1,7 +1,7 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-24T17:31:55+00:00",
+   "checked_at": "2026-12-24T19:40:11+00:00",
    "data_changed_at": "2026-12-24T17:31:42+00:00",
    "series": {
     "gdp": {
@@ -421,7 +421,7 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-24T17:32:45+00:00",
+   "checked_at": "2026-12-24T19:41:04+00:00",
    "data_changed_at": "2026-12-22T20:01:27+00:00",
    "series": {
     "LLBDCBW027SBOG": {
@@ -2067,8 +2067,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2026-12-24T17:39:26+00:00",
-   "data_changed_at": "2026-12-24T17:33:19+00:00",
+   "checked_at": "2026-12-24T19:47:34+00:00",
+   "data_changed_at": "2026-12-24T19:41:40+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,7 +2083,7 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-24T17:39:31+00:00",
+   "checked_at": "2026-12-24T19:47:39+00:00",
    "data_changed_at": "2026-12-24T17:39:26+00:00",
    "series": {
     "gprd": {
@@ -2409,8 +2409,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-24T17:33:19+00:00",
-   "data_changed_at": "2026-12-24T17:32:45+00:00",
+   "checked_at": "2026-12-24T19:41:40+00:00",
+   "data_changed_at": "2026-12-24T19:41:04+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2553,7 +2553,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-24",
-      "value": 82.7537
+      "value": 82.7331
      }
     },
     "hy_lvl": {
@@ -2649,7 +2649,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-24",
-      "value": -11.303
+      "value": -11.4266
      }
     },
     "kre_xlf_3m": {
@@ -2657,7 +2657,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-24",
-      "value": -15.4792
+      "value": -15.597
      }
     },
     "iwm_spy_1m": {
@@ -2665,7 +2665,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-24",
-      "value": -2.2795
+      "value": -2.4824
      }
     },
     "iwm_spy_3m": {
@@ -2673,7 +2673,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-24",
-      "value": -0.6478
+      "value": -0.8542
      }
     },
     "dep_pricing": {
@@ -2743,6 +2743,6 @@
    }
   }
  },
- "checked_at": "2026-12-24T17:39:31+00:00",
+ "checked_at": "2026-12-24T19:47:39+00:00",
  "ok": true
 }
