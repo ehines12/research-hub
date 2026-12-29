@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 00:05",
+ "generated": "2026-12-29 21:44",
  "scope": "US bank & thrift whole-company acquisitions announced since 2024-01-01 with an aggregate deal value above $500M at announcement (curated through 2026-11-16; new deals auto-added weekly from EDGAR)",
  "last_scanned": "2026-12-28 21:47",
  "scan_window": [
@@ -2064,11 +2064,11 @@
    "max": 9.869
   },
   "t63": {
-   "n": 28,
-   "mean": -4.645,
-   "median": -5.65,
-   "under": 21,
-   "pct_under": 75.0,
+   "n": 29,
+   "mean": -4.624,
+   "median": -5.393,
+   "under": 22,
+   "pct_under": 75.9,
    "min": -18.468,
    "max": 17.662
   },
@@ -2083,11 +2083,11 @@
     "max": 5.438
    },
    "t1_t63": {
-    "n": 28,
-    "mean": -2.206,
-    "median": -1.436,
+    "n": 29,
+    "mean": -2.106,
+    "median": -1.424,
     "under": 17,
-    "pct_under": 60.7,
+    "pct_under": 58.6,
     "min": -17.245,
     "max": 13.018
    }
@@ -7017,7 +7017,10 @@
       "rel": -6.41
      },
      "t63": {
-      "why": "not yet elapsed"
+      "end": "2026-12-29",
+      "acq": -15.754,
+      "kre": -11.706,
+      "rel": -4.047
      }
     },
     "rule": "same session (released before the 4:00 pm ET close)",
@@ -7030,8 +7033,8 @@
     "ticker": "PEBO",
     "ticker_src": "https://finance.yahoo.com/quote/PEBO/history/",
     "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
-    "complete": false,
-    "asof": "2026-12-28"
+    "complete": true,
+    "asof": "2026-12-29"
    }
   },
   {
@@ -7141,7 +7144,7 @@
     "ticker_src": "https://finance.yahoo.com/quote/UMBF/history/",
     "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
     "complete": false,
-    "asof": "2026-12-28"
+    "asof": "2026-12-29"
    }
   },
   {
@@ -7319,7 +7322,7 @@
     "ticker_src": "https://finance.yahoo.com/quote/HWC/history/",
     "kre_src": "https://finance.yahoo.com/quote/KRE/history/",
     "complete": false,
-    "asof": "2026-12-28"
+    "asof": "2026-12-29"
    }
   }
  ]
