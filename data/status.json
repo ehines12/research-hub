@@ -1,8 +1,8 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2026-12-30T12:35:24+00:00",
-   "data_changed_at": "2026-12-30T01:54:07+00:00",
+   "checked_at": "2026-12-30T18:15:28+00:00",
+   "data_changed_at": "2026-12-30T18:15:14+00:00",
    "series": {
     "gdp": {
      "fred": "A191RL1Q225SBEA",
@@ -147,13 +147,13 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-01",
-      "value": 3.4049,
+      "value": 3.3875,
       "target": "Dec 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
-      "prior_value": 3.4371,
-      "mm": 0.0216
+      "prior_date": "2026-12-23",
+      "prior_value": 3.4049,
+      "mm": 0.0048
      }
     },
     "clev_ccpi_yy": {
@@ -163,9 +163,9 @@
       "date": "2026-12-01",
       "value": 2.9265,
       "target": "Dec 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
+      "prior_date": "2026-12-23",
       "prior_value": 2.9265,
       "mm": 0.2407
      }
@@ -175,13 +175,13 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-01",
-      "value": 3.5703,
+      "value": 3.5604,
       "target": "Dec 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
-      "prior_value": 3.538,
-      "mm": 0.1462
+      "prior_date": "2026-12-23",
+      "prior_value": 3.5703,
+      "mm": 0.1366
      }
     },
     "clev_cpce_yy": {
@@ -191,10 +191,10 @@
       "date": "2026-12-01",
       "value": 3.3764,
       "target": "Dec 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
-      "prior_value": 3.3179,
+      "prior_date": "2026-12-23",
+      "prior_value": 3.3764,
       "mm": 0.2801
      }
     },
@@ -203,12 +203,12 @@
      "status": "ok",
      "latest": {
       "date": "2026-10-01",
-      "value": 3.5137,
+      "value": 3.4905,
       "target": "Q4 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
-      "prior_value": 3.5565
+      "prior_date": "2026-12-23",
+      "prior_value": 3.5137
      }
     },
     "clev_ccpi_q": {
@@ -218,9 +218,9 @@
       "date": "2026-10-01",
       "value": 3.4922,
       "target": "Q4 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
+      "prior_date": "2026-12-23",
       "prior_value": 3.4922
      }
     },
@@ -229,12 +229,12 @@
      "status": "ok",
      "latest": {
       "date": "2026-10-01",
-      "value": 3.5988,
+      "value": 3.5856,
       "target": "Q4 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
-      "prior_value": 3.4835
+      "prior_date": "2026-12-23",
+      "prior_value": 3.5988
      }
     },
     "clev_cpce_q": {
@@ -244,10 +244,10 @@
       "date": "2026-10-01",
       "value": 3.6542,
       "target": "Q4 2026",
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "pending": true,
-      "prior_date": "2026-12-22",
-      "prior_value": 3.4927
+      "prior_date": "2026-12-23",
+      "prior_value": 3.6542
      }
     },
     "clev_cpi_yy_act": {
@@ -334,16 +334,16 @@
      "fred": "NFCI",
      "status": "ok",
      "latest": {
-      "date": "2026-12-18",
-      "value": -0.438
+      "date": "2026-12-25",
+      "value": -0.458
      }
     },
     "stlfsi": {
      "fred": "STLFSI4",
      "status": "ok",
      "latest": {
-      "date": "2026-12-18",
-      "value": -0.2358
+      "date": "2026-12-25",
+      "value": -0.7245
      }
     },
     "rest_sales_lvl": {
@@ -421,7 +421,7 @@
    }
   },
   "h8": {
-   "checked_at": "2026-12-30T12:36:22+00:00",
+   "checked_at": "2026-12-30T18:16:31+00:00",
    "data_changed_at": "2026-12-28T23:31:10+00:00",
    "series": {
     "LLBDCBW027SBOG": {
@@ -2067,8 +2067,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2026-12-30T12:42:56+00:00",
-   "data_changed_at": "2026-12-30T12:36:50+00:00",
+   "checked_at": "2026-12-30T18:23:04+00:00",
+   "data_changed_at": "2026-12-30T18:17:00+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,8 +2083,8 @@
    }
   },
   "geo": {
-   "checked_at": "2026-12-30T12:43:00+00:00",
-   "data_changed_at": "2026-12-29T21:05:03+00:00",
+   "checked_at": "2026-12-30T18:23:08+00:00",
+   "data_changed_at": "2026-12-30T18:23:04+00:00",
    "series": {
     "gprd": {
      "fred": "GPRD",
@@ -2146,24 +2146,24 @@
      "fred": "USEPUINDXD",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": 779.88
+      "date": "2026-12-29",
+      "value": 978.91
      }
     },
     "epu_d_ma7": {
      "fred": "USEPUINDXD",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": 464.3743
+      "date": "2026-12-29",
+      "value": 543.71
      }
     },
     "epu_d_ma30": {
      "fred": "USEPUINDXD",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": 472.3517
+      "date": "2026-12-29",
+      "value": 477.0837
      }
     },
     "epu_m": {
@@ -2409,8 +2409,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2026-12-30T12:36:50+00:00",
-   "data_changed_at": "2026-12-30T12:36:22+00:00",
+   "checked_at": "2026-12-30T18:17:00+00:00",
+   "data_changed_at": "2026-12-30T18:16:31+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2528,55 +2528,55 @@
      "fred": "NFCI",
      "status": "ok",
      "latest": {
-      "date": "2026-12-18",
-      "value": -0.438
+      "date": "2026-12-25",
+      "value": -0.458
      }
     },
     "stlfsi": {
      "fred": "STLFSI4",
      "status": "ok",
      "latest": {
-      "date": "2026-12-18",
-      "value": -0.2358
+      "date": "2026-12-25",
+      "value": -0.7245
      }
     },
     "vix": {
      "fred": "VIXCLS",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": 15.43
+      "date": "2026-12-29",
+      "value": 15.55
      }
     },
     "move": {
      "fred": "^MOVE",
      "status": "ok",
      "latest": {
-      "date": "2026-12-29",
-      "value": 89.14
+      "date": "2026-12-30",
+      "value": 89.6735
      }
     },
     "hy_lvl": {
      "fred": "BAMLH0A0HYM2",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": 3.52
+      "date": "2026-12-29",
+      "value": 3.51
      }
     },
     "hy_4w": {
      "fred": "BAMLH0A0HYM2",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": -0.16
+      "date": "2026-12-29",
+      "value": -0.09
      }
     },
     "bbb_lvl": {
      "fred": "BAMLC0A4CBBB",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "value": 1.21
      }
     },
@@ -2584,8 +2584,8 @@
      "fred": "BAMLC0A4CBBB",
      "status": "ok",
      "latest": {
-      "date": "2026-12-28",
-      "value": -0.01
+      "date": "2026-12-29",
+      "value": 0.0
      }
     },
     "sloos_ci_std": {
@@ -2648,32 +2648,32 @@
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-12-29",
-      "value": -10.8425
+      "date": "2026-12-30",
+      "value": -10.816
      }
     },
     "kre_xlf_3m": {
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-12-29",
-      "value": -15.1286
+      "date": "2026-12-30",
+      "value": -16.2818
      }
     },
     "iwm_spy_1m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-12-29",
-      "value": -3.6083
+      "date": "2026-12-30",
+      "value": -3.6055
      }
     },
     "iwm_spy_3m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-12-29",
-      "value": -0.7519
+      "date": "2026-12-30",
+      "value": -1.2465
      }
     },
     "dep_pricing": {
@@ -2743,6 +2743,6 @@
    }
   }
  },
- "checked_at": "2026-12-30T12:43:00+00:00",
+ "checked_at": "2026-12-30T18:23:08+00:00",
  "ok": true
 }
