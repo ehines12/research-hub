@@ -1,10 +1,10 @@
 {
- "asof_prices": "2026-12-29",
- "generated": "2026-12-29T22:58+00:00",
+ "asof_prices": "2026-12-28",
+ "generated": "2026-12-30T01:04+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.25,
-  "end_aum_flat": 101.19,
+  "avg_aum": 99.27,
+  "end_aum_flat": 101.73,
   "rev": 154.5,
   "eps": 0.87,
   "known_months": [
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 8.71,
-   "Global/intl real estate (REET)": 4.97,
-   "Global listed infrastructure (IGF)": 6.19,
-   "Preferred securities (PFF)": -6.88,
-   "Multi-strategy real assets / other (GNR)": -7.6
+   "U.S. real estate (VNQ)": 9.43,
+   "Global/intl real estate (REET)": 5.55,
+   "Global listed infrastructure (IGF)": 6.32,
+   "Preferred securities (PFF)": -6.34,
+   "Multi-strategy real assets / other (GNR)": -7.54
   },
   "path": [
    {
@@ -340,25 +340,25 @@
    },
    {
     "d": "2026-12-29",
-    "aum": 101.169,
-    "proj": false
+    "aum": 101.71,
+    "proj": true
    },
    {
     "d": "2026-12-30",
-    "aum": 101.179,
+    "aum": 101.721,
     "proj": true
    },
    {
     "d": "2026-12-31",
-    "aum": 101.19,
+    "aum": 101.731,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 101.53,
-  "rev": 154.6,
+  "avg_aum": 102.07,
+  "rev": 155.4,
   "eps": 0.87
  },
  "consensus": {
@@ -883,9 +883,9 @@
   }
  },
  "wealth": {
-  "snapshots": 53,
+  "snapshots": 54,
   "first": "2026-10-29",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "weeks": [
    {
     "from": "2026-10-31",
@@ -945,13 +945,13 @@
    },
    {
     "from": "2026-12-26",
-    "to": "2026-12-29",
-    "flow_m": 15.4,
+    "to": "2026-12-30",
+    "flow_m": 17.2,
     "funds": 16,
     "stale": 16
    }
   ],
-  "cov_mf_bn": 38.97,
+  "cov_mf_bn": 41.15,
   "cov_etf_bn": 1.59,
   "rep_mf_bn": 40.012,
   "rep_etf_bn": 1.31,
@@ -1002,7 +1002,7 @@
    {
     "sym": "LPXIX",
     "name": "Low Duration Preferred & Income",
-    "na_bn": null,
+    "na_bn": 2.173,
     "etf": false
    },
    {
