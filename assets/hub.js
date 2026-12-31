@@ -1520,7 +1520,7 @@
   }
 
 
-  // ---- Lenders vs. Pipes: 3-Month Rolling Spread Study (data/lenders-pipes.json, built by lenders_pipes.py) ----
+  // ---- Lenders vs. Pipes: 3-Month Rolling Spread & Turn Signal (data/lenders-pipes.json, built by lenders_pipes.py) ----
   async function lendersPipes(area) {
     const D = await load("lenders-pipes");
     document.title = area.title + " · Research Hub";
@@ -1537,7 +1537,6 @@
     const dispIdx = Math.max(0, dates.findIndex(d => d >= dispStart));
     const curYear = parseInt(D.asof.slice(0, 4), 10);
 
-    // Pre-expand daily returns per ticker for instant client-side recomputation
     const allMeta = { lenders: D.baskets.lenders, pipes: D.baskets.pipes };
     const dailyRet = {};
     for (const sym of Object.keys(D.prices)) {
@@ -1559,6 +1558,8 @@
     let activeL = new Set(defaultL);
     let activeP = new Set(defaultP);
     let lpRange = "Max";
+    let sigFilter = "all";
+    let sigCut = "all";
     let lastCalc = null;
 
     function buildIndex(syms) {
@@ -1575,10 +1576,7 @@
           const v = arrs[k][t];
           if (v === v) { sum += v; c++; }
         }
-        if (c > 0) {
-          level *= (1 + sum / c);
-          cnt[t] = c;
-        }
+        if (c > 0) { level *= (1 + sum / c); cnt[t] = c; }
         idx[t] = level;
       }
       return { idx, cnt };
@@ -1598,6 +1596,113 @@
       return "Historical sell-off";
     }
 
+    function computeTurnSignal(L, P, sp3m) {
+      const sp1m = new Array(n).fill(null);
+      for (let t = 21; t < n; t++) {
+        if (L.idx[t] > 0 && L.idx[t - 21] > 0 && P.idx[t] > 0 && P.idx[t - 21] > 0 && L.cnt[t] > 0 && P.cnt[t] > 0) {
+          sp1m[t] = (L.idx[t] / L.idx[t - 21] - 1) * 100 - (P.idx[t] / P.idx[t - 21] - 1) * 100;
+        }
+      }
+      const ma50 = new Array(n).fill(null);
+      for (let t = 49; t < n; t++) {
+        let s = 0, ok = true;
+        for (let k = t - 49; k <= t; k++) {
+          if (sp3m[k] == null) { ok = false; break; }
+          s += sp3m[k];
+        }
+        if (ok) ma50[t] = s / 50;
+      }
+      const fwdRel = (t, k) => (t + k < n && L.idx[t] > 0 && L.idx[t + k] > 0 && P.idx[t] > 0 && P.idx[t + k] > 0)
+        ? (L.idx[t + k] / L.idx[t] - 1) * 100 - (P.idx[t + k] / P.idx[t] - 1) * 100 : null;
+
+      let state = "none", since = null, armed = false, belowStreak = 0, aboveStreak = 0;
+      let trough = Infinity, troughDate = null;
+      const signals = [];
+
+      for (let t = dispIdx; t < n; t++) {
+        const s3 = sp3m[t], m5 = ma50[t], s1 = sp1m[t];
+        if (s3 == null || m5 == null || s1 == null) continue;
+        if (s3 < m5) { belowStreak++; aboveStreak = 0; } else { aboveStreak++; belowStreak = 0; }
+
+        if (state === "confirmed") {
+          if (belowStreak >= 5) {
+            state = "none"; since = null; armed = true; trough = Infinity; troughDate = null;
+            for (let k = t - belowStreak + 1; k <= t; k++) {
+              if (sp3m[k] < trough) { trough = sp3m[k]; troughDate = dates[k]; }
+            }
+          }
+          continue;
+        }
+        if (!armed) {
+          if (belowStreak >= 5) {
+            armed = true; trough = Infinity; troughDate = null;
+            for (let k = t - belowStreak + 1; k <= t; k++) {
+              if (sp3m[k] < trough) { trough = sp3m[k]; troughDate = dates[k]; }
+            }
+          }
+          continue;
+        }
+        if (state === "early" && s3 < m5 && s3 < trough) { state = "none"; since = null; }
+        if (s3 < trough) { trough = s3; troughDate = dates[t]; }
+
+        if (aboveStreak >= 5) {
+          state = "confirmed"; since = dates[t]; armed = false;
+          signals.push({
+            level: "confirmed", idx: t, date: dates[t], sp3m: s3, ma50: m5, sp1m: s1,
+            offTrough: s3 - trough, trough, troughDate,
+            fwd1m: fwdRel(t, 21), fwd3m: fwdRel(t, 63), fwd6m: fwdRel(t, 126)
+          });
+          continue;
+        }
+        if (state === "none" && s1 > 0 && (s3 - trough) >= 10.0) {
+          state = "early"; since = dates[t];
+          signals.push({
+            level: "early", idx: t, date: dates[t], sp3m: s3, ma50: m5, sp1m: s1,
+            offTrough: s3 - trough, trough, troughDate,
+            fwd1m: fwdRel(t, 21), fwd3m: fwdRel(t, 63), fwd6m: fwdRel(t, 126)
+          });
+        }
+      }
+
+      const summarize = sub => {
+        const st = vals => {
+          if (!vals.length) return { n: 0, med: null, avg: null, hit: null };
+          const s = vals.slice().sort((a, b) => a - b);
+          const med = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+          return { n: s.length, med, avg: s.reduce((a, b) => a + b, 0) / s.length, hit: 100 * s.filter(v => v > 0).length / s.length };
+        };
+        const v1 = sub.map(x => x.fwd1m).filter(v => v != null);
+        const v3 = sub.map(x => x.fwd3m).filter(v => v != null);
+        const v6 = sub.map(x => x.fwd6m).filter(v => v != null);
+        return {
+          count: sub.length,
+          f1m: st(v1), f3m: st(v3), f6m: st(v6),
+          false3m: v3.length ? 100 * v3.filter(v => v < 0).length / v3.length : null
+        };
+      };
+
+      const last = n - 1;
+      const curS3 = sp3m[last], curM5 = ma50[last], curS1 = sp1m[last];
+      const curTr = isFinite(trough) ? trough : null;
+      const offTr = (curS3 != null && curTr != null) ? (curS3 - curTr) : null;
+      return {
+        state, since, armed, ma50, sp1m, signals,
+        cond: {
+          sp3m: curS3, ma50: curM5, sp1m: curS1, trough: curTr, troughDate, offTrough: offTr,
+          aboveStreak, belowStreak,
+          rel1mMet: curS1 != null && curS1 > 0,
+          offTroughMet: offTr != null && offTr >= 10.0,
+          confirmedMet: state === "confirmed"
+        },
+        bt: {
+          earlyAll: summarize(signals.filter(x => x.level === "early")),
+          early2007: summarize(signals.filter(x => x.level === "early" && x.date >= "2007-01-01")),
+          confAll: summarize(signals.filter(x => x.level === "confirmed")),
+          conf2007: summarize(signals.filter(x => x.level === "confirmed" && x.date >= "2007-01-01"))
+        }
+      };
+    }
+
     function recompute() {
       const lSyms = defaultL.filter(t => activeL.has(t));
       const pSyms = defaultP.filter(t => activeP.has(t));
@@ -1610,9 +1715,9 @@
           sp3m[i] = l3m[i] - p3m[i];
         }
       }
+      const sig = computeTurnSignal(L, P, sp3m);
 
-      const validAll = [];
-      const valid2007 = [];
+      const validAll = [], valid2007 = [];
       for (let i = dispIdx; i < n; i++) {
         if (sp3m[i] != null) {
           validAll.push([sp3m[i], i]);
@@ -1632,7 +1737,6 @@
         }
       }
 
-      // Top 10 non-overlapping negative 3M spread troughs (>= 126 trading days apart)
       const sorted = validAll.slice().sort((a, b) => a[0] - b[0]);
       const episodes = [];
       for (const [val, idx] of sorted) {
@@ -1646,7 +1750,6 @@
         }
       }
 
-      // Calendar years & YTD daily series
       const yrLast = {};
       for (let i = 0; i < n; i++) yrLast[parseInt(dates[i].slice(0, 4), 10)] = i;
       const calYears = [];
@@ -1671,7 +1774,7 @@
       const ytdRank = ytdRow ? calYears.filter(c => c.gap < ytdRow.gap).length + 1 : null;
 
       return {
-        lSyms, pSyms, L, P, l3m, p3m, sp3m, curSp, curL, curP,
+        lSyms, pSyms, L, P, l3m, p3m, sp3m, sig, curSp, curL, curP,
         pctAll, rankAll, nObs: validAll.length, pct2007, dec18,
         episodes, calYears, ytdDates, ytdL, ytdP, ytdRow, ytdRank
       };
@@ -1683,7 +1786,8 @@
 
     app.innerHTML =
       '<h1>Lenders vs. Pipes: 3-Month Return Spread</h1>' +
-      '<p class="sub">Trailing 3-month (' + win + ' trading days) equal-weight total return spread between US <b>Lenders</b> (large/regional banks &amp; consumer finance) and <b>Pipes</b> (exchanges, payment networks &amp; data providers), back to 2000. All returns, spreads, percentiles and episodes are calculations (calc). Toggle any constituent below to recompute live, or edit <code>' + esc(D.config_path) + '</code> to change the default baskets.</p>' +
+      '<p class="sub">Trailing 3-month (' + win + ' trading days) equal-weight total return spread between US <b>Lenders</b> (large/regional banks &amp; consumer finance) and <b>Pipes</b> (exchanges, payment networks &amp; data providers), back to 2000, with a two-level <b>Lender Turn</b> regime signal. All returns, spreads, percentiles, signals and backtests are calculations (calc). Toggle any constituent below to recompute live, or edit <code>' + esc(D.config_path) + '</code> to change the default baskets.</p>' +
+      '<div id="lp-sig-banner"></div>' +
       '<div class="kpis sec" id="lp-kpis"></div>' +
       '<div class="lp-bar">' +
         '<div class="lp-presets">' +
@@ -1695,8 +1799,12 @@
           '<button data-r="3Y">3Y</button><button data-r="10Y">10Y</button><button data-r="2007">Since 2007</button><button data-r="Max" class="on">Max (2000+)</button>' +
         '</div>' +
       '</div>' +
-      '<h2>Rolling 3-month spread: Lenders minus Pipes <span class="hint">' + win + '-trading-day total return spread (pp) · dashed white line = current level (calc)</span></h2>' +
-      '<div class="panel full"><div class="cv" style="height:380px"><canvas id="lp-c1"></canvas></div><div class="src">Source: ' + srcHtml + '. Daily-rebalanced equal-weight total-return baskets (calc).</div></div>' +
+      '<h2>Rolling 3-month spread &amp; turn signals <span class="hint">' + win + '-trading-day spread (pp) · amber dashed = 50D MA · markers = Early warning / Confirmed turns (calc)</span></h2>' +
+      '<div class="panel full"><div class="cv" style="height:400px"><canvas id="lp-c1"></canvas></div><div class="src">Source: ' + srcHtml + '. Daily-rebalanced equal-weight total-return baskets and zero-lookahead turn signals (calc).</div></div>' +
+      '<h2>Lender turn signal backtest <span class="hint">forward Lenders &minus; Pipes relative return from signal close t, zero lookahead (calc)</span></h2>' +
+      '<div class="qwrap"><table class="sumtbl kie" id="lp-bt"><thead><tr><th>Signal level &amp; window</th><th class="r">Signals</th><th class="r">Fwd 1M med / avg (hit%)</th><th class="r">Fwd 3M med / avg (hit%)</th><th class="r">Fwd 6M med / avg (hit%)</th><th class="r">False @ 3M</th></tr></thead><tbody></tbody></table></div>' +
+      '<div class="qbar" style="margin-top:12px"><div class="gtg"><span class="glab">Level</span><div class="seg" id="lp-sf"><button data-f="all" class="on">All</button><button data-f="early">Early warning</button><button data-f="confirmed">Confirmed</button></div><span class="glab">Window</span><div class="seg" id="lp-sc"><button data-c="all" class="on">2000+</button><button data-c="2007">2007+</button></div></div><div class="qdl"><button class="btn sm" id="lp-sig-csv">Download signals CSV</button></div></div>' +
+      '<div class="qwrap lp-sig-scroll"><table class="sumtbl kie" id="lp-sigs"><thead><tr><th>Date</th><th>Level</th><th class="r">3M Spread</th><th class="r">50D MA</th><th class="r">1M Rel</th><th class="r">Off Trough</th><th class="r">Fwd 1M (calc)</th><th class="r">Fwd 3M (calc)</th><th class="r">Fwd 6M (calc)</th></tr></thead><tbody></tbody></table></div>' +
       '<h2>Most extreme 3-month sell-off episodes <span class="hint">deepest non-overlapping troughs (&ge;126 trading days apart) since 2000 (calc)</span></h2>' +
       '<div class="qbar"><div class="gtg"></div><div class="qdl"><button class="btn sm" id="lp-csv">Download daily 3M CSV</button></div></div>' +
       '<div class="qwrap"><table class="sumtbl kie" id="lp-ep"><thead><tr><th class="r">Rank</th><th>Trough date</th><th>Episode</th><th class="r">3M Spread (calc)</th><th class="r">Lenders 3M (calc)</th><th class="r">Pipes 3M (calc)</th><th class="r">Active (L / P)</th></tr></thead><tbody></tbody></table></div>' +
@@ -1705,15 +1813,40 @@
         '<div class="panel"><h3 style="margin:0 0 8px;font-size:14px">YTD ' + curYear + ' cumulative performance <span class="hint">rebased to 0% at prior year-end</span></h3><div class="cv" style="height:300px"><canvas id="lp-c2"></canvas></div></div>' +
         '<div class="panel"><h3 style="margin:0 0 8px;font-size:14px">Calendar-year gap: Lenders &minus; Pipes <span class="hint">2000–' + curYear + ' (pp, calc)</span></h3><div class="cv" style="height:300px"><canvas id="lp-c3"></canvas></div></div>' +
       '</div>' +
-      '<h2>Basket constituents <span class="hint">uncheck any ticker to exclude it and recompute all charts &amp; stats live in the browser</span></h2>' +
+      '<h2>Basket constituents <span class="hint">uncheck any ticker to exclude it and recompute all charts, signals &amp; stats live in the browser</span></h2>' +
       '<div class="lp-grid2" id="lp-const"></div>' +
       '<h2>Methodology &amp; attribution</h2>' +
       '<div class="panel full"><div class="pnote" style="margin-top:0">' +
         '<b>Credit &amp; tie-back to Bid:</b> Inspired by <a href="' + bidUrl + '" target="_blank" rel="noopener noreferrer">Bid&apos;s "The Great Lender Sell-Off of 2026"</a> (Substack, Dec 23, 2026; see also Bid&apos;s <a href="' + bidUrl2 + '" target="_blank" rel="noopener noreferrer">earlier financials universe post</a>). Bid reported that as of Dec 18, 2026, Lenders were down ~15% and Pipes up ~14% over the prior 3 months (~29 pp gap, wider than all but 6 of 989 weeks since 2007). Because Bid&apos;s full ~137-name lender universe is behind a paywall, this page uses a transparent, customizable liquid US-listed proxy (' + defaultL.length + ' Lenders, ' + defaultP.length + ' Pipes) plus a one-click preset for the 17 example tickers Bid named.<br><br>' +
-        '<b>Calculation (calc):</b> Daily dividend- and split-adjusted closes from Yahoo Finance. Each basket is a daily-rebalanced equal-weight total-return index (daily basket return = simple average of constituent daily returns for active names on that date). Trailing 3-month return uses ' + win + ' trading sessions; spread = Lenders &minus; Pipes (percentage points).<br><br>' +
-        '<b>Key choices &amp; caveats:</b> (1) <b>American Express (AXP)</b> is placed in Lenders (Consumer Finance) to match Bid&apos;s classification; uncheck AXP above to test excluding it. (2) <b>Survivorship bias:</b> Using current liquid US-listed stocks omits historically acquired or failed lenders (e.g., Lehman, Bear Stearns, WaMu, SIVB, FRC, DFS), so historical crisis lender drawdowns (2008–09, 2023) are likely understated vs. a point-in-time universe. (3) <b>Early-2000s Pipes breadth:</b> Only 4 default Pipes names (SPGI, MCO, FICO, FDS) traded in 2000 prior to CME (2002), NDAQ (2002), ICE (2005), MA (2006), MSCI (2007), V (2008), CBOE (2010), and TW (2019) IPOs; check the "Active (L / P)" column and use "Since 2007" for broader Pipes coverage.<br><br>' +
-        '<b>Customizing permanently:</b> Edit <code>' + esc(D.config_path) + '</code> in the repository (add or remove tickers in <code>lenders</code> or <code>pipes</code>) and re-run <code>python3 lenders_pipes.py</code> or let the weekday GitHub Actions refresh rebuild <code>data/lenders-pipes.json</code>.' +
+        '<b>Lender turn signal rules (calc, zero lookahead):</b> Two-level regime turn indicator evaluated on each close <i>t</i>:<br>' +
+        '&bull; <b>Early warning:</b> 21-trading-day (1M) Lenders &minus; Pipes relative return &gt; 0 <i>and</i> the 63-day (3M) spread is at least +10.0 pp above its cycle trough (defined as the running minimum 3M spread during the current below-50D-MA stretch since the last reset).<br>' +
+        '&bull; <b>Confirmed:</b> 3M spread closes above its own 50-trading-day simple moving average (50D MA) for 5 consecutive trading days, following a prior period below the 50D MA.<br>' +
+        '&bull; <b>Reset rule (anti-flicker):</b> A Confirmed signal resets back to "No signal" (re-arming the watch cycle) only after 5 consecutive closes below the 50D MA. An unconfirmed Early warning resets if the 3M spread drops back below the 50D MA and sets a new cycle low below its prior trough. Forward 1M (21d), 3M (63d), and 6M (126d) relative returns are measured strictly from close <i>t</i> with no lookahead; incomplete recent windows are omitted from hit rates. Machine-readable current status for alerts is written to <code>data/lenders-pipes-signal.json</code> on every refresh.<br><br>' +
+        '<b>Calculation &amp; caveats:</b> Daily dividend- and split-adjusted closes from Yahoo Finance; daily-rebalanced equal-weight total-return indices. (1) <b>American Express (AXP)</b> is placed in Lenders (Consumer Finance) per Bid&apos;s classification; uncheck AXP above to test excluding it. (2) <b>Survivorship bias:</b> Current liquid US-listed stocks omit historically acquired or failed lenders (e.g., Lehman, Bear Stearns, WaMu, SIVB, FRC, DFS), so historical crisis lender drawdowns (2008–09, 2023) are likely understated. (3) <b>Early-2000s Pipes breadth:</b> Only 4 default Pipes (SPGI, MCO, FICO, FDS) traded in 2000 prior to exchange/network IPOs; use "Since 2007" for broader Pipes coverage. (4) <b>Unconditional Confirmed crosses:</b> Because Pipes had a secular tailwind over 2000–2026 and the 50D MA cross also fires on routine chop near/above zero, unconditional Confirmed hit rates are lower than Early warning turns off deep sell-offs.<br><br>' +
+        '<b>Customizing permanently:</b> Edit <code>' + esc(D.config_path) + '</code> and re-run <code>python3 lenders_pipes.py</code> (or wait for the weekday GitHub Actions refresh).' +
       '</div></div>';
+
+    function renderSignalTable() {
+      const C = lastCalc;
+      if (!C) return;
+      const list = C.sig.signals.filter(x =>
+        (sigFilter === "all" || x.level === sigFilter) &&
+        (sigCut === "all" || x.date >= "2007-01-01")
+      ).slice().reverse();
+      document.querySelector("#lp-sigs tbody").innerHTML = list.map(x =>
+        '<tr>' +
+          '<td class="b">' + fdt(x.date) + '</td>' +
+          '<td><span class="lp-lvl ' + x.level + '">' + (x.level === "early" ? "Early warning" : "Confirmed") + '</span></td>' +
+          '<td class="r' + sc(x.sp3m) + '">' + pp(x.sp3m) + '</td>' +
+          '<td class="r flat">' + pp(x.ma50) + '</td>' +
+          '<td class="r' + sc(x.sp1m) + '">' + pp(x.sp1m) + '</td>' +
+          '<td class="r">' + pp(x.offTrough) + '</td>' +
+          '<td class="r' + sc(x.fwd1m) + '">' + pp(x.fwd1m) + '</td>' +
+          '<td class="r b' + sc(x.fwd3m) + '">' + pp(x.fwd3m) + '</td>' +
+          '<td class="r' + sc(x.fwd6m) + '">' + pp(x.fwd6m) + '</td>' +
+        '</tr>'
+      ).join("") || '<tr><td colspan="9" class="flat">No signals match the current filter.</td></tr>';
+    }
 
     function renderConstituents() {
       const box = document.getElementById("lp-const");
@@ -1771,6 +1904,25 @@
       stEl.textContent = (isDefault ? "Default basket: " : "Custom basket: ") + C.lSyms.length + " Lenders · " + C.pSyms.length + " Pipes";
       stEl.className = "lp-pill" + (isDefault ? "" : " custom");
 
+      // Signal status banner
+      const S = C.sig, cd = S.cond;
+      const sLabel = S.state === "confirmed" ? "Confirmed (since " + fdt(S.since) + ")"
+        : S.state === "early" ? "Early warning (since " + fdt(S.since) + ")"
+        : "No signal";
+      const mark = ok => ok ? "✓ " : "• ";
+      document.getElementById("lp-sig-banner").innerHTML =
+        '<div class="lp-sig ' + S.state + '">' +
+          '<div class="lp-sig-left">' +
+            '<span style="font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em">Lender turn signal (calc)</span>' +
+            '<span class="lp-sig-badge">' + esc(sLabel) + '</span>' +
+          '</div>' +
+          '<div class="lp-sig-conds">' +
+            '<span class="lp-cond' + (cd.rel1mMet ? " met" : "") + '">' + mark(cd.rel1mMet) + '1M rel: <b>' + pp(cd.sp1m) + '</b> (needs &gt;0)</span>' +
+            '<span class="lp-cond' + (cd.offTroughMet ? " met" : "") + '">' + mark(cd.offTroughMet) + 'Off trough: <b>' + pp(cd.offTrough) + '</b>' + (cd.troughDate ? ' from ' + pp(cd.trough) + ' on ' + fdt(cd.troughDate) : '') + ' (needs &ge;+10.0 pp)</span>' +
+            '<span class="lp-cond' + (cd.confirmedMet ? " met" : "") + '">' + mark(cd.confirmedMet) + 'Above 50D MA: <b>' + cd.aboveStreak + '/5 days</b> (3M ' + pp(cd.sp3m) + ' vs. MA ' + pp(cd.ma50) + ')</span>' +
+          '</div>' +
+        '</div>';
+
       // KPIs
       const card = (t, v, d, c) => '<div class="kpi"><div class="t" title="' + esc(t) + '">' + t + '</div><div class="v' + (c || "") + '">' + v + '</div><div class="d">' + d + '</div></div>';
       document.getElementById("lp-kpis").innerHTML =
@@ -1781,30 +1933,33 @@
 
       const grid = { color: "rgba(139,155,176,.14)" }, tk = { color: "#8b9bb0", font: { size: 11 } };
 
-      // Chart 1: Rolling 3M Spread
+      // Chart 1: Rolling 3M Spread + 50D MA + Signal Markers
       let minDate = dispStart;
       if (lpRange === "2007") minDate = "2007-01-01";
       else if (lpRange === "10Y") minDate = (curYear - 10) + D.asof.slice(4);
       else if (lpRange === "3Y") minDate = (curYear - 3) + D.asof.slice(4);
-      const pts1 = [], meta1 = [];
+      const pts1 = [], ptsMa = [], meta1 = [];
       for (let i = dispIdx; i < n; i++) {
         if (dates[i] >= minDate && C.sp3m[i] != null) {
-          pts1.push({ x: new Date(dates[i] + "T00:00:00Z").getTime(), y: C.sp3m[i] });
+          const ts = new Date(dates[i] + "T00:00:00Z").getTime();
+          pts1.push({ x: ts, y: C.sp3m[i] });
+          if (S.ma50[i] != null) ptsMa.push({ x: ts, y: S.ma50[i] });
           meta1.push(i);
         }
       }
+      const ptsEarly = S.signals.filter(x => x.level === "early" && x.date >= minDate).map(x => ({ x: new Date(x.date + "T00:00:00Z").getTime(), y: x.sp3m }));
+      const ptsConf = S.signals.filter(x => x.level === "confirmed" && x.date >= minDate).map(x => ({ x: new Date(x.date + "T00:00:00Z").getTime(), y: x.sp3m }));
+
       const refLines = {
         id: "lpRef",
         afterDatasetsDraw(ch) {
           const ctx = ch.ctx, a = ch.chartArea, sy = ch.scales.y;
           ctx.save();
-          // zero line
           const y0 = sy.getPixelForValue(0);
           if (y0 >= a.top && y0 <= a.bottom) {
             ctx.strokeStyle = "rgba(230,237,243,.35)"; ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.left, y0); ctx.lineTo(a.right, y0); ctx.stroke();
           }
-          // current spread dashed line
           if (C.curSp != null) {
             const yc = sy.getPixelForValue(C.curSp);
             if (yc >= a.top && yc <= a.bottom) {
@@ -1821,32 +1976,49 @@
       charts.push(new Chart(document.getElementById("lp-c1"), {
         type: "line",
         data: {
-          datasets: [{
-            label: "3M Spread (Lenders − Pipes)",
-            data: pts1,
-            borderColor: "#4ea1ff",
-            borderWidth: 1.4,
-            pointRadius: 0,
-            tension: 0,
-            fill: { target: { value: 0 }, above: "rgba(63,185,80,.14)", below: "rgba(248,81,73,.18)" }
-          }]
+          datasets: [
+            {
+              label: "3M Spread (Lenders − Pipes)", data: pts1,
+              borderColor: "#4ea1ff", borderWidth: 1.4, pointRadius: 0, tension: 0,
+              fill: { target: { value: 0 }, above: "rgba(63,185,80,.13)", below: "rgba(248,81,73,.16)" }
+            },
+            {
+              label: "50-day MA", data: ptsMa,
+              borderColor: "#e3b341", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, tension: 0, fill: false
+            },
+            {
+              label: "Early warning", data: ptsEarly,
+              showLine: false, pointRadius: 4.5, pointHoverRadius: 6, pointStyle: "triangle",
+              backgroundColor: "#e3b341", borderColor: "#0f1419", borderWidth: 1
+            },
+            {
+              label: "Confirmed", data: ptsConf,
+              showLine: false, pointRadius: 4, pointHoverRadius: 6, pointStyle: "circle",
+              backgroundColor: "#3fb950", borderColor: "#0f1419", borderWidth: 1
+            }
+          ]
         },
         plugins: [refLines],
         options: {
           animation: false, maintainAspectRatio: false, parsing: false, normalized: true,
           interaction: { mode: "nearest", axis: "x", intersect: false },
           plugins: {
-            legend: { display: false },
+            legend: { labels: { color: "#e6edf3", boxWidth: 12, usePointStyle: true, font: { size: 11.5 } } },
             tooltip: {
+              filter: it => it.datasetIndex === 0,
               callbacks: {
                 title: it => fdt(dates[meta1[it[0].dataIndex]]),
                 label: it => {
                   const idx = meta1[it.dataIndex];
-                  return [
+                  const lines = [
                     " Spread (L − P): " + pp(C.sp3m[idx]),
+                    " 50-day MA: " + pp(S.ma50[idx]),
                     " Lenders 3M: " + pc(C.l3m[idx]) + " (n=" + C.L.cnt[idx] + ")",
                     " Pipes 3M: " + pc(C.p3m[idx]) + " (n=" + C.P.cnt[idx] + ")"
                   ];
+                  const hit = S.signals.find(x => x.idx === idx);
+                  if (hit) lines.push(" Signal: " + (hit.level === "early" ? "Early warning" : "Confirmed"));
+                  return lines;
                 }
               }
             }
@@ -1857,6 +2029,24 @@
           }
         }
       }));
+
+      // Backtest summary table
+      const fmtCell = o => o.n ? '<b class="' + sc(o.med) + '">' + pp(o.med) + '</b> / ' + pp(o.avg) + ' <span class="hint">(' + o.hit.toFixed(0) + '%, n=' + o.n + ')</span>' : "–";
+      const btRows = [
+        ["Early warning (2000+)", "early", S.bt.earlyAll],
+        ["Early warning (2007+)", "early", S.bt.early2007],
+        ["Confirmed (2000+)", "confirmed", S.bt.confAll],
+        ["Confirmed (2007+)", "confirmed", S.bt.conf2007]
+      ];
+      document.querySelector("#lp-bt tbody").innerHTML = btRows.map(([lab, lvl, o]) =>
+        '<tr><td><span class="lp-lvl ' + lvl + '" style="margin-right:6px">' + (lvl === "early" ? "Early" : "Confirmed") + '</span>' + esc(lab) + '</td>' +
+        '<td class="r b">' + o.count + '</td>' +
+        '<td class="r">' + fmtCell(o.f1m) + '</td>' +
+        '<td class="r">' + fmtCell(o.f3m) + '</td>' +
+        '<td class="r">' + fmtCell(o.f6m) + '</td>' +
+        '<td class="r' + (o.false3m != null && o.false3m >= 50 ? " neg" : "") + '">' + (o.false3m != null ? o.false3m.toFixed(1) + "%" : "–") + '</td></tr>'
+      ).join("");
+      renderSignalTable();
 
       // Episodes table
       document.querySelector("#lp-ep tbody").innerHTML = C.episodes.map((e, i) =>
@@ -1885,12 +2075,7 @@
           interaction: { mode: "index", intersect: false },
           plugins: {
             legend: { labels: { color: "#e6edf3", boxWidth: 14, font: { size: 11.5 } } },
-            tooltip: {
-              callbacks: {
-                title: it => fdt(C.ytdDates[it[0].dataIndex]),
-                label: it => " " + it.dataset.label + ": " + pc(it.parsed.y)
-              }
-            }
+            tooltip: { callbacks: { title: it => fdt(C.ytdDates[it[0].dataIndex]), label: it => " " + it.dataset.label + ": " + pc(it.parsed.y) } }
           },
           scales: {
             x: { type: "time", time: { unit: "month" }, grid, ticks: Object.assign({ maxRotation: 0, autoSkip: true }, tk) },
@@ -1916,18 +2101,7 @@
           animation: false, maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: it => {
-                  const c = C.calYears[it.dataIndex];
-                  return [
-                    " Gap (L − P): " + pp(c.gap),
-                    " Lenders: " + pc(c.l),
-                    " Pipes: " + pc(c.p)
-                  ];
-                }
-              }
-            }
+            tooltip: { callbacks: { label: it => { const c = C.calYears[it.dataIndex]; return [" Gap (L − P): " + pp(c.gap), " Lenders: " + pc(c.l), " Pipes: " + pc(c.p)]; } } }
           },
           scales: {
             x: { grid: { display: false }, ticks: Object.assign({ maxRotation: 60, autoSkip: false, font: { size: 10 } }, tk) },
@@ -1937,30 +2111,31 @@
       }));
     }
 
-    // Wire buttons
-    document.getElementById("lp-def").onclick = () => {
-      activeL = new Set(defaultL); activeP = new Set(defaultP);
-      renderConstituents(); updateView();
-    };
-    document.getElementById("lp-bid").onclick = () => {
-      activeL = new Set(bidL); activeP = new Set(bidP);
-      renderConstituents(); updateView();
-    };
+    document.getElementById("lp-def").onclick = () => { activeL = new Set(defaultL); activeP = new Set(defaultP); renderConstituents(); updateView(); };
+    document.getElementById("lp-bid").onclick = () => { activeL = new Set(bidL); activeP = new Set(bidP); renderConstituents(); updateView(); };
     document.querySelectorAll("#lp-rng button").forEach(b => {
-      b.onclick = () => {
-        lpRange = b.dataset.r;
-        document.querySelectorAll("#lp-rng button").forEach(x => x.classList.toggle("on", x === b));
-        updateView();
-      };
+      b.onclick = () => { lpRange = b.dataset.r; document.querySelectorAll("#lp-rng button").forEach(x => x.classList.toggle("on", x === b)); updateView(); };
     });
+    document.querySelectorAll("#lp-sf button").forEach(b => {
+      b.onclick = () => { sigFilter = b.dataset.f; document.querySelectorAll("#lp-sf button").forEach(x => x.classList.toggle("on", x === b)); renderSignalTable(); };
+    });
+    document.querySelectorAll("#lp-sc button").forEach(b => {
+      b.onclick = () => { sigCut = b.dataset.c; document.querySelectorAll("#lp-sc button").forEach(x => x.classList.toggle("on", x === b)); renderSignalTable(); };
+    });
+    document.getElementById("lp-sig-csv").onclick = () => {
+      const C = lastCalc;
+      const rows = [["date", "level", "spread_3m_pp", "ma50_pp", "rel_1m_pp", "off_trough_pp", "trough_pp", "trough_date", "fwd_1m_pp", "fwd_3m_pp", "fwd_6m_pp"]];
+      C.sig.signals.forEach(x => rows.push([x.date, x.level, x.sp3m.toFixed(2), x.ma50.toFixed(2), x.sp1m.toFixed(2), x.offTrough.toFixed(2), x.trough.toFixed(2), x.troughDate || "", x.fwd1m != null ? x.fwd1m.toFixed(2) : "", x.fwd3m != null ? x.fwd3m.toFixed(2) : "", x.fwd6m != null ? x.fwd6m.toFixed(2) : ""]));
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n") + "\n"], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "lenders-vs-pipes-turn-signals.csv"; document.body.appendChild(a); a.click(); a.remove();
+    };
     document.getElementById("lp-csv").onclick = () => {
       const C = lastCalc;
-      const rows = [["date", "lenders_3m_pct", "pipes_3m_pct", "spread_3m_pp", "active_lenders", "active_pipes"]];
+      const rows = [["date", "lenders_3m_pct", "pipes_3m_pct", "spread_3m_pp", "ma50_pp", "rel_1m_pp", "active_lenders", "active_pipes"]];
       for (let i = dispIdx; i < n; i++) {
-        if (C.sp3m[i] != null) rows.push([dates[i], C.l3m[i].toFixed(3), C.p3m[i].toFixed(3), C.sp3m[i].toFixed(3), C.L.cnt[i], C.P.cnt[i]]);
+        if (C.sp3m[i] != null) rows.push([dates[i], C.l3m[i].toFixed(3), C.p3m[i].toFixed(3), C.sp3m[i].toFixed(3), C.sig.ma50[i] != null ? C.sig.ma50[i].toFixed(3) : "", C.sig.sp1m[i] != null ? C.sig.sp1m[i].toFixed(3) : "", C.L.cnt[i], C.P.cnt[i]]);
       }
-      const csv = rows.map(r => r.join(",")).join("\n") + "\n";
-      const blob = new Blob([csv], { type: "text/csv" });
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n") + "\n"], { type: "text/csv" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "lenders-vs-pipes-3m-spread.csv"; document.body.appendChild(a); a.click(); a.remove();
     };
 

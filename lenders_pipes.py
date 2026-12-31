@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CFG_PATH = ROOT / "data" / "lenders-pipes-baskets.json"
 OUT_PATH = ROOT / "data" / "lenders-pipes.json"
+SIG_PATH = ROOT / "data" / "lenders-pipes-signal.json"
 
 
 def yahoo_fetch(sym: str, start_iso: str):
@@ -129,6 +130,199 @@ def find_episodes(dates, spread, l3m, p3m, min_gap=126, top_n=10):
             "pipes_3m": round(p3m[i], 2) if p3m[i] is not None else None,
         })
     return out
+
+
+
+def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
+    """Zero-lookahead two-level Lender Turn signal + historical backtest.
+
+    Levels:
+      - Early warning: 21-day (1M) Lenders minus Pipes > 0 AND 63-day (3M) spread >= 10 pp above cycle trough.
+      - Confirmed: 3M spread closes above its 50-day SMA for 5 consecutive trading days following a prior below-MA50 period.
+    Trough: minimum 3M spread during the current below-MA50 cycle (starting from the 5-day below-MA50 reset stretch).
+    Reset rule:
+      - Confirmed resets to 'none' (re-armed) after 5 consecutive closes below the 50-day SMA.
+      - An unconfirmed Early warning resets to 'none' if the 3M spread falls below the 50-day SMA and makes a new cycle low below its prior trough.
+    Forward relative returns: measured strictly from close t to t+21 (1M), t+63 (3M), t+126 (6M) with zero lookahead.
+    """
+    n = len(dates)
+    sp_1m = [None] * n
+    for t in range(21, n):
+        if l_idx[t] and l_idx[t - 21] and p_idx[t] and p_idx[t - 21]:
+            sp_1m[t] = (l_idx[t] / l_idx[t - 21] - 1.0) * 100.0 - (p_idx[t] / p_idx[t - 21] - 1.0) * 100.0
+
+    ma50 = [None] * n
+    for t in range(49, n):
+        window = sp_3m[t - 49 : t + 1]
+        if all(v is not None for v in window):
+            ma50[t] = sum(window) / 50.0
+
+    disp_i = next((i for i, d in enumerate(dates) if d >= display_start), 0)
+
+    def fwd_rel(t, k):
+        if t + k >= n or not (l_idx[t] and l_idx[t + k] and p_idx[t] and p_idx[t + k]):
+            return None
+        return round((l_idx[t + k] / l_idx[t] - 1.0) * 100.0 - (p_idx[t + k] / p_idx[t] - 1.0) * 100.0, 2)
+
+    state = "none"
+    state_since = None
+    armed = False
+    below_streak = 0
+    above_streak = 0
+    trough = math.inf
+    trough_date = None
+    signals = []
+
+    for t in range(disp_i, n):
+        s3, m5, s1 = sp_3m[t], ma50[t], sp_1m[t]
+        if s3 is None or m5 is None or s1 is None:
+            continue
+        if s3 < m5:
+            below_streak += 1
+            above_streak = 0
+        else:
+            above_streak += 1
+            below_streak = 0
+
+        if state == "confirmed":
+            if below_streak >= 5:
+                state = "none"
+                state_since = None
+                armed = True
+                trough = math.inf
+                trough_date = None
+                for k in range(t - below_streak + 1, t + 1):
+                    if sp_3m[k] < trough:
+                        trough = sp_3m[k]
+                        trough_date = dates[k]
+            continue
+
+        if not armed:
+            if below_streak >= 5:
+                armed = True
+                trough = math.inf
+                trough_date = None
+                for k in range(t - below_streak + 1, t + 1):
+                    if sp_3m[k] < trough:
+                        trough = sp_3m[k]
+                        trough_date = dates[k]
+            continue
+
+        if state == "early" and s3 < m5 and s3 < trough:
+            state = "none"
+            state_since = None
+
+        if s3 < trough:
+            trough = s3
+            trough_date = dates[t]
+
+        if above_streak >= 5:
+            state = "confirmed"
+            state_since = dates[t]
+            armed = False
+            signals.append({
+                "level": "confirmed",
+                "date": dates[t],
+                "spread_3m": round(s3, 2),
+                "ma50": round(m5, 2),
+                "rel_1m": round(s1, 2),
+                "off_trough": round(s3 - trough, 2),
+                "trough": round(trough, 2),
+                "trough_date": trough_date,
+                "fwd_1m": fwd_rel(t, 21),
+                "fwd_3m": fwd_rel(t, 63),
+                "fwd_6m": fwd_rel(t, 126),
+            })
+            continue
+
+        if state == "none" and s1 > 0 and (s3 - trough) >= 10.0:
+            state = "early"
+            state_since = dates[t]
+            signals.append({
+                "level": "early",
+                "date": dates[t],
+                "spread_3m": round(s3, 2),
+                "ma50": round(m5, 2),
+                "rel_1m": round(s1, 2),
+                "off_trough": round(s3 - trough, 2),
+                "trough": round(trough, 2),
+                "trough_date": trough_date,
+                "fwd_1m": fwd_rel(t, 21),
+                "fwd_3m": fwd_rel(t, 63),
+                "fwd_6m": fwd_rel(t, 126),
+            })
+
+    def summarize(sub):
+        def st(vals):
+            if not vals:
+                return {"n": 0, "median": None, "avg": None, "hit_rate": None}
+            s = sorted(vals)
+            m = s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2.0
+            return {
+                "n": len(s),
+                "median": round(m, 2),
+                "avg": round(sum(s) / len(s), 2),
+                "hit_rate": round(100.0 * sum(1 for v in s if v > 0) / len(s), 1),
+            }
+        v1 = [x["fwd_1m"] for x in sub if x["fwd_1m"] is not None]
+        v3 = [x["fwd_3m"] for x in sub if x["fwd_3m"] is not None]
+        v6 = [x["fwd_6m"] for x in sub if x["fwd_6m"] is not None]
+        false_3m = round(100.0 * sum(1 for v in v3 if v < 0) / len(v3), 1) if v3 else None
+        return {
+            "count": len(sub),
+            "fwd_1m": st(v1),
+            "fwd_3m": st(v3),
+            "fwd_6m": st(v6),
+            "false_rate_3m": false_3m,
+        }
+
+    last = n - 1
+    cur_s3 = round(sp_3m[last], 2) if sp_3m[last] is not None else None
+    cur_m5 = round(ma50[last], 2) if ma50[last] is not None else None
+    cur_s1 = round(sp_1m[last], 2) if sp_1m[last] is not None else None
+    cur_tr = round(trough, 2) if math.isfinite(trough) else None
+    off_tr = round(cur_s3 - cur_tr, 2) if (cur_s3 is not None and cur_tr is not None) else None
+    label = (
+        f"Confirmed (since {state_since})" if state == "confirmed"
+        else f"Early warning (since {state_since})" if state == "early"
+        else "No signal"
+    )
+    last_early = next((x for x in reversed(signals) if x["level"] == "early"), None)
+    last_conf = next((x for x in reversed(signals) if x["level"] == "confirmed"), None)
+
+    backtest = {
+        "early_all": summarize([x for x in signals if x["level"] == "early"]),
+        "early_2007": summarize([x for x in signals if x["level"] == "early" and x["date"] >= "2007-01-01"]),
+        "confirmed_all": summarize([x for x in signals if x["level"] == "confirmed"]),
+        "confirmed_2007": summarize([x for x in signals if x["level"] == "confirmed" and x["date"] >= "2007-01-01"]),
+    }
+
+    conditions = {
+        "spread_3m_pp": cur_s3,
+        "ma50_pp": cur_m5,
+        "spread_vs_ma50_pp": round(cur_s3 - cur_m5, 2) if (cur_s3 is not None and cur_m5 is not None) else None,
+        "rel_1m_pp": cur_s1,
+        "rel_1m_met": bool(cur_s1 is not None and cur_s1 > 0),
+        "trough_3m_pp": cur_tr,
+        "trough_date": trough_date,
+        "off_trough_pp": off_tr,
+        "off_trough_met": bool(off_tr is not None and off_tr >= 10.0),
+        "above_ma50_streak": above_streak,
+        "above_ma50_needed": 5,
+        "below_ma50_streak": below_streak,
+        "confirmed_met": state == "confirmed",
+    }
+
+    return {
+        "state": state,
+        "label": label,
+        "since": state_since,
+        "armed": armed,
+        "conditions": conditions,
+        "last_signals": {"early": last_early, "confirmed": last_conf},
+        "backtest": backtest,
+        "signals": signals,
+    }
 
 
 def main():
@@ -315,6 +509,7 @@ def main():
         return out
 
     ytd_row = next((r for r in cal_years if r["year"] == cur_year), None)
+    turn_sig = compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start=display_start)
 
     out = {
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
@@ -341,11 +536,33 @@ def main():
             "episodes": episodes,
             "calendar_years": cal_years,
         },
+        "signal": turn_sig,
         "dates": dates,
         "prices": compact_prices,
     }
 
     OUT_PATH.write_text(json.dumps(out, separators=(",", ":")))
+    c = turn_sig["conditions"]
+    summary_line = (
+        f"{turn_sig['label']} · 1M rel: {c['rel_1m_pp']:+.1f} pp (needs >0); "
+        f"off trough: {c['off_trough_pp']:+.1f} pp (needs >=10); "
+        f"above 50D MA: {c['above_ma50_streak']}/{c['above_ma50_needed']} days"
+        if (c["rel_1m_pp"] is not None and c["off_trough_pp"] is not None) else turn_sig["label"]
+    )
+    sig_out = {
+        "generated": out["generated"],
+        "asof": asof,
+        "latest_is_intraday": intraday,
+        "state": turn_sig["state"],
+        "label": turn_sig["label"],
+        "since": turn_sig["since"],
+        "armed": turn_sig["armed"],
+        "conditions": c,
+        "last_signals": turn_sig["last_signals"],
+        "summary_line": summary_line,
+    }
+    SIG_PATH.write_text(json.dumps(sig_out, indent=2) + "\n")
+    print(f"Wrote {SIG_PATH} · {summary_line}")
     size_kb = OUT_PATH.stat().st_size / 1024
     print(f"Wrote {OUT_PATH} ({size_kb:.1f} KB) · asof {asof} · {len(l_syms)} lenders, {len(p_syms)} pipes")
     print(f"Current 3M ({win}d): Lenders {out['summary']['lenders_3m']:+.2f}%, Pipes {out['summary']['pipes_3m']:+.2f}%, Spread {out['summary']['spread_3m']:+.2f} pp (pctile {pctile_all:.1f}%, rank {rank_all}/{len(valid_spreads)})")
