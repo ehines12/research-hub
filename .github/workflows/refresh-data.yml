@@ -119,6 +119,12 @@ jobs:
         run: |
           python3 kre_iwm.py || echo "::warning::KRE vs IWM episodes refresh failed; previous data/kre-iwm.json kept"
 
+      - name: Lenders vs. Pipes 3-month return spread (warn-only)
+        # Reads data/lenders-pipes-baskets.json; fetches Yahoo Finance adjusted closes and rebuilds data/lenders-pipes.json
+        continue-on-error: true
+        run: |
+          python3 lenders_pipes.py || echo "::warning::Lenders vs Pipes refresh failed; previous data/lenders-pipes.json kept"
+
       - name: Commit data if changed
         run: |
           git add data/*.json data/*.json.gz data/*-history.csv data/*-quarterly.csv data/*-quarterly.xlsx data/*-growth5y.csv data/*-growth5y.xlsx data/company-*.xlsx data/bank-ma*.xlsx companies/raw/evr_raw.json companies/raw/hli_raw.json companies/raw/laz_raw.json companies/raw/laz_monthly_raw.json

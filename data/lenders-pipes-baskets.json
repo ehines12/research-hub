@@ -1,0 +1,210 @@
+{
+  "description": "Custom equal-weight baskets for the Lenders vs. Pipes study (inspired by Bid on Substack). Edit tickers in lenders or pipes and re-run lenders_pipes.py (or wait for the next scheduled refresh).",
+  "start_date": "1999-09-01",
+  "display_start": "2000-01-01",
+  "rolling_days": 63,
+  "lenders": [
+    {
+      "ticker": "JPM",
+      "name": "JPMorgan Chase",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "BAC",
+      "name": "Bank of America",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "WFC",
+      "name": "Wells Fargo",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "C",
+      "name": "Citigroup",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "USB",
+      "name": "U.S. Bancorp",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "PNC",
+      "name": "PNC Financial",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "TFC",
+      "name": "Truist Financial",
+      "group": "Large Banks"
+    },
+    {
+      "ticker": "KEY",
+      "name": "KeyCorp",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "FHN",
+      "name": "First Horizon",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "ZION",
+      "name": "Zions Bancorp",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "FITB",
+      "name": "Fifth Third Bancorp",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "RF",
+      "name": "Regions Financial",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "HBAN",
+      "name": "Huntington Bancshares",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "CFG",
+      "name": "Citizens Financial",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "MTB",
+      "name": "M&T Bank",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "EWBC",
+      "name": "East West Bancorp",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "WAL",
+      "name": "Western Alliance",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "WTFC",
+      "name": "Wintrust Financial",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "CFR",
+      "name": "Cullen/Frost Bankers",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "SSB",
+      "name": "SouthState Corp",
+      "group": "Regional Banks"
+    },
+    {
+      "ticker": "AXP",
+      "name": "American Express",
+      "group": "Consumer Finance"
+    },
+    {
+      "ticker": "COF",
+      "name": "Capital One",
+      "group": "Consumer Finance"
+    },
+    {
+      "ticker": "SYF",
+      "name": "Synchrony Financial",
+      "group": "Consumer Finance"
+    },
+    {
+      "ticker": "ALLY",
+      "name": "Ally Financial",
+      "group": "Consumer Finance"
+    },
+    {
+      "ticker": "SLM",
+      "name": "SLM Corp (Sallie Mae)",
+      "group": "Consumer Finance"
+    },
+    {
+      "ticker": "OMF",
+      "name": "OneMain Holdings",
+      "group": "Consumer Finance"
+    }
+  ],
+  "pipes": [
+    {
+      "ticker": "CME",
+      "name": "CME Group",
+      "group": "Exchanges"
+    },
+    {
+      "ticker": "ICE",
+      "name": "Intercontinental Exchange",
+      "group": "Exchanges"
+    },
+    {
+      "ticker": "NDAQ",
+      "name": "Nasdaq",
+      "group": "Exchanges"
+    },
+    {
+      "ticker": "CBOE",
+      "name": "Cboe Global Markets",
+      "group": "Exchanges"
+    },
+    {
+      "ticker": "TW",
+      "name": "Tradeweb Markets",
+      "group": "Exchanges"
+    },
+    {
+      "ticker": "V",
+      "name": "Visa",
+      "group": "Payment Networks"
+    },
+    {
+      "ticker": "MA",
+      "name": "Mastercard",
+      "group": "Payment Networks"
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P Global",
+      "group": "Data & Analytics"
+    },
+    {
+      "ticker": "MCO",
+      "name": "Moody's",
+      "group": "Data & Analytics"
+    },
+    {
+      "ticker": "FICO",
+      "name": "Fair Isaac (FICO)",
+      "group": "Data & Analytics"
+    },
+    {
+      "ticker": "MSCI",
+      "name": "MSCI",
+      "group": "Data & Analytics"
+    },
+    {
+      "ticker": "FDS",
+      "name": "FactSet Research",
+      "group": "Data & Analytics"
+    },
+    {
+      "ticker": "MORN",
+      "name": "Morningstar",
+      "group": "Data & Analytics"
+    },
+    {
+      "ticker": "VRSK",
+      "name": "Verisk Analytics",
+      "group": "Data & Analytics"
+    }
+  ]
+}

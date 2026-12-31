@@ -72,6 +72,14 @@
    "description": "KRE/IWM ratio (Yahoo Finance adjusted closes) with each relative drawdown episode overlaid from its peak, ranked by depth against the current one, averages and 10-year percentile context."
   },
   {
+   "id": "lenders-pipes",
+   "title": "Lenders vs. Pipes",
+   "icon": "chart",
+   "status": "live",
+   "tagline": "Trailing 3-month return spread: equal-weight US banks & consumer lenders vs. exchanges, payment networks & data",
+   "description": "Daily rolling 3-month (63 trading days) total return spread between customizable equal-weight baskets of US Lenders and financial Pipes back to 2000, with extreme historical episodes, YTD cumulative performance, calendar-year gaps, and live client-side constituent toggles. Inspired by Bid's Substack study."
+  },
+  {
    "id": "guidance-tracker",
    "title": "Guidance Tracker",
    "icon": "target",

@@ -81,6 +81,7 @@
       if (area.id === "companies") return sub ? companiesPage(sub) : companiesHome();
       if (area.id === "bank-ma") return bankMA(area);
       if (area.id === "kre-iwm") return kreIwm(area);
+      if (area.id === "lenders-pipes") return lendersPipes(area);
       if (area.id === "guidance-tracker") return guidanceTracker(area, sub);
       if (area.status === "live") return dashboard(area);
       return soon(area);
@@ -1516,6 +1517,455 @@
       { label: "Month-end AUM", data: M.map(w => w.aum_bn), borderColor: COLORS[1], borderWidth: 2, pointRadius: 0 }] },
       options: { animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { x: { grid: g, ticks: Object.assign({ maxTicksLimit: 8, maxRotation: 0 }, tk) }, y: { grid: g, ticks: tk } },
         plugins: { legend: { display: false } } } }));
+  }
+
+
+  // ---- Lenders vs. Pipes: 3-Month Rolling Spread Study (data/lenders-pipes.json, built by lenders_pipes.py) ----
+  async function lendersPipes(area) {
+    const D = await load("lenders-pipes");
+    document.title = area.title + " · Research Hub";
+    stamp.textContent = "Data last updated " + fmtTime(D.generated.replace(" ", "T") + ":00Z") + " · prices through " + fmtDate(D.asof) + (D.latest_is_intraday ? " (intraday)" : " close");
+
+    const fdt = s => new Date(s + "T00:00:00Z").toLocaleString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+    const pc = (v, d) => v == null ? "–" : (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%";
+    const pp = (v, d) => v == null ? "–" : (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + " pp";
+    const sc = v => v == null ? "" : v < 0 ? " neg" : v > 0 ? " pos" : "";
+    const ord = n => { n = Math.round(n); const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+
+    const dates = D.dates, n = dates.length, win = D.rolling_days || 63;
+    const dispStart = D.display_start || "2000-01-01";
+    const dispIdx = Math.max(0, dates.findIndex(d => d >= dispStart));
+    const curYear = parseInt(D.asof.slice(0, 4), 10);
+
+    // Pre-expand daily returns per ticker for instant client-side recomputation
+    const allMeta = { lenders: D.baskets.lenders, pipes: D.baskets.pipes };
+    const dailyRet = {};
+    for (const sym of Object.keys(D.prices)) {
+      const obj = D.prices[sym], s = obj.s, p = obj.p;
+      const r = new Float64Array(n);
+      r.fill(NaN);
+      for (let k = 1; k < p.length; k++) {
+        const p0 = p[k - 1], p1 = p[k];
+        if (p0 != null && p1 != null && p0 > 0) r[s + k] = p1 / p0 - 1;
+      }
+      dailyRet[sym] = r;
+    }
+
+    const defaultL = allMeta.lenders.map(x => x.ticker);
+    const defaultP = allMeta.pipes.map(x => x.ticker);
+    const bidL = ["JPM", "BAC", "WFC", "KEY", "FHN", "ZION", "AXP", "COF", "SYF"].filter(t => dailyRet[t]);
+    const bidP = ["CME", "ICE", "NDAQ", "V", "MA", "SPGI", "MCO", "FICO"].filter(t => dailyRet[t]);
+
+    let activeL = new Set(defaultL);
+    let activeP = new Set(defaultP);
+    let lpRange = "Max";
+    let lastCalc = null;
+
+    function buildIndex(syms) {
+      const idx = new Float64Array(n);
+      const cnt = new Int16Array(n);
+      idx.fill(NaN);
+      const arrs = syms.map(s => dailyRet[s]).filter(Boolean);
+      if (!arrs.length) return { idx, cnt };
+      let level = 100.0;
+      idx[0] = level;
+      for (let t = 1; t < n; t++) {
+        let sum = 0, c = 0;
+        for (let k = 0; k < arrs.length; k++) {
+          const v = arrs[k][t];
+          if (v === v) { sum += v; c++; }
+        }
+        if (c > 0) {
+          level *= (1 + sum / c);
+          cnt[t] = c;
+        }
+        idx[t] = level;
+      }
+      return { idx, cnt };
+    }
+
+    function tagEpisode(d) {
+      if (d >= "2026-09-01") return "2026 Lender Sell-Off";
+      if (d >= "2023-03-01" && d <= "2023-07-31") return "2023 SVB / Regional Bank Crisis";
+      if (d >= "2020-02-15" && d <= "2020-08-31") return "2020 COVID Shock";
+      if (d >= "2018-10-01" && d <= "2019-02-28") return "2018 Q4 Sell-Off";
+      if (d >= "2016-01-01" && d <= "2016-07-31") return "2016 Energy / Rate Scare";
+      if (d >= "2011-06-01" && d <= "2012-01-31") return "2011 Euro Sovereign Debt";
+      if (d >= "2008-09-01" && d <= "2009-06-30") return "2008–09 Global Financial Crisis";
+      if (d >= "2008-01-01" && d < "2008-09-01") return "2008 Bear Stearns / Pre-Lehman";
+      if (d >= "2007-06-01" && d < "2008-01-01") return "2007 Subprime Onset";
+      if (d >= "2000-01-01" && d <= "2000-06-30") return "2000 Early-Cycle (thin Pipes n)";
+      return "Historical sell-off";
+    }
+
+    function recompute() {
+      const lSyms = defaultL.filter(t => activeL.has(t));
+      const pSyms = defaultP.filter(t => activeP.has(t));
+      const L = buildIndex(lSyms), P = buildIndex(pSyms);
+      const l3m = new Array(n).fill(null), p3m = new Array(n).fill(null), sp3m = new Array(n).fill(null);
+      for (let i = win; i < n; i++) {
+        if (L.idx[i] === L.idx[i] && L.idx[i - win] > 0 && P.idx[i] === P.idx[i] && P.idx[i - win] > 0 && L.cnt[i] > 0 && P.cnt[i] > 0) {
+          l3m[i] = (L.idx[i] / L.idx[i - win] - 1) * 100;
+          p3m[i] = (P.idx[i] / P.idx[i - win] - 1) * 100;
+          sp3m[i] = l3m[i] - p3m[i];
+        }
+      }
+
+      const validAll = [];
+      const valid2007 = [];
+      for (let i = dispIdx; i < n; i++) {
+        if (sp3m[i] != null) {
+          validAll.push([sp3m[i], i]);
+          if (dates[i] >= "2007-01-01") valid2007.push(sp3m[i]);
+        }
+      }
+      const curSp = sp3m[n - 1], curL = l3m[n - 1], curP = p3m[n - 1];
+      const pctAll = curSp != null && validAll.length ? 100 * validAll.filter(x => x[0] <= curSp).length / validAll.length : null;
+      const rankAll = curSp != null && validAll.length ? validAll.filter(x => x[0] < curSp).length + 1 : null;
+      const pct2007 = curSp != null && valid2007.length ? 100 * valid2007.filter(v => v <= curSp).length / valid2007.length : null;
+
+      let dec18 = null;
+      for (let i = n - 1; i >= 0; i--) {
+        if (dates[i] <= "2026-12-18" && sp3m[i] != null) {
+          dec18 = { date: dates[i], l: l3m[i], p: p3m[i], sp: sp3m[i] };
+          break;
+        }
+      }
+
+      // Top 10 non-overlapping negative 3M spread troughs (>= 126 trading days apart)
+      const sorted = validAll.slice().sort((a, b) => a[0] - b[0]);
+      const episodes = [];
+      for (const [val, idx] of sorted) {
+        if (episodes.every(e => Math.abs(idx - e.idx) >= 126)) {
+          episodes.push({
+            idx, date: dates[idx], label: tagEpisode(dates[idx]),
+            sp: val, l: l3m[idx], p: p3m[idx], nl: L.cnt[idx], np: P.cnt[idx],
+            isCurrent: dates[idx].startsWith(String(curYear))
+          });
+          if (episodes.length >= 10) break;
+        }
+      }
+
+      // Calendar years & YTD daily series
+      const yrLast = {};
+      for (let i = 0; i < n; i++) yrLast[parseInt(dates[i].slice(0, 4), 10)] = i;
+      const calYears = [];
+      for (let y = parseInt(dispStart.slice(0, 4), 10); y <= curYear; y++) {
+        const pi = yrLast[y - 1], ei = yrLast[y];
+        if (pi != null && ei != null && L.idx[pi] > 0 && P.idx[pi] > 0 && L.cnt[ei] > 0 && P.cnt[ei] > 0) {
+          const lr = (L.idx[ei] / L.idx[pi] - 1) * 100;
+          const pr = (P.idx[ei] / P.idx[pi] - 1) * 100;
+          calYears.push({ year: y, ytd: y === curYear, l: lr, p: pr, gap: lr - pr });
+        }
+      }
+      const prevYrI = yrLast[curYear - 1];
+      const ytdDates = [], ytdL = [], ytdP = [];
+      if (prevYrI != null && L.idx[prevYrI] > 0 && P.idx[prevYrI] > 0) {
+        for (let i = prevYrI; i < n; i++) {
+          ytdDates.push(dates[i]);
+          ytdL.push((L.idx[i] / L.idx[prevYrI] - 1) * 100);
+          ytdP.push((P.idx[i] / P.idx[prevYrI] - 1) * 100);
+        }
+      }
+      const ytdRow = calYears.find(c => c.year === curYear) || null;
+      const ytdRank = ytdRow ? calYears.filter(c => c.gap < ytdRow.gap).length + 1 : null;
+
+      return {
+        lSyms, pSyms, L, P, l3m, p3m, sp3m, curSp, curL, curP,
+        pctAll, rankAll, nObs: validAll.length, pct2007, dec18,
+        episodes, calYears, ytdDates, ytdL, ytdP, ytdRow, ytdRank
+      };
+    }
+
+    const bidUrl = "https://readbid.substack.com/p/the-great-lender-sell-off-of-2026";
+    const bidUrl2 = "https://readbid.substack.com/p/the-2-dataexchange-stocks-i-own-the";
+    const srcHtml = 'Yahoo Finance daily dividend- and split-adjusted closes · inspired by <a href="' + bidUrl + '" target="_blank" rel="noopener noreferrer">Bid on Substack</a>';
+
+    app.innerHTML =
+      '<h1>Lenders vs. Pipes: 3-Month Return Spread</h1>' +
+      '<p class="sub">Trailing 3-month (' + win + ' trading days) equal-weight total return spread between US <b>Lenders</b> (large/regional banks &amp; consumer finance) and <b>Pipes</b> (exchanges, payment networks &amp; data providers), back to 2000. All returns, spreads, percentiles and episodes are calculations (calc). Toggle any constituent below to recompute live, or edit <code>' + esc(D.config_path) + '</code> to change the default baskets.</p>' +
+      '<div class="kpis sec" id="lp-kpis"></div>' +
+      '<div class="lp-bar">' +
+        '<div class="lp-presets">' +
+          '<button class="btn sm" id="lp-def">Default (' + defaultL.length + 'L / ' + defaultP.length + 'P)</button>' +
+          '<button class="btn sm" id="lp-bid">Bid&apos;s 17 Named (' + bidL.length + 'L / ' + bidP.length + 'P)</button>' +
+          '<span class="lp-pill" id="lp-status"></span>' +
+        '</div>' +
+        '<div class="seg" id="lp-rng">' +
+          '<button data-r="3Y">3Y</button><button data-r="10Y">10Y</button><button data-r="2007">Since 2007</button><button data-r="Max" class="on">Max (2000+)</button>' +
+        '</div>' +
+      '</div>' +
+      '<h2>Rolling 3-month spread: Lenders minus Pipes <span class="hint">' + win + '-trading-day total return spread (pp) · dashed white line = current level (calc)</span></h2>' +
+      '<div class="panel full"><div class="cv" style="height:380px"><canvas id="lp-c1"></canvas></div><div class="src">Source: ' + srcHtml + '. Daily-rebalanced equal-weight total-return baskets (calc).</div></div>' +
+      '<h2>Most extreme 3-month sell-off episodes <span class="hint">deepest non-overlapping troughs (&ge;126 trading days apart) since 2000 (calc)</span></h2>' +
+      '<div class="qbar"><div class="gtg"></div><div class="qdl"><button class="btn sm" id="lp-csv">Download daily 3M CSV</button></div></div>' +
+      '<div class="qwrap"><table class="sumtbl kie" id="lp-ep"><thead><tr><th class="r">Rank</th><th>Trough date</th><th>Episode</th><th class="r">3M Spread (calc)</th><th class="r">Lenders 3M (calc)</th><th class="r">Pipes 3M (calc)</th><th class="r">Active (L / P)</th></tr></thead><tbody></tbody></table></div>' +
+      '<h2>YTD ' + curYear + ' &amp; calendar-year gap history <span class="hint">secondary view tying back to annual performance · equal-weight total returns (calc)</span></h2>' +
+      '<div class="lp-grid2">' +
+        '<div class="panel"><h3 style="margin:0 0 8px;font-size:14px">YTD ' + curYear + ' cumulative performance <span class="hint">rebased to 0% at prior year-end</span></h3><div class="cv" style="height:300px"><canvas id="lp-c2"></canvas></div></div>' +
+        '<div class="panel"><h3 style="margin:0 0 8px;font-size:14px">Calendar-year gap: Lenders &minus; Pipes <span class="hint">2000–' + curYear + ' (pp, calc)</span></h3><div class="cv" style="height:300px"><canvas id="lp-c3"></canvas></div></div>' +
+      '</div>' +
+      '<h2>Basket constituents <span class="hint">uncheck any ticker to exclude it and recompute all charts &amp; stats live in the browser</span></h2>' +
+      '<div class="lp-grid2" id="lp-const"></div>' +
+      '<h2>Methodology &amp; attribution</h2>' +
+      '<div class="panel full"><div class="pnote" style="margin-top:0">' +
+        '<b>Credit &amp; tie-back to Bid:</b> Inspired by <a href="' + bidUrl + '" target="_blank" rel="noopener noreferrer">Bid&apos;s "The Great Lender Sell-Off of 2026"</a> (Substack, Dec 23, 2026; see also Bid&apos;s <a href="' + bidUrl2 + '" target="_blank" rel="noopener noreferrer">earlier financials universe post</a>). Bid reported that as of Dec 18, 2026, Lenders were down ~15% and Pipes up ~14% over the prior 3 months (~29 pp gap, wider than all but 6 of 989 weeks since 2007). Because Bid&apos;s full ~137-name lender universe is behind a paywall, this page uses a transparent, customizable liquid US-listed proxy (' + defaultL.length + ' Lenders, ' + defaultP.length + ' Pipes) plus a one-click preset for the 17 example tickers Bid named.<br><br>' +
+        '<b>Calculation (calc):</b> Daily dividend- and split-adjusted closes from Yahoo Finance. Each basket is a daily-rebalanced equal-weight total-return index (daily basket return = simple average of constituent daily returns for active names on that date). Trailing 3-month return uses ' + win + ' trading sessions; spread = Lenders &minus; Pipes (percentage points).<br><br>' +
+        '<b>Key choices &amp; caveats:</b> (1) <b>American Express (AXP)</b> is placed in Lenders (Consumer Finance) to match Bid&apos;s classification; uncheck AXP above to test excluding it. (2) <b>Survivorship bias:</b> Using current liquid US-listed stocks omits historically acquired or failed lenders (e.g., Lehman, Bear Stearns, WaMu, SIVB, FRC, DFS), so historical crisis lender drawdowns (2008–09, 2023) are likely understated vs. a point-in-time universe. (3) <b>Early-2000s Pipes breadth:</b> Only 4 default Pipes names (SPGI, MCO, FICO, FDS) traded in 2000 prior to CME (2002), NDAQ (2002), ICE (2005), MA (2006), MSCI (2007), V (2008), CBOE (2010), and TW (2019) IPOs; check the "Active (L / P)" column and use "Since 2007" for broader Pipes coverage.<br><br>' +
+        '<b>Customizing permanently:</b> Edit <code>' + esc(D.config_path) + '</code> in the repository (add or remove tickers in <code>lenders</code> or <code>pipes</code>) and re-run <code>python3 lenders_pipes.py</code> or let the weekday GitHub Actions refresh rebuild <code>data/lenders-pipes.json</code>.' +
+      '</div></div>';
+
+    function renderConstituents() {
+      const box = document.getElementById("lp-const");
+      function renderSide(side, title, list, activeSet) {
+        const groups = Array.from(new Set(list.map(x => x.group)));
+        const gBtns = groups.map(g => '<button class="lp-gbtn" data-side="' + side + '" data-grp="' + esc(g) + '">' + esc(g) + '</button>').join("") +
+          '<button class="lp-gbtn" data-side="' + side + '" data-all="1">All</button>';
+        const rows = list.map(x => {
+          const on = activeSet.has(x.ticker);
+          return '<tr class="' + (on ? "" : "off") + '">' +
+            '<td><input type="checkbox" data-side="' + side + '" data-t="' + esc(x.ticker) + '"' + (on ? " checked" : "") + '></td>' +
+            '<td><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(x.ticker) + '/" target="_blank" rel="noopener noreferrer">' + esc(x.ticker) + '</a></td>' +
+            '<td>' + esc(x.name) + '</td>' +
+            '<td class="flat">' + esc(x.group) + '</td>' +
+            '<td class="r' + sc(x.ret_3m) + '">' + pc(x.ret_3m) + '</td>' +
+            '<td class="r' + sc(x.ret_ytd) + '">' + pc(x.ret_ytd) + '</td>' +
+          '</tr>';
+        }).join("");
+        return '<div class="lp-const"><div class="lp-const-hd"><h3>' + title + ' <span class="hint">(' + activeSet.size + ' / ' + list.length + ' active)</span></h3></div>' +
+          '<div class="lp-grp-bar">' + gBtns + '</div>' +
+          '<table class="lp-tbl"><thead><tr><th></th><th>Ticker</th><th>Name</th><th>Group</th><th class="r">3M (calc)</th><th class="r">YTD (calc)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }
+      box.innerHTML = renderSide("lenders", "Lenders", allMeta.lenders, activeL) + renderSide("pipes", "Pipes", allMeta.pipes, activeP);
+
+      box.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.onchange = () => {
+          const set = cb.dataset.side === "lenders" ? activeL : activeP;
+          if (cb.checked) set.add(cb.dataset.t); else if (set.size > 1) set.delete(cb.dataset.t); else { cb.checked = true; return; }
+          cb.closest("tr").classList.toggle("off", !cb.checked);
+          updateView();
+        };
+      });
+      box.querySelectorAll(".lp-gbtn").forEach(btn => {
+        btn.onclick = () => {
+          const side = btn.dataset.side, list = allMeta[side], set = side === "lenders" ? activeL : activeP;
+          if (btn.dataset.all) {
+            list.forEach(x => set.add(x.ticker));
+          } else {
+            const gTickers = list.filter(x => x.group === btn.dataset.grp).map(x => x.ticker);
+            const allOn = gTickers.every(t => set.has(t));
+            if (allOn && set.size > gTickers.length) gTickers.forEach(t => set.delete(t));
+            else gTickers.forEach(t => set.add(t));
+          }
+          renderConstituents();
+          updateView();
+        };
+      });
+    }
+
+    function updateView() {
+      destroy();
+      const C = lastCalc = recompute();
+      const isDefault = C.lSyms.length === defaultL.length && C.pSyms.length === defaultP.length;
+      const stEl = document.getElementById("lp-status");
+      stEl.textContent = (isDefault ? "Default basket: " : "Custom basket: ") + C.lSyms.length + " Lenders · " + C.pSyms.length + " Pipes";
+      stEl.className = "lp-pill" + (isDefault ? "" : " custom");
+
+      // KPIs
+      const card = (t, v, d, c) => '<div class="kpi"><div class="t" title="' + esc(t) + '">' + t + '</div><div class="v' + (c || "") + '">' + v + '</div><div class="d">' + d + '</div></div>';
+      document.getElementById("lp-kpis").innerHTML =
+        card("3M Spread: Lenders − Pipes (calc)", pp(C.curSp), "Lenders " + pc(C.curL) + " · Pipes " + pc(C.curP) + " · " + win + " trading days", sc(C.curSp)) +
+        card("Historical Percentile (calc)", C.pctAll != null ? ord(C.pctAll) : "–", "rank #" + (C.rankAll || "–") + " of " + C.nObs.toLocaleString() + " days (2000+) · " + (C.pct2007 != null ? ord(C.pct2007) : "–") + " since 2007") +
+        card("Dec 18, 2026 Check vs. Bid (calc)", C.dec18 ? pp(C.dec18.sp) : "–", C.dec18 ? "Lenders " + pc(C.dec18.l) + " · Pipes " + pc(C.dec18.p) + " (Bid: −15% / +14%, −29 pp)" : "n/a", C.dec18 ? sc(C.dec18.sp) : "") +
+        card("YTD " + curYear + " Gap (calc)", C.ytdRow ? pp(C.ytdRow.gap) : "–", C.ytdRow ? "Lenders " + pc(C.ytdRow.l) + " · Pipes " + pc(C.ytdRow.p) + " · #" + C.ytdRank + " worst of " + C.calYears.length + " yrs" : "n/a", C.ytdRow ? sc(C.ytdRow.gap) : "");
+
+      const grid = { color: "rgba(139,155,176,.14)" }, tk = { color: "#8b9bb0", font: { size: 11 } };
+
+      // Chart 1: Rolling 3M Spread
+      let minDate = dispStart;
+      if (lpRange === "2007") minDate = "2007-01-01";
+      else if (lpRange === "10Y") minDate = (curYear - 10) + D.asof.slice(4);
+      else if (lpRange === "3Y") minDate = (curYear - 3) + D.asof.slice(4);
+      const pts1 = [], meta1 = [];
+      for (let i = dispIdx; i < n; i++) {
+        if (dates[i] >= minDate && C.sp3m[i] != null) {
+          pts1.push({ x: new Date(dates[i] + "T00:00:00Z").getTime(), y: C.sp3m[i] });
+          meta1.push(i);
+        }
+      }
+      const refLines = {
+        id: "lpRef",
+        afterDatasetsDraw(ch) {
+          const ctx = ch.ctx, a = ch.chartArea, sy = ch.scales.y;
+          ctx.save();
+          // zero line
+          const y0 = sy.getPixelForValue(0);
+          if (y0 >= a.top && y0 <= a.bottom) {
+            ctx.strokeStyle = "rgba(230,237,243,.35)"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.left, y0); ctx.lineTo(a.right, y0); ctx.stroke();
+          }
+          // current spread dashed line
+          if (C.curSp != null) {
+            const yc = sy.getPixelForValue(C.curSp);
+            if (yc >= a.top && yc <= a.bottom) {
+              ctx.setLineDash([5, 4]); ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.moveTo(a.left, yc); ctx.lineTo(a.right, yc); ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.fillStyle = "#e6edf3"; ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "right";
+              ctx.fillText("Now: " + pp(C.curSp), a.right - 6, yc - 5);
+            }
+          }
+          ctx.restore();
+        }
+      };
+      charts.push(new Chart(document.getElementById("lp-c1"), {
+        type: "line",
+        data: {
+          datasets: [{
+            label: "3M Spread (Lenders − Pipes)",
+            data: pts1,
+            borderColor: "#4ea1ff",
+            borderWidth: 1.4,
+            pointRadius: 0,
+            tension: 0,
+            fill: { target: { value: 0 }, above: "rgba(63,185,80,.14)", below: "rgba(248,81,73,.18)" }
+          }]
+        },
+        plugins: [refLines],
+        options: {
+          animation: false, maintainAspectRatio: false, parsing: false, normalized: true,
+          interaction: { mode: "nearest", axis: "x", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: it => fdt(dates[meta1[it[0].dataIndex]]),
+                label: it => {
+                  const idx = meta1[it.dataIndex];
+                  return [
+                    " Spread (L − P): " + pp(C.sp3m[idx]),
+                    " Lenders 3M: " + pc(C.l3m[idx]) + " (n=" + C.L.cnt[idx] + ")",
+                    " Pipes 3M: " + pc(C.p3m[idx]) + " (n=" + C.P.cnt[idx] + ")"
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: { type: "time", time: { unit: lpRange === "3Y" ? "quarter" : "year" }, grid, ticks: Object.assign({ maxRotation: 0, autoSkip: true }, tk) },
+            y: { grid, title: { display: true, text: "3M return spread (pp)", color: "#8b9bb0" }, ticks: Object.assign({ callback: v => (v > 0 ? "+" : "") + v + " pp" }, tk) }
+          }
+        }
+      }));
+
+      // Episodes table
+      document.querySelector("#lp-ep tbody").innerHTML = C.episodes.map((e, i) =>
+        '<tr class="' + (e.isCurrent ? "kcur" : "") + '">' +
+          '<td class="r">' + (i + 1) + '</td>' +
+          '<td class="b">' + fdt(e.date) + (e.isCurrent ? ' <span class="kcb">2026</span>' : "") + '</td>' +
+          '<td>' + esc(e.label) + '</td>' +
+          '<td class="r b' + sc(e.sp) + '">' + pp(e.sp) + '</td>' +
+          '<td class="r' + sc(e.l) + '">' + pc(e.l) + '</td>' +
+          '<td class="r' + sc(e.p) + '">' + pc(e.p) + '</td>' +
+          '<td class="r flat">' + e.nl + ' / ' + e.np + '</td>' +
+        '</tr>'
+      ).join("");
+
+      // Chart 2: YTD Cumulative Performance
+      charts.push(new Chart(document.getElementById("lp-c2"), {
+        type: "line",
+        data: {
+          datasets: [
+            { label: "Lenders (EW)", data: C.ytdDates.map((d, i) => ({ x: new Date(d + "T00:00:00Z").getTime(), y: C.ytdL[i] })), borderColor: "#f85149", borderWidth: 2, pointRadius: 0, tension: 0 },
+            { label: "Pipes (EW)", data: C.ytdDates.map((d, i) => ({ x: new Date(d + "T00:00:00Z").getTime(), y: C.ytdP[i] })), borderColor: "#3fb950", borderWidth: 2, pointRadius: 0, tension: 0 }
+          ]
+        },
+        options: {
+          animation: false, maintainAspectRatio: false, parsing: false, normalized: true,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { labels: { color: "#e6edf3", boxWidth: 14, font: { size: 11.5 } } },
+            tooltip: {
+              callbacks: {
+                title: it => fdt(C.ytdDates[it[0].dataIndex]),
+                label: it => " " + it.dataset.label + ": " + pc(it.parsed.y)
+              }
+            }
+          },
+          scales: {
+            x: { type: "time", time: { unit: "month" }, grid, ticks: Object.assign({ maxRotation: 0, autoSkip: true }, tk) },
+            y: { grid, ticks: Object.assign({ callback: v => (v > 0 ? "+" : "") + v + "%" }, tk) }
+          }
+        }
+      }));
+
+      // Chart 3: Calendar-Year Gap Bar Chart
+      charts.push(new Chart(document.getElementById("lp-c3"), {
+        type: "bar",
+        data: {
+          labels: C.calYears.map(c => c.ytd ? c.year + "*" : String(c.year)),
+          datasets: [{
+            label: "Annual Gap (Lenders − Pipes)",
+            data: C.calYears.map(c => c.gap),
+            backgroundColor: C.calYears.map(c => c.ytd ? "#4ea1ff" : (c.gap >= 0 ? "rgba(63,185,80,.78)" : "rgba(248,81,73,.78)")),
+            borderColor: C.calYears.map(c => c.ytd ? "#ffffff" : "transparent"),
+            borderWidth: C.calYears.map(c => c.ytd ? 1.5 : 0)
+          }]
+        },
+        options: {
+          animation: false, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: it => {
+                  const c = C.calYears[it.dataIndex];
+                  return [
+                    " Gap (L − P): " + pp(c.gap),
+                    " Lenders: " + pc(c.l),
+                    " Pipes: " + pc(c.p)
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: Object.assign({ maxRotation: 60, autoSkip: false, font: { size: 10 } }, tk) },
+            y: { grid, ticks: Object.assign({ callback: v => (v > 0 ? "+" : "") + v + " pp" }, tk) }
+          }
+        }
+      }));
+    }
+
+    // Wire buttons
+    document.getElementById("lp-def").onclick = () => {
+      activeL = new Set(defaultL); activeP = new Set(defaultP);
+      renderConstituents(); updateView();
+    };
+    document.getElementById("lp-bid").onclick = () => {
+      activeL = new Set(bidL); activeP = new Set(bidP);
+      renderConstituents(); updateView();
+    };
+    document.querySelectorAll("#lp-rng button").forEach(b => {
+      b.onclick = () => {
+        lpRange = b.dataset.r;
+        document.querySelectorAll("#lp-rng button").forEach(x => x.classList.toggle("on", x === b));
+        updateView();
+      };
+    });
+    document.getElementById("lp-csv").onclick = () => {
+      const C = lastCalc;
+      const rows = [["date", "lenders_3m_pct", "pipes_3m_pct", "spread_3m_pp", "active_lenders", "active_pipes"]];
+      for (let i = dispIdx; i < n; i++) {
+        if (C.sp3m[i] != null) rows.push([dates[i], C.l3m[i].toFixed(3), C.p3m[i].toFixed(3), C.sp3m[i].toFixed(3), C.L.cnt[i], C.P.cnt[i]]);
+      }
+      const csv = rows.map(r => r.join(",")).join("\n") + "\n";
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "lenders-vs-pipes-3m-spread.csv"; document.body.appendChild(a); a.click(); a.remove();
+    };
+
+    renderConstituents();
+    updateView();
   }
 
   window.addEventListener("hashchange", route);

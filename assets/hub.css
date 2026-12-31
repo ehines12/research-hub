@@ -161,3 +161,25 @@ table.qtbl td.gtw{white-space:normal;min-width:200px;max-width:340px;word-break:
 .kbarl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:0 4px 6px}
 .kleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:2px 16px;margin:10px 4px 4px}
 .kl{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--txt);font:inherit;font-size:12px;text-align:left;padding:3px 4px;border-radius:5px;cursor:pointer}.kl:hover{background:var(--panel2)}.kl.off{opacity:.4}.kl b{font-weight:600}.kl svg{flex:none}
+
+/* lenders vs pipes */
+.lp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 12px}
+.lp-bar .lp-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lp-pill{font-size:12px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.lp-pill.custom{border-color:var(--acc);color:var(--acc)}
+.lp-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.lp-grid2{grid-template-columns:1fr}}
+.lp-const{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px}
+.lp-const-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.lp-const-hd h3{margin:0;font-size:15px}
+.lp-grp-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.lp-gbtn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:11.5px;cursor:pointer}
+.lp-gbtn:hover{border-color:var(--acc)}
+.lp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.lp-tbl th,.lp-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lp-tbl th{color:var(--mut);font-weight:500;text-align:left;font-size:11.5px}
+.lp-tbl th.r,.lp-tbl td.r{text-align:right}
+.lp-tbl tr.off{opacity:.42}
+.lp-tbl input[type=checkbox]{accent-color:var(--acc);cursor:pointer;width:14px;height:14px;vertical-align:middle}
+.lp-tbl a{color:var(--txt);text-decoration:none;font-weight:600}
+.lp-tbl a:hover{color:var(--acc);text-decoration:underline}
