@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31 16:31",
+  "generated": "2026-12-31 18:31",
   "asof": "2026-12-31",
   "latest_is_intraday": true,
   "state": "none",
@@ -7,14 +7,14 @@
   "since": null,
   "armed": true,
   "conditions": {
-    "spread_3m_pp": -30.22,
-    "ma50_pp": -22.01,
-    "spread_vs_ma50_pp": -8.21,
-    "rel_1m_pp": -8.83,
+    "spread_3m_pp": -30.33,
+    "ma50_pp": -22.02,
+    "spread_vs_ma50_pp": -8.31,
+    "rel_1m_pp": -8.99,
     "rel_1m_met": false,
     "trough_3m_pp": -32.1,
     "trough_date": "2026-12-29",
-    "off_trough_pp": 1.88,
+    "off_trough_pp": 1.77,
     "off_trough_met": false,
     "dislocation_threshold_pp": -15.0,
     "dislocation_met": true,
@@ -34,7 +34,7 @@
       "trough": -18.71,
       "trough_date": "2026-09-24",
       "fwd_1m": -13.85,
-      "fwd_3m": -30.22,
+      "fwd_3m": -30.33,
       "fwd_6m": null
     },
     "confirmed": {
@@ -51,5 +51,5 @@
       "fwd_6m": 21.01
     }
   },
-  "summary_line": "No signal \u00b7 1M rel: -8.8 pp (needs >0); off trough: +1.9 pp (needs >=10); trough: -32.1 pp (needs <=-15); above 50D MA: 0/5 days"
+  "summary_line": "No signal \u00b7 1M rel: -9.0 pp (needs >0); off trough: +1.8 pp (needs >=10); trough: -32.1 pp (needs <=-15); above 50D MA: 0/5 days"
 }
