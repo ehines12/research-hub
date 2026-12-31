@@ -1615,8 +1615,11 @@
       const fwdRel = (t, k) => (t + k < n && L.idx[t] > 0 && L.idx[t + k] > 0 && P.idx[t] > 0 && P.idx[t + k] > 0)
         ? (L.idx[t + k] / L.idx[t] - 1) * 100 - (P.idx[t + k] / P.idx[t] - 1) * 100 : null;
 
-      let state = "none", since = null, armed = false, belowStreak = 0, aboveStreak = 0;
+      let eState = "none", eSince = null, eArmed = false;
+      let cState = "none", cSince = null, cArmed = false;
+      let belowStreak = 0, aboveStreak = 0;
       let trough = Infinity, troughDate = null;
+      let cTrough = Infinity, cTroughDate = null;
       const signals = [];
 
       for (let t = dispIdx; t < n; t++) {
@@ -1624,43 +1627,52 @@
         if (s3 == null || m5 == null || s1 == null) continue;
         if (s3 < m5) { belowStreak++; aboveStreak = 0; } else { aboveStreak++; belowStreak = 0; }
 
-        if (state === "confirmed") {
+        // Early warning tracker (unchanged)
+        if (eState === "done") {
           if (belowStreak >= 5) {
-            state = "none"; since = null; armed = true; trough = Infinity; troughDate = null;
-            for (let k = t - belowStreak + 1; k <= t; k++) {
-              if (sp3m[k] < trough) { trough = sp3m[k]; troughDate = dates[k]; }
-            }
+            eState = "none"; eSince = null; eArmed = true; trough = Infinity; troughDate = null;
+            for (let k = t - belowStreak + 1; k <= t; k++) { if (sp3m[k] < trough) { trough = sp3m[k]; troughDate = dates[k]; } }
           }
-          continue;
-        }
-        if (!armed) {
+        } else if (!eArmed) {
           if (belowStreak >= 5) {
-            armed = true; trough = Infinity; troughDate = null;
-            for (let k = t - belowStreak + 1; k <= t; k++) {
-              if (sp3m[k] < trough) { trough = sp3m[k]; troughDate = dates[k]; }
-            }
+            eArmed = true; trough = Infinity; troughDate = null;
+            for (let k = t - belowStreak + 1; k <= t; k++) { if (sp3m[k] < trough) { trough = sp3m[k]; troughDate = dates[k]; } }
           }
-          continue;
+        } else {
+          if (eState === "early" && s3 < m5 && s3 < trough) { eState = "none"; eSince = null; }
+          if (s3 < trough) { trough = s3; troughDate = dates[t]; }
+          if (aboveStreak >= 5) { eState = "done"; eArmed = false; }
+          else if (eState === "none" && s1 > 0 && (s3 - trough) >= 10.0) {
+            eState = "early"; eSince = dates[t];
+            signals.push({
+              level: "early", idx: t, date: dates[t], sp3m: s3, ma50: m5, sp1m: s1,
+              offTrough: s3 - trough, trough, troughDate,
+              fwd1m: fwdRel(t, 21), fwd3m: fwdRel(t, 63), fwd6m: fwdRel(t, 126)
+            });
+          }
         }
-        if (state === "early" && s3 < m5 && s3 < trough) { state = "none"; since = null; }
-        if (s3 < trough) { trough = s3; troughDate = dates[t]; }
 
-        if (aboveStreak >= 5) {
-          state = "confirmed"; since = dates[t]; armed = false;
-          signals.push({
-            level: "confirmed", idx: t, date: dates[t], sp3m: s3, ma50: m5, sp1m: s1,
-            offTrough: s3 - trough, trough, troughDate,
-            fwd1m: fwdRel(t, 21), fwd3m: fwdRel(t, 63), fwd6m: fwdRel(t, 126)
-          });
-          continue;
-        }
-        if (state === "none" && s1 > 0 && (s3 - trough) >= 10.0) {
-          state = "early"; since = dates[t];
-          signals.push({
-            level: "early", idx: t, date: dates[t], sp3m: s3, ma50: m5, sp1m: s1,
-            offTrough: s3 - trough, trough, troughDate,
-            fwd1m: fwdRel(t, 21), fwd3m: fwdRel(t, 63), fwd6m: fwdRel(t, 126)
-          });
+        // Confirmed tracker (tightened: >MA50 for 5d AND cycle trough <= -15 pp)
+        if (cState === "confirmed") {
+          if (belowStreak >= 5) {
+            cState = "none"; cSince = null; cArmed = true; cTrough = Infinity; cTroughDate = null;
+            for (let k = t - belowStreak + 1; k <= t; k++) { if (sp3m[k] < cTrough) { cTrough = sp3m[k]; cTroughDate = dates[k]; } }
+          }
+        } else if (!cArmed) {
+          if (belowStreak >= 5) {
+            cArmed = true; cTrough = Infinity; cTroughDate = null;
+            for (let k = t - belowStreak + 1; k <= t; k++) { if (sp3m[k] < cTrough) { cTrough = sp3m[k]; cTroughDate = dates[k]; } }
+          }
+        } else {
+          if (s3 < cTrough) { cTrough = s3; cTroughDate = dates[t]; }
+          if (aboveStreak >= 5 && cTrough <= -15.0) {
+            cState = "confirmed"; cSince = dates[t]; cArmed = false;
+            signals.push({
+              level: "confirmed", idx: t, date: dates[t], sp3m: s3, ma50: m5, sp1m: s1,
+              offTrough: s3 - cTrough, trough: cTrough, troughDate: cTroughDate,
+              fwd1m: fwdRel(t, 21), fwd3m: fwdRel(t, 63), fwd6m: fwdRel(t, 126)
+            });
+          }
         }
       }
 
@@ -1681,17 +1693,21 @@
         };
       };
 
+      const state = cState === "confirmed" ? "confirmed" : (eState === "early" ? "early" : "none");
+      const since = cState === "confirmed" ? cSince : (eState === "early" ? eSince : null);
       const last = n - 1;
       const curS3 = sp3m[last], curM5 = ma50[last], curS1 = sp1m[last];
-      const curTr = isFinite(trough) ? trough : null;
-      const offTr = (curS3 != null && curTr != null) ? (curS3 - curTr) : null;
+      const actTr = isFinite(cTrough) ? cTrough : (isFinite(trough) ? trough : null);
+      const actTrDate = isFinite(cTrough) ? cTroughDate : troughDate;
+      const offTr = (curS3 != null && actTr != null) ? (curS3 - actTr) : null;
       return {
-        state, since, armed, ma50, sp1m, signals,
+        state, since, armed: eArmed || cArmed, ma50, sp1m, signals,
         cond: {
-          sp3m: curS3, ma50: curM5, sp1m: curS1, trough: curTr, troughDate, offTrough: offTr,
+          sp3m: curS3, ma50: curM5, sp1m: curS1, trough: actTr, troughDate: actTrDate, offTrough: offTr,
           aboveStreak, belowStreak,
           rel1mMet: curS1 != null && curS1 > 0,
           offTroughMet: offTr != null && offTr >= 10.0,
+          dislocationMet: actTr != null && actTr <= -15.0,
           confirmedMet: state === "confirmed"
         },
         bt: {
@@ -1820,9 +1836,9 @@
         '<b>Credit &amp; tie-back to Bid:</b> Inspired by <a href="' + bidUrl + '" target="_blank" rel="noopener noreferrer">Bid&apos;s "The Great Lender Sell-Off of 2026"</a> (Substack, Dec 23, 2026; see also Bid&apos;s <a href="' + bidUrl2 + '" target="_blank" rel="noopener noreferrer">earlier financials universe post</a>). Bid reported that as of Dec 18, 2026, Lenders were down ~15% and Pipes up ~14% over the prior 3 months (~29 pp gap, wider than all but 6 of 989 weeks since 2007). Because Bid&apos;s full ~137-name lender universe is behind a paywall, this page uses a transparent, customizable liquid US-listed proxy (' + defaultL.length + ' Lenders, ' + defaultP.length + ' Pipes) plus a one-click preset for the 17 example tickers Bid named.<br><br>' +
         '<b>Lender turn signal rules (calc, zero lookahead):</b> Two-level regime turn indicator evaluated on each close <i>t</i>:<br>' +
         '&bull; <b>Early warning:</b> 21-trading-day (1M) Lenders &minus; Pipes relative return &gt; 0 <i>and</i> the 63-day (3M) spread is at least +10.0 pp above its cycle trough (defined as the running minimum 3M spread during the current below-50D-MA stretch since the last reset).<br>' +
-        '&bull; <b>Confirmed:</b> 3M spread closes above its own 50-trading-day simple moving average (50D MA) for 5 consecutive trading days, following a prior period below the 50D MA.<br>' +
+        '&bull; <b>Confirmed:</b> 3M spread closes above its own 50-trading-day simple moving average (50D MA) for 5 consecutive trading days, following a prior period below the 50D MA, <i>and</i> the cycle trough reached &le; &minus;15.0 pp (a genuine lender dislocation). <i>Note:</i> an earlier unfiltered version omitted the &le; &minus;15 pp dislocation gate, which triggered on shallow/positive-spread chop and hit only 44% at 3M since 2007.<br>' +
         '&bull; <b>Reset rule (anti-flicker):</b> A Confirmed signal resets back to "No signal" (re-arming the watch cycle) only after 5 consecutive closes below the 50D MA. An unconfirmed Early warning resets if the 3M spread drops back below the 50D MA and sets a new cycle low below its prior trough. Forward 1M (21d), 3M (63d), and 6M (126d) relative returns are measured strictly from close <i>t</i> with no lookahead; incomplete recent windows are omitted from hit rates. Machine-readable current status for alerts is written to <code>data/lenders-pipes-signal.json</code> on every refresh.<br><br>' +
-        '<b>Calculation &amp; caveats:</b> Daily dividend- and split-adjusted closes from Yahoo Finance; daily-rebalanced equal-weight total-return indices. (1) <b>American Express (AXP)</b> is placed in Lenders (Consumer Finance) per Bid&apos;s classification; uncheck AXP above to test excluding it. (2) <b>Survivorship bias:</b> Current liquid US-listed stocks omit historically acquired or failed lenders (e.g., Lehman, Bear Stearns, WaMu, SIVB, FRC, DFS), so historical crisis lender drawdowns (2008–09, 2023) are likely understated. (3) <b>Early-2000s Pipes breadth:</b> Only 4 default Pipes (SPGI, MCO, FICO, FDS) traded in 2000 prior to exchange/network IPOs; use "Since 2007" for broader Pipes coverage. (4) <b>Unconditional Confirmed crosses:</b> Because Pipes had a secular tailwind over 2000–2026 and the 50D MA cross also fires on routine chop near/above zero, unconditional Confirmed hit rates are lower than Early warning turns off deep sell-offs.<br><br>' +
+        '<b>Calculation &amp; caveats:</b> Daily dividend- and split-adjusted closes from Yahoo Finance; daily-rebalanced equal-weight total-return indices. (1) <b>American Express (AXP)</b> is placed in Lenders (Consumer Finance) per Bid&apos;s classification; uncheck AXP above to test excluding it. (2) <b>Survivorship bias:</b> Current liquid US-listed stocks omit historically acquired or failed lenders (e.g., Lehman, Bear Stearns, WaMu, SIVB, FRC, DFS), so historical crisis lender drawdowns (2008–09, 2023) are likely understated. (3) <b>Early-2000s Pipes breadth:</b> Only 4 default Pipes (SPGI, MCO, FICO, FDS) traded in 2000 prior to exchange/network IPOs; use "Since 2007" for broader Pipes coverage. (4) <b>Secular Pipes tailwind &amp; sample size:</b> Pipes outperformed Lenders in most years over 2000–2026; gating Confirmed to troughs &le; &minus;15 pp improves 2007+ hit rates (59% at 3M, 53% at 6M) on n=17 dislocations, though out-of-sample 3M outcomes (2017–2026, n=9) still include shallow-negative 3M prints that turned strongly positive by 6M (e.g., Jun 2020).<br><br>' +
         '<b>Customizing permanently:</b> Edit <code>' + esc(D.config_path) + '</code> and re-run <code>python3 lenders_pipes.py</code> (or wait for the weekday GitHub Actions refresh).' +
       '</div></div>';
 
@@ -1919,6 +1935,7 @@
           '<div class="lp-sig-conds">' +
             '<span class="lp-cond' + (cd.rel1mMet ? " met" : "") + '">' + mark(cd.rel1mMet) + '1M rel: <b>' + pp(cd.sp1m) + '</b> (needs &gt;0)</span>' +
             '<span class="lp-cond' + (cd.offTroughMet ? " met" : "") + '">' + mark(cd.offTroughMet) + 'Off trough: <b>' + pp(cd.offTrough) + '</b>' + (cd.troughDate ? ' from ' + pp(cd.trough) + ' on ' + fdt(cd.troughDate) : '') + ' (needs &ge;+10.0 pp)</span>' +
+            '<span class="lp-cond' + (cd.dislocationMet ? " met" : "") + '">' + mark(cd.dislocationMet) + 'Dislocation gate: <b>' + pp(cd.trough) + '</b> (needs &le;&minus;15.0 pp)</span>' +
             '<span class="lp-cond' + (cd.confirmedMet ? " met" : "") + '">' + mark(cd.confirmedMet) + 'Above 50D MA: <b>' + cd.aboveStreak + '/5 days</b> (3M ' + pp(cd.sp3m) + ' vs. MA ' + pp(cd.ma50) + ')</span>' +
           '</div>' +
         '</div>';

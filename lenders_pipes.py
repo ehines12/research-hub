@@ -137,12 +137,14 @@ def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
     """Zero-lookahead two-level Lender Turn signal + historical backtest.
 
     Levels:
-      - Early warning: 21-day (1M) Lenders minus Pipes > 0 AND 63-day (3M) spread >= 10 pp above cycle trough.
-      - Confirmed: 3M spread closes above its 50-day SMA for 5 consecutive trading days following a prior below-MA50 period.
+      - Early warning (unchanged): 21-day (1M) Lenders minus Pipes > 0 AND 63-day (3M) spread >= +10 pp above cycle trough.
+      - Confirmed (tightened, V4): 3M spread closes above its 50-day SMA for 5 consecutive trading days following a prior
+        below-MA50 period AND the cycle trough reached <= -15.0 pp (filtering out shallow/positive-spread chop).
     Trough: minimum 3M spread during the current below-MA50 cycle (starting from the 5-day below-MA50 reset stretch).
     Reset rule:
-      - Confirmed resets to 'none' (re-armed) after 5 consecutive closes below the 50-day SMA.
-      - An unconfirmed Early warning resets to 'none' if the 3M spread falls below the 50-day SMA and makes a new cycle low below its prior trough.
+      - Confirmed resets to unconfirmed (re-armed) after 5 consecutive closes below the 50-day SMA.
+      - Early warning keeps its independent cycle reset: resets after 5 consecutive closes above the 50D MA + 5 consecutive
+        closes below, or if the 3M spread falls below the 50D MA and sets a new cycle low below its prior trough.
     Forward relative returns: measured strictly from close t to t+21 (1M), t+63 (3M), t+126 (6M) with zero lookahead.
     """
     n = len(dates)
@@ -164,13 +166,20 @@ def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
             return None
         return round((l_idx[t + k] / l_idx[t] - 1.0) * 100.0 - (p_idx[t + k] / p_idx[t] - 1.0) * 100.0, 2)
 
-    state = "none"
-    state_since = None
-    armed = False
+    # Independent trackers so Early warning is 100% unchanged while Confirmed enforces trough <= -15 pp
+    e_state = "none"   # none | early | done
+    e_since = None
+    e_armed = False
+    c_state = "none"   # none | confirmed
+    c_since = None
+    c_armed = False
+
     below_streak = 0
     above_streak = 0
     trough = math.inf
     trough_date = None
+    c_trough = math.inf
+    c_trough_date = None
     signals = []
 
     for t in range(disp_i, n):
@@ -184,73 +193,96 @@ def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
             above_streak += 1
             below_streak = 0
 
-        if state == "confirmed":
+        # --- Early warning tracker (unchanged) ---
+        if e_state == "done":
             if below_streak >= 5:
-                state = "none"
-                state_since = None
-                armed = True
+                e_state = "none"
+                e_since = None
+                e_armed = True
                 trough = math.inf
                 trough_date = None
                 for k in range(t - below_streak + 1, t + 1):
                     if sp_3m[k] < trough:
                         trough = sp_3m[k]
                         trough_date = dates[k]
-            continue
-
-        if not armed:
+        elif not e_armed:
             if below_streak >= 5:
-                armed = True
+                e_armed = True
                 trough = math.inf
                 trough_date = None
                 for k in range(t - below_streak + 1, t + 1):
                     if sp_3m[k] < trough:
                         trough = sp_3m[k]
                         trough_date = dates[k]
-            continue
+        else:
+            if e_state == "early" and s3 < m5 and s3 < trough:
+                e_state = "none"
+                e_since = None
+            if s3 < trough:
+                trough = s3
+                trough_date = dates[t]
+            if above_streak >= 5:
+                e_state = "done"
+                e_armed = False
+            elif e_state == "none" and s1 > 0 and (s3 - trough) >= 10.0:
+                e_state = "early"
+                e_since = dates[t]
+                signals.append({
+                    "level": "early",
+                    "date": dates[t],
+                    "spread_3m": round(s3, 2),
+                    "ma50": round(m5, 2),
+                    "rel_1m": round(s1, 2),
+                    "off_trough": round(s3 - trough, 2),
+                    "trough": round(trough, 2),
+                    "trough_date": trough_date,
+                    "fwd_1m": fwd_rel(t, 21),
+                    "fwd_3m": fwd_rel(t, 63),
+                    "fwd_6m": fwd_rel(t, 126),
+                })
 
-        if state == "early" and s3 < m5 and s3 < trough:
-            state = "none"
-            state_since = None
-
-        if s3 < trough:
-            trough = s3
-            trough_date = dates[t]
-
-        if above_streak >= 5:
-            state = "confirmed"
-            state_since = dates[t]
-            armed = False
-            signals.append({
-                "level": "confirmed",
-                "date": dates[t],
-                "spread_3m": round(s3, 2),
-                "ma50": round(m5, 2),
-                "rel_1m": round(s1, 2),
-                "off_trough": round(s3 - trough, 2),
-                "trough": round(trough, 2),
-                "trough_date": trough_date,
-                "fwd_1m": fwd_rel(t, 21),
-                "fwd_3m": fwd_rel(t, 63),
-                "fwd_6m": fwd_rel(t, 126),
-            })
-            continue
-
-        if state == "none" and s1 > 0 and (s3 - trough) >= 10.0:
-            state = "early"
-            state_since = dates[t]
-            signals.append({
-                "level": "early",
-                "date": dates[t],
-                "spread_3m": round(s3, 2),
-                "ma50": round(m5, 2),
-                "rel_1m": round(s1, 2),
-                "off_trough": round(s3 - trough, 2),
-                "trough": round(trough, 2),
-                "trough_date": trough_date,
-                "fwd_1m": fwd_rel(t, 21),
-                "fwd_3m": fwd_rel(t, 63),
-                "fwd_6m": fwd_rel(t, 126),
-            })
+        # --- Confirmed tracker (tightened: >MA50 for 5d AND cycle trough <= -15 pp) ---
+        if c_state == "confirmed":
+            if below_streak >= 5:
+                c_state = "none"
+                c_since = None
+                c_armed = True
+                c_trough = math.inf
+                c_trough_date = None
+                for k in range(t - below_streak + 1, t + 1):
+                    if sp_3m[k] < c_trough:
+                        c_trough = sp_3m[k]
+                        c_trough_date = dates[k]
+        elif not c_armed:
+            if below_streak >= 5:
+                c_armed = True
+                c_trough = math.inf
+                c_trough_date = None
+                for k in range(t - below_streak + 1, t + 1):
+                    if sp_3m[k] < c_trough:
+                        c_trough = sp_3m[k]
+                        c_trough_date = dates[k]
+        else:
+            if s3 < c_trough:
+                c_trough = s3
+                c_trough_date = dates[t]
+            if above_streak >= 5 and c_trough <= -15.0:
+                c_state = "confirmed"
+                c_since = dates[t]
+                c_armed = False
+                signals.append({
+                    "level": "confirmed",
+                    "date": dates[t],
+                    "spread_3m": round(s3, 2),
+                    "ma50": round(m5, 2),
+                    "rel_1m": round(s1, 2),
+                    "off_trough": round(s3 - c_trough, 2),
+                    "trough": round(c_trough, 2),
+                    "trough_date": c_trough_date,
+                    "fwd_1m": fwd_rel(t, 21),
+                    "fwd_3m": fwd_rel(t, 63),
+                    "fwd_6m": fwd_rel(t, 126),
+                })
 
     def summarize(sub):
         def st(vals):
@@ -276,11 +308,21 @@ def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
             "false_rate_3m": false_3m,
         }
 
+    # Overall current state: Confirmed > Early warning > No signal
+    if c_state == "confirmed":
+        state, state_since = "confirmed", c_since
+    elif e_state == "early":
+        state, state_since = "early", e_since
+    else:
+        state, state_since = "none", None
+
     last = n - 1
     cur_s3 = round(sp_3m[last], 2) if sp_3m[last] is not None else None
     cur_m5 = round(ma50[last], 2) if ma50[last] is not None else None
     cur_s1 = round(sp_1m[last], 2) if sp_1m[last] is not None else None
-    cur_tr = round(trough, 2) if math.isfinite(trough) else None
+    active_tr = c_trough if math.isfinite(c_trough) else trough
+    active_tr_date = c_trough_date if math.isfinite(c_trough) else trough_date
+    cur_tr = round(active_tr, 2) if math.isfinite(active_tr) else None
     off_tr = round(cur_s3 - cur_tr, 2) if (cur_s3 is not None and cur_tr is not None) else None
     label = (
         f"Confirmed (since {state_since})" if state == "confirmed"
@@ -304,9 +346,11 @@ def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
         "rel_1m_pp": cur_s1,
         "rel_1m_met": bool(cur_s1 is not None and cur_s1 > 0),
         "trough_3m_pp": cur_tr,
-        "trough_date": trough_date,
+        "trough_date": active_tr_date,
         "off_trough_pp": off_tr,
         "off_trough_met": bool(off_tr is not None and off_tr >= 10.0),
+        "dislocation_threshold_pp": -15.0,
+        "dislocation_met": bool(cur_tr is not None and cur_tr <= -15.0),
         "above_ma50_streak": above_streak,
         "above_ma50_needed": 5,
         "below_ma50_streak": below_streak,
@@ -317,13 +361,12 @@ def compute_turn_signal(dates, l_idx, p_idx, sp_3m, display_start="2000-01-01"):
         "state": state,
         "label": label,
         "since": state_since,
-        "armed": armed,
+        "armed": bool(e_armed or c_armed),
         "conditions": conditions,
         "last_signals": {"early": last_early, "confirmed": last_conf},
         "backtest": backtest,
         "signals": signals,
     }
-
 
 def main():
     cfg = json.loads(CFG_PATH.read_text())
@@ -546,7 +589,7 @@ def main():
     summary_line = (
         f"{turn_sig['label']} · 1M rel: {c['rel_1m_pp']:+.1f} pp (needs >0); "
         f"off trough: {c['off_trough_pp']:+.1f} pp (needs >=10); "
-        f"above 50D MA: {c['above_ma50_streak']}/{c['above_ma50_needed']} days"
+        f"trough: {c['trough_3m_pp']:+.1f} pp (needs <=-15); above 50D MA: {c['above_ma50_streak']}/{c['above_ma50_needed']} days"
         if (c["rel_1m_pp"] is not None and c["off_trough_pp"] is not None) else turn_sig["label"]
     )
     sig_out = {

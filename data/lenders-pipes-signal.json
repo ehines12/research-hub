@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31 16:10",
+  "generated": "2026-12-31 16:31",
   "asof": "2026-12-31",
   "latest_is_intraday": true,
   "state": "none",
@@ -7,15 +7,17 @@
   "since": null,
   "armed": true,
   "conditions": {
-    "spread_3m_pp": -30.56,
-    "ma50_pp": -22.02,
-    "spread_vs_ma50_pp": -8.54,
-    "rel_1m_pp": -9.12,
+    "spread_3m_pp": -30.22,
+    "ma50_pp": -22.01,
+    "spread_vs_ma50_pp": -8.21,
+    "rel_1m_pp": -8.83,
     "rel_1m_met": false,
     "trough_3m_pp": -32.1,
     "trough_date": "2026-12-29",
-    "off_trough_pp": 1.54,
+    "off_trough_pp": 1.88,
     "off_trough_met": false,
+    "dislocation_threshold_pp": -15.0,
+    "dislocation_met": true,
     "above_ma50_streak": 0,
     "above_ma50_needed": 5,
     "below_ma50_streak": 22,
@@ -32,22 +34,22 @@
       "trough": -18.71,
       "trough_date": "2026-09-24",
       "fwd_1m": -13.85,
-      "fwd_3m": -30.56,
+      "fwd_3m": -30.22,
       "fwd_6m": null
     },
     "confirmed": {
       "level": "confirmed",
-      "date": "2026-06-04",
-      "spread_3m": 11.3,
-      "ma50": 1.59,
-      "rel_1m": 0.97,
-      "off_trough": 23.28,
-      "trough": -11.98,
-      "trough_date": "2026-05-13",
-      "fwd_1m": 6.34,
-      "fwd_3m": -1.55,
-      "fwd_6m": -24.04
+      "date": "2025-05-16",
+      "spread_3m": -10.82,
+      "ma50": -11.74,
+      "rel_1m": 9.14,
+      "off_trough": 8.35,
+      "trough": -19.18,
+      "trough_date": "2025-04-16",
+      "fwd_1m": -0.28,
+      "fwd_3m": 13.78,
+      "fwd_6m": 21.01
     }
   },
-  "summary_line": "No signal \u00b7 1M rel: -9.1 pp (needs >0); off trough: +1.5 pp (needs >=10); above 50D MA: 0/5 days"
+  "summary_line": "No signal \u00b7 1M rel: -8.8 pp (needs >0); off trough: +1.9 pp (needs >=10); trough: -32.1 pp (needs <=-15); above 50D MA: 0/5 days"
 }
