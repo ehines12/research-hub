@@ -1,11 +1,11 @@
 {
- "asof_prices": "2026-12-29",
- "generated": "2026-12-31T01:52+00:00",
+ "asof_prices": "2026-12-30",
+ "generated": "2026-12-31T12:49+00:00",
  "current": {
   "q": "Q4 2026",
-  "avg_aum": 99.25,
-  "end_aum_flat": 101.19,
-  "rev": 154.5,
+  "avg_aum": 99.21,
+  "end_aum_flat": 100.12,
+  "rev": 154.4,
   "eps": 0.87,
   "known_months": [
    "2026-10-31"
@@ -26,11 +26,11 @@
    "Multi-strategy real assets / other (GNR)": 3.9
   },
   "qtd_proxy": {
-   "U.S. real estate (VNQ)": 8.71,
-   "Global/intl real estate (REET)": 4.97,
-   "Global listed infrastructure (IGF)": 6.19,
-   "Preferred securities (PFF)": -6.88,
-   "Multi-strategy real assets / other (GNR)": -7.6
+   "U.S. real estate (VNQ)": 7.22,
+   "Global/intl real estate (REET)": 3.69,
+   "Global listed infrastructure (IGF)": 5.39,
+   "Preferred securities (PFF)": -7.05,
+   "Multi-strategy real assets / other (GNR)": -8.6
   },
   "path": [
    {
@@ -345,21 +345,21 @@
    },
    {
     "d": "2026-12-30",
-    "aum": 101.179,
-    "proj": true
+    "aum": 100.114,
+    "proj": false
    },
    {
     "d": "2026-12-31",
-    "aum": 101.19,
+    "aum": 100.124,
     "proj": true
    }
   ]
  },
  "next": {
   "q": "Q1 2027",
-  "avg_aum": 101.53,
-  "rev": 154.6,
-  "eps": 0.87
+  "avg_aum": 100.46,
+  "rev": 153.0,
+  "eps": 0.86
  },
  "consensus": {
   "asof": "2026-10-29",
@@ -946,12 +946,12 @@
    {
     "from": "2026-12-26",
     "to": "2026-12-31",
-    "flow_m": 255.5,
+    "flow_m": 645.8,
     "funds": 16,
     "stale": 16
    }
   ],
-  "cov_mf_bn": 41.15,
+  "cov_mf_bn": 38.97,
   "cov_etf_bn": 1.59,
   "rep_mf_bn": 40.012,
   "rep_etf_bn": 1.31,
@@ -1002,7 +1002,7 @@
    {
     "sym": "LPXIX",
     "name": "Low Duration Preferred & Income",
-    "na_bn": 2.173,
+    "na_bn": null,
     "etf": false
    },
    {
