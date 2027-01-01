@@ -1,7 +1,7 @@
 {
  "dashboards": {
   "macro": {
-   "checked_at": "2027-01-01T01:55:59+00:00",
+   "checked_at": "2027-01-01T12:40:47+00:00",
    "data_changed_at": "2027-01-01T01:55:44+00:00",
    "series": {
     "gdp": {
@@ -421,7 +421,7 @@
    }
   },
   "h8": {
-   "checked_at": "2027-01-01T01:57:00+00:00",
+   "checked_at": "2027-01-01T12:41:47+00:00",
    "data_changed_at": "2026-12-31T21:49:56+00:00",
    "series": {
     "LLBDCBW027SBOG": {
@@ -2067,8 +2067,8 @@
    }
   },
   "predictions": {
-   "checked_at": "2027-01-01T02:03:41+00:00",
-   "data_changed_at": "2027-01-01T01:57:37+00:00",
+   "checked_at": "2027-01-01T12:48:20+00:00",
+   "data_changed_at": "2027-01-01T12:42:23+00:00",
    "series": {
     "kalshi": {
      "fred": "Kalshi",
@@ -2083,7 +2083,7 @@
    }
   },
   "geo": {
-   "checked_at": "2027-01-01T02:03:45+00:00",
+   "checked_at": "2027-01-01T12:48:25+00:00",
    "data_changed_at": "2026-12-31T18:30:54+00:00",
    "series": {
     "gprd": {
@@ -2409,8 +2409,8 @@
    }
   },
   "bank-conditions": {
-   "checked_at": "2027-01-01T01:57:37+00:00",
-   "data_changed_at": "2027-01-01T01:57:00+00:00",
+   "checked_at": "2027-01-01T12:42:23+00:00",
+   "data_changed_at": "2027-01-01T12:41:47+00:00",
    "series": {
     "5y_sofr": {
      "fred": "DGS5+SOFR",
@@ -2553,7 +2553,7 @@
      "status": "ok",
      "latest": {
       "date": "2026-12-31",
-      "value": 100.2939
+      "value": 100.29
      }
     },
     "hy_lvl": {
@@ -2648,32 +2648,32 @@
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-12-30",
-      "value": -10.8332
+      "date": "2026-12-31",
+      "value": -9.6897
      }
     },
     "kre_xlf_3m": {
      "fred": "KRE+XLF",
      "status": "ok",
      "latest": {
-      "date": "2026-12-30",
-      "value": -16.2979
+      "date": "2026-12-31",
+      "value": -16.3472
      }
     },
     "iwm_spy_1m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-12-30",
-      "value": -3.5637
+      "date": "2026-12-31",
+      "value": -3.5386
      }
     },
     "iwm_spy_3m": {
      "fred": "IWM+SPY",
      "status": "ok",
      "latest": {
-      "date": "2026-12-30",
-      "value": -1.2036
+      "date": "2026-12-31",
+      "value": -1.5342
      }
     },
     "dep_pricing": {
@@ -2743,6 +2743,6 @@
    }
   }
  },
- "checked_at": "2027-01-01T02:03:45+00:00",
+ "checked_at": "2027-01-01T12:48:25+00:00",
  "ok": true
 }
