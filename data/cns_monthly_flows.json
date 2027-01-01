@@ -1,11 +1,13 @@
 {
- "generated": "2026-12-31 22:58",
+ "generated": "2027-01-01 01:03",
  "units": "$ millions",
  "coverage": {
   "from": "2021-11",
   "to": "2026-11",
   "n": 61,
-  "missing": []
+  "missing": [
+   "2026-12"
+  ]
  },
  "vehicles": [
   {
